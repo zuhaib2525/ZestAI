@@ -6,15 +6,16 @@ import { trackSiteEvent } from "@/lib/analytics";
 
 type ConsentChoice = { analytics: boolean; advertising: boolean };
 const denied = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-5MVLM9RB";
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
 const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() ?? "";
-const hasOptionalTags = Boolean(measurementId || adsId);
+const hasOptionalTags = Boolean(gtmId || measurementId || adsId);
 let cachedCookieValue: string | undefined;
 let cachedChoice: ConsentChoice | null = null;
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: Array<unknown[] | Record<string, unknown>>;
     gtag?: (...args: [string, ...unknown[]]) => void;
   }
 }
@@ -73,6 +74,11 @@ function currentConsentOrigin() {
   }
 }
 
+function isAllowedAnalyticsHost() {
+  if (currentConsentOrigin()) return true;
+  return process.env.NODE_ENV === "production" && window.location.hostname === "www.zestai.in";
+}
+
 export function ConsentManager() {
   const pathname = usePathname();
   const choice = useSyncExternalStore(subscribeConsent, readChoice, () => null);
@@ -98,11 +104,11 @@ export function ConsentManager() {
   useEffect(() => {
     if (!choice) return;
     const activeChoice = {
-      analytics: choice.analytics && Boolean(measurementId),
-      advertising: choice.advertising && Boolean(adsId),
+      analytics: choice.analytics && Boolean(gtmId || measurementId),
+      advertising: choice.advertising && Boolean(gtmId || adsId),
     };
     clearGoogleCookies(activeChoice);
-    if ((!activeChoice.analytics && !activeChoice.advertising) || !currentConsentOrigin()) {
+    if ((!activeChoice.analytics && !activeChoice.advertising) || !isAllowedAnalyticsHost()) {
       window.gtag?.("consent", "update", denied);
       lastPageView.current = "";
       document.getElementById("zest-google-tag")?.remove();
@@ -115,13 +121,10 @@ export function ConsentManager() {
     window.gtag("consent", "update", consentUpdate(activeChoice));
     window.gtag("set", "ads_data_redaction", !activeChoice.advertising);
 
-    if (activeChoice.analytics) window.gtag("config", measurementId, { send_page_view: false, allow_google_signals: activeChoice.advertising });
-    if (activeChoice.advertising) window.gtag("config", adsId, { allow_ad_personalization_signals: true });
-
     const sendPageView = (path: string) => {
-      if (!activeChoice.analytics || !measurementId || lastPageView.current === path) return;
+      if (!activeChoice.analytics || lastPageView.current === path) return;
       lastPageView.current = path;
-      window.gtag?.("event", "page_view", { page_path: path, page_location: `${window.location.origin}${path}` });
+      window.gtag?.("event", "zest_page_view", { page_path: path, page_location: `${window.location.origin}${path}` });
       const service = path.match(/^\/services\/([a-z0-9-]+)$/);
       if (service) trackSiteEvent({ name: "service_page_view", params: { service_category: service[1] } });
     };
@@ -134,13 +137,16 @@ export function ConsentManager() {
     const script = existing ?? document.createElement("script");
     script.id = "zest-google-tag";
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(activeChoice.analytics ? measurementId : adsId)}`;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
     const nonce = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce;
     if (nonce) script.nonce = nonce;
-    script.onload = () => {
-      script.dataset.loaded = "true";
-      sendPageView(window.location.pathname || "/");
-    };
+    if (!existing) {
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      script.onload = () => {
+        script.dataset.loaded = "true";
+        sendPageView(window.location.pathname || "/");
+      };
+    }
     script.onerror = () => { /* Keep the site usable if analytics is unreachable. */ };
     if (!existing) document.head.appendChild(script);
   }, [choice, pathname]);
@@ -159,17 +165,17 @@ export function ConsentManager() {
       {open ? <section className="consent-panel" role="region" aria-label="Privacy preferences" aria-describedby="consent-description">
         <div className="consent-copy">
           <strong>Privacy preferences</strong>
-          <p id="consent-description">Optional analytics and advertising tags load only when you enable them here. The site works without them.</p>
+          <p id="consent-description">Google Tag Manager loads only after you enable analytics or advertising here. The site works without optional tags.</p>
         </div>
         {manage ? <div className="consent-options">
-          <label><input type="checkbox" checked={analytics} disabled={!measurementId} onChange={(event) => setAnalytics(event.target.checked)} /> Analytics</label>
-          <label><input type="checkbox" checked={advertising} disabled={!adsId} onChange={(event) => setAdvertising(event.target.checked)} /> Advertising</label>
-          {!measurementId && !adsId ? <small>No optional analytics or advertising services are configured on this build.</small> : null}
+          <label><input type="checkbox" checked={analytics} disabled={!gtmId && !measurementId} onChange={(event) => setAnalytics(event.target.checked)} /> Analytics</label>
+          <label><input type="checkbox" checked={advertising} disabled={!gtmId && !adsId} onChange={(event) => setAdvertising(event.target.checked)} /> Advertising</label>
+          {!gtmId && !measurementId && !adsId ? <small>No optional analytics or advertising services are configured on this build.</small> : null}
           <div className="consent-actions"><button type="button" className="consent-button consent-button-primary" onClick={() => choose({ analytics, advertising })}>Save choices</button><button type="button" className="consent-button" onClick={() => choose({ analytics: false, advertising: false })}>Reject optional</button></div>
         </div> : <div className="consent-actions">
           <button type="button" className="consent-button" onClick={() => choose({ analytics: false, advertising: false })}>Reject optional</button>
           <button type="button" className="consent-button" onClick={() => { setManage(true); setAnalytics(false); setAdvertising(false); }}>Manage</button>
-          <button type="button" className="consent-button consent-button-primary" onClick={() => choose({ analytics: Boolean(measurementId), advertising: Boolean(adsId) })}>Accept all</button>
+          <button type="button" className="consent-button consent-button-primary" onClick={() => choose({ analytics: Boolean(gtmId || measurementId), advertising: Boolean(gtmId || adsId) })}>Accept all</button>
         </div>}
       </section> : null}
     </>

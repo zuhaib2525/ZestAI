@@ -25,7 +25,7 @@ function readConsent(): ConsentChoice | null {
 
 export function trackSiteEvent(event: SiteAnalyticsEvent) {
   const consent = readConsent();
-  if (!consent?.analytics || !process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) return;
+  if (!consent?.analytics) return;
   try { window.gtag?.("event", event.name, event.params); } catch { /* Ignore analytics failures. */ }
 }
 
@@ -34,7 +34,7 @@ export function trackFormSubmission(kind: FormAnalyticsKind) {
   if (!consent || (!consent.analytics && !consent.advertising)) return;
 
   try {
-    if (consent.analytics && process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) {
+    if (consent.analytics) {
       const event = kind === "contact" ? "contact_form_success" : kind === "careers" ? "career_application_success" : "support_request_success";
       window.gtag?.("event", event, { form_type: kind });
       if (kind === "contact") window.gtag?.("event", "generate_lead", { form_type: kind });
@@ -52,7 +52,7 @@ export function trackFormSubmission(kind: FormAnalyticsKind) {
 export function trackFormStart(kind: FormAnalyticsKind) {
   if (startedForms.has(kind)) return;
   const consent = readConsent();
-  if (!consent?.analytics || !process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) return;
+  if (!consent?.analytics) return;
   startedForms.add(kind);
   const event = kind === "contact" ? "contact_form_start" : kind === "careers" ? "career_application_start" : "support_request_start";
   try { window.gtag?.("event", event, { form_type: kind }); } catch { /* Ignore analytics failures. */ }
@@ -60,7 +60,7 @@ export function trackFormStart(kind: FormAnalyticsKind) {
 
 export function trackFormError(kind: FormAnalyticsKind, error: FormErrorKind) {
   const consent = readConsent();
-  if (!consent?.analytics || !process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) return;
+  if (!consent?.analytics) return;
   const event = kind === "contact" ? "contact_form_error" : kind === "careers" ? "career_application_error" : "support_request_error";
   try { window.gtag?.("event", event, { form_type: kind, error_type: error }); } catch { /* Ignore analytics failures. */ }
 }

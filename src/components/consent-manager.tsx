@@ -7,7 +7,7 @@ import { trackSiteEvent } from "@/lib/analytics";
 type ConsentChoice = { analytics: boolean; advertising: boolean };
 const denied = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-5MVLM9RB";
-const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
+const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "G-64FYQTV1ZG";
 const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() ?? "";
 const hasOptionalTags = Boolean(gtmId || measurementId || adsId);
 let cachedCookieValue: string | undefined;
@@ -88,6 +88,7 @@ export function ConsentManager() {
   const [analytics, setAnalytics] = useState(false);
   const [advertising, setAdvertising] = useState(false);
   const lastPageView = useRef("");
+  const gaConfigured = useRef(false);
   const open = preferencesOpen || (!choice && hasOptionalTags && !dismissed);
 
   useEffect(() => {
@@ -122,6 +123,11 @@ export function ConsentManager() {
     window.gtag("consent", "update", consentUpdate(activeChoice));
     window.gtag("set", "ads_data_redaction", !activeChoice.advertising);
 
+    if (activeChoice.analytics && !gaConfigured.current) {
+      window.gtag("config", measurementId, { send_page_view: false, allow_google_signals: activeChoice.advertising });
+      gaConfigured.current = true;
+    }
+
     const sendPageView = (path: string) => {
       if (!activeChoice.analytics || lastPageView.current === path) return;
       lastPageView.current = path;
@@ -150,6 +156,15 @@ export function ConsentManager() {
     }
     script.onerror = () => { /* Keep the site usable if analytics is unreachable. */ };
     if (!existing) document.head.appendChild(script);
+
+    if (activeChoice.analytics && !document.getElementById("zest-ga4-tag")) {
+      const gaScript = document.createElement("script");
+      gaScript.id = "zest-ga4-tag";
+      gaScript.async = true;
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      if (nonce) gaScript.nonce = nonce;
+      document.head.appendChild(gaScript);
+    }
   }, [choice, pathname]);
 
   function choose(next: ConsentChoice) {

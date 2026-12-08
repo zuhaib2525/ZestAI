@@ -16,7 +16,7 @@ The website is prepared for a Vercel Preview build. The contact, careers and sup
 | High | Careers and support could not be treated as genuine accepted submissions without delivery configuration. | Both routes now share the validated email workflow and return a reference only after internal delivery. Live delivery is still unconfigured. |
 | High | No private resume storage, malware scanning, durable submission database or support dashboard exists. | No unsafe upload or false dashboard was added. Those features remain unimplemented and must be designed before collecting resumes or promising persistence. |
 | Medium | Preview hosts and unconfigured production builds could be indexed or emit incomplete canonical metadata. | Added explicit index opt-in, host-aware robots/sitemap behavior, noindex preview policy and canonical-host redirect logic. Production indexing remains off until configured. |
-| Medium | Analytics, Ads conversion and cookie choice needed a controlled, privacy-aware implementation. | Added consent-gated GTM container `GTM-5MVLM9RB`, Consent Mode v2 signals, preference controls and non-PII event tracking. GA4 and Ads tags still need to be configured inside GTM and verified. |
+| Medium | Analytics, Ads conversion and cookie choice needed a controlled, privacy-aware implementation. | Added consent-gated GA4 tracking for stream `G-64FYQTV1ZG`, the GTM container `GTM-5MVLM9RB`, Consent Mode v2 signals and non-PII event tracking. Production data receipt still needs verification. |
 | Medium | No reference identifier or protection against duplicate/replayed submissions. | Added short-lived idempotency state and provider idempotency keys. Production Redis configuration is required. |
 | Low | Operational monitoring was limited. | Added a minimal liveness endpoint at `/api/health`. No alerting or error-monitoring service is configured. |
 
@@ -95,7 +95,7 @@ The preferred canonical is `https://www.zestai.in`. When production indexing is 
 
 ## Analytics, GTM and Ads
 
-The site loads GTM container `GTM-5MVLM9RB` only after a visitor opts into analytics or advertising on the canonical production host. It queues Consent Mode v2 defaults and the visitor's choice before GTM loads. Consent choices are stored in a first-party `zest_consent` cookie for up to six months; users can reopen settings from the footer. Signals implemented: `analytics_storage`, `ad_storage`, `ad_user_data`, and `ad_personalization`. GA4 and Google Ads collection require the corresponding tags to be configured inside GTM.
+The site loads GA4 stream `G-64FYQTV1ZG` and GTM container `GTM-5MVLM9RB` only after a visitor opts into analytics or advertising on the canonical production host. It queues Consent Mode v2 defaults and the visitor's choice before measurement commands. GA4 uses the direct Google tag integration; do not add a second GA4 Google tag inside GTM or events may be counted twice. Consent choices are stored in a first-party `zest_consent` cookie for up to six months; users can reopen settings from the footer. Signals implemented: `analytics_storage`, `ad_storage`, `ad_user_data`, and `ad_personalization`.
 
 Events implemented:
 
@@ -107,7 +107,7 @@ Events implemented:
 
 Event parameters are limited to event categories, service type, CTA location and error category. Form contents, names, email addresses, messages and submission references are not included. Events do not fire on failed submissions. Google Analytics' built-in collection may report session, source, device, browser, geography and landing-page information according to its settings and consent; those account-side reports were not verified.
 
-**GTM:** The site integration is configured for `GTM-5MVLM9RB`. Verify it is the intended web container, configure a GA4 Google tag and event tags for the events above, then publish the container. For Ads, configure its conversion tag and Conversion Linker with consent settings. Preview and validate using Tag Assistant before publishing. Event parameters exclude form contents and personal contact details.
+**GTM:** The site integration is configured for `GTM-5MVLM9RB` for future container-managed tags. The current GA4 tag is installed directly with stream `G-64FYQTV1ZG`; do not create another GA4 tag in GTM unless the direct tag is removed first. For Ads, configure its conversion tag and Conversion Linker with consent settings. Preview and validate using Tag Assistant before publishing. Event parameters exclude form contents and personal contact details.
 
 **Account setup:** In GA4 open Admin → Data streams → choose the Web stream → copy its Measurement ID. In Google Ads open Goals → Conversions → Summary → create a Website conversion action and copy its conversion ID and label. Link Ads with GA4 under GA4 Admin → Product links → Google Ads links if using imported GA4 events. Select either the native Ads conversion or imported `generate_lead` as the sole primary lead conversion to prevent double counting. No Ads campaign was created or funded.
 

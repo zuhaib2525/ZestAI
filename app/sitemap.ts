@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
 import { articles } from "@/lib/articles";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteConfig.origin) return [];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const host = (await headers()).get("host")?.split(":")[0]?.toLowerCase();
+  const canonicalHost = siteConfig.origin ? new URL(siteConfig.origin).hostname.toLowerCase() : undefined;
+  if (!siteConfig.indexable || !siteConfig.origin || !canonicalHost || host !== canonicalHost) return [];
   const stablePages = ["", "/about", "/services", "/industries", "/work", "/careers", "/contact", "/support", "/insights"];
   return [
     ...stablePages.map((path) => ({ url: `${siteConfig.origin}${path || "/"}`, changeFrequency: "monthly" as const, priority: path === "" ? 1 : 0.7 })),

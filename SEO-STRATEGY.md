@@ -8,12 +8,12 @@ Earn qualified international enquiries by making each service easy to understand
 
 - Server-rendered Next.js App Router pages; service/article content is present in HTML.
 - Separate service routes, article routes, metadata, descriptive page headings and internal links.
-- Configurable canonical origin; canonicals and absolute social URLs are emitted only when `NEXT_PUBLIC_SITE_URL` is a verified, non-placeholder URL.
-- `/robots.txt` blocks the site while the canonical URL is unset and allows `/` while disallowing `/api/` after it is configured.
-- `/sitemap.xml` contains only intended indexable pages and requires a configured canonical origin.
+- Configurable canonical origin; canonicals and absolute social URLs are emitted only when the origin is valid, indexing is explicitly enabled for production and the request host matches.
+- `/robots.txt` blocks indexing by default and on noncanonical hosts; the production hostname allows public pages and disallows `/api/` only when `NEXT_PUBLIC_INDEXING_ENABLED=true`.
+- `/sitemap.xml` contains intended public pages only when indexing is enabled and the request host matches the configured canonical hostname.
 - Open Graph and Twitter metadata at the site and page level.
-- Organization, Service and Article JSON-LD without addresses, awards, reviews, ratings, phone numbers or fabricated case studies. No LocalBusiness or JobPosting schema is emitted.
-- Responsive layouts, reduced-motion support, image-free custom illustrations and no analytics scripts.
+- Organization, WebSite, ContactPoint, Service, Article and BreadcrumbList JSON-LD use only supplied public emails and existing page content. No LocalBusiness, Review, JobPosting, award, rating or fabricated case-study schema is emitted.
+- Responsive layouts, reduced-motion support, image-free custom illustrations and consent-gated optional analytics scripts.
 
 ## Search intent and page map
 
@@ -54,7 +54,7 @@ The initial architecture supports India, UAE, UK, EU/EEA, US, Singapore and othe
 3. Submit `/sitemap.xml`; inspect representative service/article URLs and robots/canonical output.
 4. Use Google’s Rich Results Test / Schema Markup Validator to confirm only valid applicable types appear.
 5. Track organic impressions, clicks, non-branded commercial queries, qualified enquiries and service-page-to-contact journeys.
-6. GA4 is not installed. If added, first decide whether consent is required in each market, implement the consent gate, record an inventory and test that analytics requests do not fire before consent.
+6. GA4 and Google Ads code is present but inactive until real IDs and conversion labels are supplied. Tags are consent-gated and restricted to the configured production hostname. Test that no requests fire before consent.
 
 ## Core Web Vitals and performance
 
@@ -64,6 +64,6 @@ Target “good” field values from Google’s current documentation: LCP ≤2.5
 
 - Search volume and keyword difficulty have not been researched with authenticated keyword tools.
 - The domain and legal identity are not set, so canonical URLs and an indexable sitemap are intentionally withheld.
-- No Search Console, Bing, GA4, GTM or analytics account is connected.
+- No Search Console, Bing, GA4 or Google Ads account is connected. Search Console verification is supported through `GOOGLE_SITE_VERIFICATION`.
 - The `/work` page may list the five founder-confirmed organizations served using supplied logos. Detailed case studies, endorsements and outcome claims remain unpublished pending verification and appropriate approval.
 - Page one rankings cannot be promised.

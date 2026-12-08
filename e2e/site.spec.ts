@@ -46,6 +46,14 @@ test("tablet layout does not introduce horizontal overflow", async ({ page }) =>
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
+test("cookie preferences can be reopened without loading unconfigured Google tags", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#zest-google-tag")).toHaveCount(0);
+  await page.getByRole("button", { name: "Cookie settings" }).click();
+  await expect(page.getByRole("region", { name: "Privacy preferences" })).toBeVisible();
+  await expect(page.getByText("No optional analytics or advertising services are configured on this build.")).toBeVisible();
+});
+
 test("client gallery and all public forms render, validate and show the right inbox", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/work");

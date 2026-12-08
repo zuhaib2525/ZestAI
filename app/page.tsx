@@ -7,11 +7,12 @@ import { industries } from "@/lib/industries";
 import { articles } from "@/lib/articles";
 import { siteConfig } from "@/lib/site";
 import { ClientLogoGrid } from "@/components/client-logo-grid";
+import { publicContacts } from "@/lib/contacts";
 
 export const metadata = {
   title: "Enterprise AI & Automation Consultancy",
   description: "Zest AI helps businesses connect artificial intelligence, intelligent automation and enterprise systems around the work that matters.",
-  ...(siteConfig.origin ? { alternates: { canonical: "/" } } : {}),
+  ...(siteConfig.origin && siteConfig.indexable ? { alternates: { canonical: "/" } } : {}),
 };
 
 const problems = [
@@ -33,15 +34,27 @@ export default async function HomePage() {
   const org = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": siteConfig.indexable && siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
     name: siteConfig.name,
     description: siteConfig.description,
-    ...(siteConfig.origin ? { url: siteConfig.origin } : {}),
+    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}),
+    contactPoint: [
+      { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, availableLanguage: "English" },
+      { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
+      { "@type": "ContactPoint", contactType: "customer support", email: publicContacts.support, availableLanguage: "English" },
+    ],
     knowsAbout: ["Artificial intelligence", "Intelligent automation", "Enterprise systems integration", "AI consulting"],
+  };
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, publisher: { "@id": `${siteConfig.origin}/#organization` } } : {}),
   };
 
   return (
     <>
-      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify([org, website]).replace(/</g, "\\u003c") }} />
       <HeroExperience />
 
       <section className="section">

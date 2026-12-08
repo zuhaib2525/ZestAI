@@ -17,28 +17,32 @@ The Vitest suite covers form routing and schemas, privacy acknowledgement, stric
 ## Release checks
 
 - Launch the production build and inspect `/`, every static route, all twelve service routes and all three insight routes.
-- Test `/api/contact`, `/api/careers` and `/api/support` with valid, invalid, oversized, cross-origin, honeypot and repeated requests. Confirm no personal data is written to application logs or local storage.
+- Test `/api/contact`, `/api/careers` and `/api/support` with valid, invalid, oversized, cross-origin, honeypot, same-key retry and changed-payload retry requests. Confirm duplicate delivery is suppressed and no personal data is written to application logs or local storage.
 - With valid provider credentials in a restricted test environment, verify each email destination and `Reply-To`. Confirm invalid or unavailable delivery never produces a success message.
 - Verify that Turnstile is not loaded when disabled and rejects absent, invalid, reused or hostname-mismatched tokens when enabled.
 - Check production headers: CSP nonce on Next.js scripts, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, frame restrictions and cache policy on form responses.
+- With real IDs in a restricted production-like environment, verify no Google requests occur before an explicit choice; test accept, reject, analytics-only, advertising-only, preference withdrawal, SPA page views and confirmed form events. Inspect payloads to ensure they contain no entered form values.
 - Inspect rendered title, description, canonical URL, Open Graph, robots, sitemap and JSON-LD after setting the real origin.
 - Check broken internal links, breadcrumbs or equivalent context links, keyboard navigation, focus visibility, accessible form errors, menu open/close and browser back behavior.
 - Check at 360px, 390px, 768px, 1024px and 1440px. Test keyboard-only and screen-reader navigation.
 - Verify reduced-motion and mobile static-scene behavior, plus the WebGL fallback on a device or browser without WebGL.
+- Test the canonical production hostname, apex-to-canonical redirect, `X-Robots-Tag` on preview hosts, `robots.txt`, sitemap host matching and Search Console verification after DNS and domain ownership are confirmed.
 - Run Lighthouse and an accessibility checker on a production build; record results and fix issues before launch. Proposed targets: performance ≥90, accessibility ≥95, best practices ≥95 and SEO ≥95. These are targets, not measured scores.
 - Validate Article and Service JSON-LD with Schema.org tooling, and ensure no Review, LocalBusiness, JobPosting, rating or fabricated outcomes are emitted.
 - Submit the sitemap in Google Search Console and Bing Webmaster Tools only after the approved domain is live.
 
 ## Results
 
-Run date: 2026-12-07. Environment: Node.js and npm in the project workspace; Playwright Chromium. Browser viewports exercised: 1440×900, 768×1024 and 390×844.
+### Production-readiness branch checks — 2026-12-08
 
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
 - `npm test` — passed (3 files, 9 tests).
-- `npm run test:e2e` — passed (4 tests: desktop homepage/security headers, mobile static scene/menu, tablet overflow, and the 3D client-logo gallery plus required-field, email-format and delivery-fallback checks for contact, careers and support).
-- Production build — passed; Next.js generated 35 route entries, including `/support` and `/api/support`, using standalone output. The previous route smoke check covered 30 public routes with unique titles; policy pages returned `noindex`, `/robots.txt` blocked indexing, and the sitemap remained empty until a canonical domain was set.
-- Form routing — unit tests confirm the default enquiry, careers and support recipients. Browser checks confirm all three forms render, required/email fields validate, and each unconfigured preview form reports that nothing was sent with the correct email fallback. Actual email delivery, rate-limit behavior with live credentials and Turnstile verification remain untested because no provider credentials are configured.
-- CSP nonce, frame restriction, HSTS and content-type protections were present in the production response.
+- `npm run build` — passed; Next.js generated 35 routes, including `/api/health` and all three form API routes.
+- `npm run test:e2e` — passed (5 tests: desktop content/security headers, mobile navigation/static scene, tablet overflow, consent preference reopening with no configured Google tags, and client gallery plus form rendering/validation/routing).
+- `npm audit --audit-level=moderate` — the prior successful run reported 0 vulnerabilities; no dependency files changed afterward. The 2026-12-08 rerun could not reach `registry.npmjs.org`, so it did not produce a fresh online result.
+- `git diff --check` — passed.
 
-Not measured: Lighthouse scores, formal accessibility audit, screen-reader review, keyboard-only review, live WebGL fallback on a device without WebGL, or live search/schema submission. Complete those release checks after choosing the brand, domain and deployment environment.
+Live Resend delivery, Upstash behavior, Turnstile, Google tags with real IDs, Vercel Preview, production DNS/HTTPS, Search Console and provider inboxes remain unverified. No live form data was sent. See [PRODUCTION-READINESS.md](PRODUCTION-READINESS.md) for setup steps and the full verification boundary.
+
+Not measured: Lighthouse/Core Web Vitals, formal WCAG review, screen-reader or keyboard-only audit, 320px/1920px behavior, WebGL-disabled hardware, production crawlability, or live structured-data validation.

@@ -1,9 +1,11 @@
 "use client";
 
-import { FormEvent, useCallback, useState } from "react";
+import { FormEvent, useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { TurnstileWidget } from "@/components/turnstile-widget";
 import { publicContacts } from "@/lib/contacts";
+import { trackFormError, trackFormStart, trackFormSubmission } from "@/lib/analytics";
+import { TrackedEmailLink } from "@/components/tracked-email-link";
 
 type Props = { ready: boolean; siteKey?: string; nonce?: string };
 
@@ -13,12 +15,14 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const [deliveryUnavailable, setDeliveryUnavailable] = useState(false);
+  const submissionKey = useRef("");
   const updateToken = useCallback((value: string) => setToken(value), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setFailed(false); setDeliveryUnavailable(false);
     if (!ready) {
       setMessage("Your details are valid, but online email delivery is not configured for this preview.");
+      trackFormError("support", "delivery");
       setFailed(true); setDeliveryUnavailable(true); setBusy(false);
       return;
     }
@@ -27,19 +31,27 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
     const payload = Object.fromEntries(formData.entries()) as Record<string, string | boolean>;
     payload.privacyAcknowledged = formData.get("privacyAcknowledged") === "on";
     payload.turnstileToken = token;
+    submissionKey.current ||= crypto.randomUUID();
     try {
-      const response = await fetch("/api/support", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-      const result = await response.json() as { message?: string };
+      const response = await fetch("/api/support", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": submissionKey.current }, body: JSON.stringify(payload) });
+      const result = await response.json() as { message?: string; accepted?: boolean };
       setMessage(result.message ?? (response.ok ? "Thank you. Your support request has been sent." : "Please try again later."));
       setFailed(!response.ok); setDeliveryUnavailable(response.status === 503);
-      if (response.ok) { form.reset(); setToken(""); }
+      if (!response.ok) trackFormError("support", response.status >= 500 || response.status === 429 ? "delivery" : "validation");
+      if ([400, 409, 422].includes(response.status)) submissionKey.current = "";
+      if (response.ok) {
+        if (result.accepted) trackFormSubmission("support");
+        form.reset(); setToken("");
+        submissionKey.current = "";
+      }
     } catch {
+      trackFormError("support", "network");
       setMessage("We could not reach the support service. Please try again later."); setFailed(true);
     } finally { setBusy(false); }
   }
 
   return <div className="form-shell">
-    <form id="support-form" onSubmit={submit}>
+    <form id="support-form" onSubmit={submit} onFocusCapture={() => trackFormStart("support")} onInvalidCapture={() => trackFormError("support", "validation")}>
       <div className="honeypot" aria-hidden="true"><label htmlFor="support-website">Leave this field empty</label><input id="support-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="form-grid">
         <div className="field"><label htmlFor="support-name">Name *</label><input id="support-name" name="name" autoComplete="name" maxLength={100} required /></div>
@@ -50,7 +62,7 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
         <div className="field-full"><label className="check-row"><input type="checkbox" name="privacyAcknowledged" required /><span>I have read the <Link href="/privacy"><u>Privacy Notice</u></Link> and agree that these details may be used to respond to my support request.</span></label></div>
       </div>
       <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
-      {message ? <p className="form-status" data-state={failed ? "error" : "success"} role="status" aria-live="polite">{message}{deliveryUnavailable ? <> Email your request to <a href={`mailto:${publicContacts.support}`}>{publicContacts.support}</a>.</> : null}</p> : null}
+      {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{message}{deliveryUnavailable ? <> Email your request to <TrackedEmailLink href={`mailto:${publicContacts.support}`} type="support" location="form_fallback">{publicContacts.support}</TrackedEmailLink>.</> : null}</p> : null}
       <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Send support request"}<span aria-hidden="true">↗</span></button></div>
     </form>
   </div>;

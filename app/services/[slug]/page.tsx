@@ -23,11 +23,20 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const service = getService(slug);
   if (!service) notFound();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const jsonLd = {
+  const serviceSchema = {
     "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.intro,
-    provider: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
-    ...(siteConfig.origin ? { url: `${siteConfig.origin}/services/${service.slug}` } : {}),
+    provider: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}) },
+    ...(siteConfig.origin && siteConfig.indexable ? { url: `${siteConfig.origin}/services/${service.slug}` } : {}),
   };
+  const breadcrumbSchema = siteConfig.origin && siteConfig.indexable ? {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteConfig.origin}/` },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${siteConfig.origin}/services` },
+      { "@type": "ListItem", position: 3, name: service.title, item: `${siteConfig.origin}/services/${service.slug}` },
+    ],
+  } : null;
+  const jsonLd = breadcrumbSchema ? [serviceSchema, breadcrumbSchema] : [serviceSchema];
 
   return <>
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
@@ -41,6 +50,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       </div>
       <div className="body-copy"><h2>A clear implementation path</h2><ol><li>Understand the workflow, users, constraints and data.</li><li>Agree on the design, boundaries, evaluation cases and owners.</li><li>Build and test the smallest useful implementation.</li><li>Review real-world behavior, resolve exceptions and plan ongoing support.</li></ol><p>We propose the right level of delivery after we understand the scope. Timelines and outcomes depend on system access, data quality, vendor constraints and the decisions made during discovery.</p></div>
     </div></section>
-    <CTA title={`Talk with us about ${service.title.toLowerCase()}.`} description="Bring your workflow, questions and constraints. We will help you decide what a sensible first step looks like." />
+    <CTA title={`Talk with us about ${service.title.toLowerCase()}.`} description="Bring your workflow, questions and constraints. We will help you decide what a sensible first step looks like." serviceCategory={service.slug} />
   </>;
 }

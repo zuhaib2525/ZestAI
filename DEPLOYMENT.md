@@ -2,9 +2,9 @@
 
 ## Recommended shape
 
-Run the Next.js standalone container in a managed container service behind a TLS load balancer and web application firewall. For an India-operated business, first evaluate an India-region deployment and log pipeline against the entity’s CERT-In duties and each provider’s actual processing locations. One possible AWS design is ECS Fargate in an approved region, an Application Load Balancer, AWS WAF, CloudWatch Logs with a documented India-region destination and retention, and private networking for service credentials. This is a design recommendation; no AWS account or region has been selected or configured.
+Connect the GitHub repository to a Vercel project. Keep `main` as the production branch and use the `codex/production-readiness` branch (or later feature branches) for Preview deployments. The site is not deployed by this repository change. Before production, review the selected Vercel function region, edge and security logs, data-processing terms and retention against the company’s actual legal and CERT-In duties.
 
-Do not select a global hosting or observability product until its request, security and audit log locations, retention, subprocessors, and transfer terms are known. Any CDN or edge service may process connection metadata outside the origin region.
+The custom domain is managed through GoDaddy. Add only the DNS records Vercel shows for domain verification and routing; do not change nameservers or overwrite Google Workspace mail records. This project change makes no DNS edits. Any CDN or edge service may process connection metadata outside the origin region.
 
 ## Build and run
 
@@ -13,7 +13,7 @@ Do not select a global hosting or observability product until its request, secur
 3. Create a verified email sending domain and separate contact, careers and support recipient mailboxes. Restrict access and set deletion periods.
 4. Create a regional Upstash REST database for production rate limiting, or replace this adapter with an approved same-region service. Review how IP-derived rate-limit keys are protected and retained.
 5. If using Turnstile, configure its site key and secret for the production hostname and review the cookie / privacy effects.
-6. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` at build time. Set `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_EMAIL`, `CAREERS_EMAIL`, `SUPPORT_EMAIL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and optional `TURNSTILE_SECRET_KEY` in the platform’s encrypted runtime secret store.
+6. In Vercel, set `NEXT_PUBLIC_SITE_URL=https://www.zestai.in` and `NEXT_PUBLIC_INDEXING_ENABLED=true` only in the Production environment after confirming the domain and legal brand. Set `NEXT_PUBLIC_INDEXING_ENABLED=false` for Preview and Development. Do not put Resend, Upstash or Turnstile secret keys in Preview scope. For Production, set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, optional `NEXT_PUBLIC_GA_MEASUREMENT_ID`, optional `NEXT_PUBLIC_GOOGLE_ADS_ID` and the optional contact conversion label at build time. Put `RESEND_API_KEY`, `EMAIL_FROM`, `CONTACT_EMAIL`, `CAREERS_EMAIL`, `SUPPORT_EMAIL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and optional `TURNSTILE_SECRET_KEY` in Vercel’s encrypted Production environment. Add `GOOGLE_SITE_VERIFICATION` only after Search Console verifies the domain.
 7. Build from a clean checkout:
 
 ```bash
@@ -24,7 +24,7 @@ npm test
 npm run build
 ```
 
-8. Build and deploy the container:
+8. Deploy the branch through Vercel’s Git integration for a Preview URL. Use Vercel’s generated build settings and keep production secrets out of Preview scope. For self-hosted standalone container deployment, build with:
 
 ```bash
 docker build \
@@ -38,6 +38,8 @@ The domain above is an example only. Do not use it as a real production hostname
 9. Verify that all three forms send to the intended recipient, rate-limit state is shared across instances, security headers survive the edge, and the error path does not expose provider responses.
 10. Confirm robots and sitemap use the canonical hostname, validate JSON-LD, add the site to Search Console and Bing Webmaster Tools, then request indexing.
 
+For Resend, use a dedicated sending subdomain such as `send.zestai.in` and copy the exact DNS records generated in the Resend dashboard. Keep Google Workspace MX records at the root domain unchanged. Publish only one SPF record per DNS hostname; if the sending hostname already has SPF, merge provider mechanisms into that record rather than adding a second. Publish the supplied DKIM records and a reviewed DMARC policy. The correct values depend on the Resend account and existing GoDaddy zone, so this repository does not invent or apply DNS records.
+
 ## External accounts and credentials
 
 - Domain registrar and authoritative DNS for the approved name.
@@ -45,7 +47,7 @@ The domain above is an example only. Do not use it as a real production hostname
 - Resend or an equivalent transactional email provider and verified sender domain.
 - Upstash Redis REST or an approved production rate-limiting replacement.
 - Optional Cloudflare Turnstile account and production keys.
-- Google Search Console and Bing Webmaster Tools. Google Analytics is not installed; if added, configure consent requirements before loading it.
+- Google Search Console and Bing Webmaster Tools. GA4 and Ads tags are implemented as optional integrations and load only after visitor consent. Create and verify the actual measurement IDs and conversion labels before enabling them.
 - Private object storage, malware scanning and a deletion/access-control design before adding resume upload.
 
 ## Operations

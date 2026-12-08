@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createHmac } from "node:crypto";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { Resend } from "resend";
+import { randomUUID } from "node:crypto";
 import { careerSchema, contactSchema, supportSchema } from "@/lib/form-schemas";
 import { formRecipient } from "@/lib/contacts";
 import { hasEmailDelivery } from "@/lib/form-config";
@@ -9,41 +11,129 @@ import { siteConfig } from "@/lib/site";
 
 type FormKind = "contact" | "careers" | "support";
 const devAttempts = new Map<string, { count: number; resetAt: number }>();
-let redisLimit: Ratelimit | undefined;
+type SubmissionRecord = { state: "pending" | "sent"; reference: string; submittedAt: string; payloadDigest: string };
+const devSubmissions = new Map<string, { record: SubmissionRecord; lockUntil: number }>();
+const redisLimits: Partial<Record<FormKind, Ratelimit>> = {};
+let redisClient: Redis | undefined;
 let resend: Resend | undefined;
+
+function getRedis(url = process.env.UPSTASH_REDIS_REST_URL, token = process.env.UPSTASH_REDIS_REST_TOKEN) {
+  if (!url || !token) return undefined;
+  redisClient ??= new Redis({ url, token });
+  return redisClient;
+}
 
 function json(body: unknown, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 function getIp(request: NextRequest) {
-  // x-real-ip is set by the recommended edge ingress. Configure the ingress to overwrite inbound copies.
-  return request.headers.get("x-real-ip")?.slice(0, 80) || "shared";
+  // Vercel overwrites its client-IP headers at ingress. Other production hosts must
+  // set x-real-ip at a trusted proxy; never fall back to a client-controlled XFF list.
+  const header = process.env.VERCEL
+    ? request.headers.get("x-vercel-forwarded-for") ?? request.headers.get("x-real-ip")
+    : process.env.NODE_ENV === "production" ? request.headers.get("x-real-ip") : "127.0.0.1";
+  const address = header?.split(",")[0]?.trim();
+  return address && /^[0-9a-fA-F:.]{2,80}$/.test(address) ? address : "shared";
 }
 
-async function rateLimit(request: NextRequest, kind: FormKind) {
+async function rateLimit(request: NextRequest, kind: FormKind, email: string) {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  const key = `${kind}:${getIp(request)}`;
+  const address = getIp(request);
+  const limit = kind === "careers" ? 3 : 5;
+  const window = kind === "careers" ? "1 h" : "15 m";
+  const secret = token || "zest-local-rate-limit";
+  const ipKey = createHmac("sha256", secret).update(`ip:${address}`).digest("hex");
+  const emailKey = createHmac("sha256", secret).update(`email:${email.trim().toLowerCase()}`).digest("hex");
+  const keys = [`${kind}:ip:${ipKey}`, `${kind}:email:${emailKey}`];
   if (url && token) {
-    redisLimit ??= new Ratelimit({
-      redis: new Redis({ url, token }),
-      limiter: Ratelimit.slidingWindow(5, "1 h"),
+    const redis = getRedis(url, token)!;
+    const limiter = redisLimits[kind] ??= new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(limit, window),
       prefix: "zest-site-form",
       analytics: false,
     });
-    return (await redisLimit.limit(key)).success;
+    const results = await Promise.all(keys.map((key) => limiter.limit(key)));
+    const denied = results.filter((result) => !result.success);
+    return { allowed: denied.length === 0, resetAt: Math.max(...denied.map((result) => result.reset), Date.now() + (kind === "careers" ? 3_600_000 : 900_000)) };
   }
-  if (process.env.NODE_ENV === "production") return false;
+  if (process.env.NODE_ENV === "production") return { allowed: false, resetAt: Date.now() + 60 * 60 * 1000 };
   const now = Date.now();
-  const prior = devAttempts.get(key);
-  if (!prior || prior.resetAt < now) {
-    devAttempts.set(key, { count: 1, resetAt: now + 60 * 60 * 1000 });
-    return true;
+  const records = keys.map((key) => ({ key, prior: devAttempts.get(key) }));
+  const denied = records.filter(({ prior }) => prior && prior.resetAt >= now && prior.count >= limit);
+  if (denied.length) return { allowed: false, resetAt: Math.max(...denied.map(({ prior }) => prior!.resetAt)) };
+  for (const { key, prior } of records) {
+    if (!prior || prior.resetAt < now) devAttempts.set(key, { count: 1, resetAt: now + (kind === "careers" ? 3_600_000 : 900_000) });
+    else prior.count += 1;
   }
-  if (prior.count >= 5) return false;
-  prior.count += 1;
-  return true;
+  return { allowed: true, resetAt: now + (kind === "careers" ? 3_600_000 : 900_000) };
+}
+
+function submissionIdentity(kind: FormKind, idempotencyKey: string, payload: unknown) {
+  const secret = process.env.UPSTASH_REDIS_REST_TOKEN || "zest-local-idempotency";
+  const identity = createHmac("sha256", secret).update(`${kind}:${idempotencyKey}`).digest("hex");
+  const payloadDigest = createHmac("sha256", secret).update(JSON.stringify(payload)).digest("hex");
+  return { identity, payloadDigest };
+}
+
+type Reservation =
+  | { state: "reserved"; record: SubmissionRecord; recordKey: string; lockKey: string; identity: string }
+  | { state: "sent"; record: SubmissionRecord }
+  | { state: "busy" }
+  | { state: "conflict" };
+
+async function reserveSubmission(kind: FormKind, idempotencyKey: string, payload: unknown): Promise<Reservation> {
+  const { identity, payloadDigest } = submissionIdentity(kind, idempotencyKey, payload);
+  const recordKey = `zest-form-idempotency:${kind}:${identity}`;
+  const lockKey = `${recordKey}:lock`;
+  const configuredRedis = getRedis();
+  if (process.env.NODE_ENV === "production" && !configuredRedis) throw new Error("Idempotency storage is not configured.");
+
+  if (configuredRedis) {
+    const current = await configuredRedis.get<SubmissionRecord>(recordKey);
+    if (current && current.payloadDigest !== payloadDigest) return { state: "conflict" };
+    if (current?.state === "sent") return { state: "sent", record: current };
+    const acquired = await configuredRedis.set(lockKey, "1", { nx: true, ex: 120 });
+    if (acquired !== "OK") {
+      const latest = await configuredRedis.get<SubmissionRecord>(recordKey);
+      return latest?.state === "sent" ? { state: "sent", record: latest } : { state: "busy" };
+    }
+    const record = current ?? { state: "pending" as const, reference: randomUUID().slice(0, 12).toUpperCase(), submittedAt: new Date().toISOString(), payloadDigest };
+    await configuredRedis.set(recordKey, record, { ex: 86_400 });
+    return { state: "reserved", record, recordKey, lockKey, identity };
+  }
+
+  const current = devSubmissions.get(recordKey);
+  if (current && current.record.payloadDigest !== payloadDigest) return { state: "conflict" };
+  if (current?.record.state === "sent") return { state: "sent", record: current.record };
+  const now = Date.now();
+  if (current && current.lockUntil > now) return { state: "busy" };
+  const record = current?.record ?? { state: "pending" as const, reference: randomUUID().slice(0, 12).toUpperCase(), submittedAt: new Date().toISOString(), payloadDigest };
+  devSubmissions.set(recordKey, { record, lockUntil: now + 120_000 });
+  return { state: "reserved", record, recordKey, lockKey, identity };
+}
+
+async function finishSubmission(reservation: Extract<Reservation, { state: "reserved" }>) {
+  const sentRecord: SubmissionRecord = { ...reservation.record, state: "sent" };
+  const configuredRedis = getRedis();
+  if (configuredRedis) {
+    await configuredRedis.set(reservation.recordKey, sentRecord, { ex: 86_400 });
+    await configuredRedis.del(reservation.lockKey);
+    return;
+  }
+  devSubmissions.set(reservation.recordKey, { record: sentRecord, lockUntil: 0 });
+}
+
+async function releaseSubmission(reservation: Extract<Reservation, { state: "reserved" }>) {
+  const configuredRedis = getRedis();
+  if (configuredRedis) {
+    await configuredRedis.del(reservation.lockKey);
+    return;
+  }
+  const current = devSubmissions.get(reservation.recordKey);
+  if (current?.record.state !== "sent") devSubmissions.set(reservation.recordKey, { record: reservation.record, lockUntil: 0 });
 }
 
 function sameOrigin(request: NextRequest) {
@@ -110,7 +200,7 @@ async function readLimitedJson(request: NextRequest): Promise<{ kind: "ok"; valu
   }
 }
 
-async function deliver(kind: FormKind, data: Record<string, string | boolean | undefined>) {
+async function deliver(kind: FormKind, data: Record<string, string | boolean | undefined>, record: SubmissionRecord, idempotencyKey: string) {
   const configuredRecipient = kind === "contact" ? process.env.CONTACT_EMAIL : kind === "careers" ? process.env.CAREERS_EMAIL : process.env.SUPPORT_EMAIL;
   const recipient = formRecipient(kind, configuredRecipient);
   if (!hasEmailDelivery(kind) || !recipient || !process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return false;
@@ -119,15 +209,40 @@ async function deliver(kind: FormKind, data: Record<string, string | boolean | u
     .filter(([key]) => !["website", "turnstileToken", "privacyAcknowledged"].includes(key))
     .map(([key, value]) => `<tr><th style="text-align:left;padding:8px 14px 8px 0;vertical-align:top">${escapeHtml(key)}</th><td style="padding:8px 0">${escapeHtml(String(value ?? ""))}</td></tr>`)
     .join("");
+  const reference = record.reference;
+  const submittedAt = `${record.submittedAt} (UTC)`;
+  const label = kind === "contact" ? "Project enquiry" : kind === "careers" ? "Careers application" : "Support request";
   const result = await resend.emails.send({
     from: process.env.EMAIL_FROM,
     to: recipient,
     replyTo: typeof data.email === "string" ? cleanHeader(data.email) : undefined,
-    subject: kind === "contact" ? "New website project enquiry" : kind === "careers" ? "New careers application" : "New support request",
-    html: `<p>A website ${kind === "contact" ? "enquiry" : kind === "careers" ? "application" : "support request"} was submitted.</p><table>${rows}</table>`,
-    text: Object.entries(data).filter(([key]) => !["website", "turnstileToken", "privacyAcknowledged"].includes(key)).map(([key, value]) => `${key}: ${value ?? ""}`).join("\n"),
-  });
+    subject: `New ${label.toLowerCase()} · ${reference}`,
+    html: `<div style="margin:0;background:#f4f2ec;padding:28px 12px;font-family:Arial,sans-serif;color:#17252d"><div style="box-sizing:border-box;width:100%;max-width:640px;margin:0 auto;background:#fff;padding:30px 28px;border-top:4px solid #8ca66e"><p style="margin:0 0 20px;font-size:12px;letter-spacing:3px;font-weight:700;color:#526744">ZEST AI</p><h1 style="margin:0 0 10px;font-size:23px;font-weight:600">New ${escapeHtml(label.toLowerCase())}</h1><p style="margin:0 0 24px;color:#5d686d;font-size:13px;line-height:1.6">Submitted ${escapeHtml(submittedAt)}</p><p style="margin:0 0 18px;font-size:13px"><strong>Reference:</strong> ${escapeHtml(reference)}</p><table role="presentation" style="width:100%;border-collapse:collapse;border-top:1px solid #e6e9e5;font-size:13px">${rows}</table></div></div>`,
+    text: `ZEST AI — New ${label.toLowerCase()}\nSubmitted: ${submittedAt}\nReference: ${reference}\n\n${Object.entries(data).filter(([key]) => !["website", "turnstileToken", "privacyAcknowledged"].includes(key)).map(([key, value]) => `${key}: ${value ?? ""}`).join("\n")}`,
+  }, { idempotencyKey });
   return !result.error;
+}
+
+async function sendAcknowledgement(kind: FormKind, email: string, reference: string, idempotencyKey: string) {
+  if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return;
+  resend ??= new Resend(process.env.RESEND_API_KEY);
+  const content = kind === "contact"
+    ? "Your project enquiry has reached the Zest AI team."
+    : kind === "careers"
+      ? "Your application has reached the Zest AI team."
+      : "Your support request has reached the Zest AI team.";
+  try {
+    await resend.emails.send({
+      from: process.env.EMAIL_FROM,
+      to: email,
+      subject: `We received your ${kind === "contact" ? "enquiry" : kind === "careers" ? "application" : "support request"}`,
+      html: `<div style="margin:0;background:#f4f2ec;padding:28px 12px;font-family:Arial,sans-serif;color:#17252d"><div style="box-sizing:border-box;width:100%;max-width:560px;margin:0 auto;background:#fff;padding:30px 28px;border-top:4px solid #8ca66e"><p style="margin:0 0 20px;font-size:12px;letter-spacing:3px;font-weight:700;color:#526744">ZEST AI</p><p style="font-size:15px;line-height:1.65">${escapeHtml(content)}</p><p style="font-size:13px;color:#5d686d">Reference: <strong>${escapeHtml(reference)}</strong></p></div></div>`,
+      text: `ZEST AI\n\n${content}\nReference: ${reference}`,
+    }, { idempotencyKey });
+  } catch {
+    // Internal delivery is authoritative; a failed acknowledgement must not
+    // cause the visitor to resubmit an already-delivered message.
+  }
 }
 
 export async function handleForm(request: NextRequest, kind: FormKind) {
@@ -145,18 +260,58 @@ export async function handleForm(request: NextRequest, kind: FormKind) {
   if (!parsed.success) {
     return json({ message: "Check the highlighted fields and try again.", fields: parsed.error.issues.map((issue) => issue.path.join(".")) }, 422);
   }
-  if (parsed.data.website) return json({ message: "Thank you. Your submission has been received." }, 202);
+  if (parsed.data.website) return json({ message: "Thank you. Your submission has been received.", accepted: false }, 202);
+  const idempotencyKey = request.headers.get("idempotency-key")?.trim() ?? "";
+  if (!/^[A-Za-z0-9_-]{16,100}$/.test(idempotencyKey)) return json({ message: "Refresh the form and try again." }, 400);
   if (!hasEmailDelivery(kind)) return json({ message: "Your details passed validation, but email delivery is not configured yet." }, 503);
   if (process.env.NODE_ENV === "production" && !(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN)) {
     return json({ message: "Your details passed validation, but secure submission is not configured yet." }, 503);
   }
-  if (!(await rateLimit(request, kind))) return json({ message: "Too many attempts. Please wait and try again later." }, 429);
   try {
     if (!(await verifyTurnstile(parsed.data.turnstileToken, request))) return json({ message: "Please complete the security check and try again." }, 400);
-    const sent = await deliver(kind, parsed.data as Record<string, string | boolean | undefined>);
-    if (!sent) return json({ message: "Delivery is unavailable right now. Please try again later." }, 503);
-    return json({ message: "Thank you. Your submission has been sent." }, 200);
   } catch {
+    return json({ message: "The security check is temporarily unavailable. Please try again." }, 503);
+  }
+  const safeSubmission = { ...parsed.data };
+  delete safeSubmission.website;
+  delete safeSubmission.turnstileToken;
+  let reservation: Reservation | undefined;
+  try {
+    reservation = await reserveSubmission(kind, idempotencyKey, safeSubmission);
+    if (reservation.state === "conflict") return json({ message: "This form changed after the previous attempt. Please submit it again." }, 409);
+    if (reservation.state === "busy") {
+      return NextResponse.json({ message: "This submission is still being processed. Please wait a moment and retry." }, {
+        status: 409,
+        headers: { "Cache-Control": "no-store", "Retry-After": "3" },
+      });
+    }
+    if (reservation.state === "sent") {
+      return json({ message: `Thank you. Your submission has been sent. Reference: ${reservation.record.reference}.`, reference: reservation.record.reference, accepted: true }, 200);
+    }
+
+    const limit = await rateLimit(request, kind, parsed.data.email);
+    if (!limit.allowed) {
+      await releaseSubmission(reservation);
+      const retryAfter = Math.max(1, Math.ceil((limit.resetAt - Date.now()) / 1000));
+      return NextResponse.json({ message: "Too many attempts. Please wait and try again later." }, {
+        status: 429,
+        headers: { "Cache-Control": "no-store", "Retry-After": String(retryAfter) },
+      });
+    }
+    const submission = parsed.data as Record<string, string | boolean | undefined>;
+    const providerKey = `zest-${kind}-${reservation.identity}`;
+    const sent = await deliver(kind, submission, reservation.record, `${providerKey}-internal`);
+    if (!sent) {
+      await releaseSubmission(reservation);
+      return json({ message: "Delivery is unavailable right now. Please try again later." }, 503);
+    }
+    if (typeof submission.email === "string") await sendAcknowledgement(kind, submission.email, reservation.record.reference, `${providerKey}-ack`);
+    await finishSubmission(reservation);
+    return json({ message: `Thank you. Your submission has been sent. Reference: ${reservation.record.reference}.`, reference: reservation.record.reference, accepted: true }, 200);
+  } catch {
+    if (reservation?.state === "reserved") {
+      try { await releaseSubmission(reservation); } catch { /* The reservation expires automatically. */ }
+    }
     // Do not log form contents, recipient data or provider response bodies.
     return json({ message: "Delivery is unavailable right now. Please try again later." }, 503);
   }

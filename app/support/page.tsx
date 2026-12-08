@@ -4,6 +4,7 @@ import { Eyebrow, PageHero } from "@/components/ui";
 import { formEndpointReady } from "@/lib/form-config";
 import { publicContacts } from "@/lib/contacts";
 import { metadataFor } from "@/lib/site";
+import { TrackedEmailLink } from "@/components/tracked-email-link";
 
 export const metadata = metadataFor("Support | Zest AI", "Tell the Zest AI team what you need help with. Share a support request and we will route it to the right inbox.", "/support");
 
@@ -13,7 +14,7 @@ export default async function SupportPage() {
   return <>
     <PageHero label="Support" title={<>Let’s get you <em>unstuck.</em></>} description="Tell us what you need help with. We’ll make sure the right person has the context to respond." />
     <section className="page-body"><div className="container contact-grid support-grid">
-      <aside className="contact-aside"><Eyebrow>Support desk</Eyebrow><h2>Clear details help us move faster.</h2><p>Share the issue, what you expected to happen and what happened instead. Please leave passwords, access tokens and sensitive records out of the form.</p><div className="contact-note"><strong>Prefer email?</strong><br /><a href={`mailto:${publicContacts.support}`}>{publicContacts.support}</a> receives support requests.</div><div className="contact-note"><strong>What happens next?</strong><br />Your request is routed to the support inbox. If online delivery is unavailable, the form will tell you where to email it.</div></aside>
+      <aside className="contact-aside"><Eyebrow>Support desk</Eyebrow><h2>Clear details help us move faster.</h2><p>Share the issue, what you expected to happen and what happened instead. Please leave passwords, access tokens and sensitive records out of the form.</p><div className="contact-note"><strong>Prefer email?</strong><br /><TrackedEmailLink href={`mailto:${publicContacts.support}`} type="support" location="support_page">{publicContacts.support}</TrackedEmailLink> receives support requests.</div><div className="contact-note"><strong>What happens next?</strong><br />Your request is routed to the support inbox. If online delivery is unavailable, the form will tell you where to email it.</div></aside>
       <div><SupportForm ready={ready} siteKey={ready ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY : undefined} nonce={nonce} /></div>
     </div></section>
   </>;

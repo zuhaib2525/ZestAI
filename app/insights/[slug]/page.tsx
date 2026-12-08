@@ -24,13 +24,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const article = getArticle(slug);
   if (!article) notFound();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const jsonLd = {
+  const articleSchema = {
     "@context": "https://schema.org", "@type": "Article", headline: article.title,
     description: article.summary, datePublished: article.date, dateModified: article.date,
-    author: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
-    publisher: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
-    ...(siteConfig.origin ? { mainEntityOfPage: `${siteConfig.origin}/insights/${article.slug}` } : {}),
+    author: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}) },
+    publisher: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}) },
+    ...(siteConfig.origin && siteConfig.indexable ? { mainEntityOfPage: `${siteConfig.origin}/insights/${article.slug}` } : {}),
   };
+  const breadcrumbSchema = siteConfig.origin && siteConfig.indexable ? {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${siteConfig.origin}/` },
+      { "@type": "ListItem", position: 2, name: "Insights", item: `${siteConfig.origin}/insights` },
+      { "@type": "ListItem", position: 3, name: article.title, item: `${siteConfig.origin}/insights/${article.slug}` },
+    ],
+  } : null;
+  const jsonLd = breadcrumbSchema ? [articleSchema, breadcrumbSchema] : [articleSchema];
   const related = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
 
   return <>

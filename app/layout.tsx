@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ConsentManager } from "@/components/consent-manager";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const origin = siteConfig.origin;
 
 export const metadata: Metadata = {
-  ...(origin ? { metadataBase: new URL(origin) } : {}),
+  ...(origin && siteConfig.indexable ? { metadataBase: new URL(origin) } : {}),
   title: {
     default: "Zest AI — Intelligence that moves business forward",
     template: "%s — Zest AI",
@@ -27,7 +28,12 @@ export const metadata: Metadata = {
     title: "Zest AI — Intelligence that moves business forward",
     description: "Enterprise AI, intelligent automation and systems integration, designed around the way your business works.",
   },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  robots: {
+    index: siteConfig.indexable,
+    follow: siteConfig.indexable,
+    googleBot: { index: siteConfig.indexable, follow: siteConfig.indexable },
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -45,6 +51,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SiteHeader />
         <main id="main" nonce={nonce}>{children}</main>
         <SiteFooter />
+        <ConsentManager />
       </body>
     </html>
   );

@@ -1,9 +1,11 @@
 "use client";
 
-import { FormEvent, useCallback, useState } from "react";
+import { FormEvent, useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { TurnstileWidget } from "@/components/turnstile-widget";
 import { publicContacts } from "@/lib/contacts";
+import { trackFormError, trackFormStart, trackFormSubmission } from "@/lib/analytics";
+import { TrackedEmailLink } from "@/components/tracked-email-link";
 
 type Props = { ready: boolean; siteKey?: string; nonce?: string };
 
@@ -13,12 +15,14 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const [deliveryUnavailable, setDeliveryUnavailable] = useState(false);
+  const submissionKey = useRef("");
   const updateToken = useCallback((value: string) => setToken(value), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setFailed(false); setDeliveryUnavailable(false);
     if (!ready) {
       setMessage("Your application details are valid, but online email delivery is not configured for this preview.");
+      trackFormError("careers", "delivery");
       setFailed(true); setDeliveryUnavailable(true); setBusy(false);
       return;
     }
@@ -27,21 +31,29 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
     const payload = Object.fromEntries(formData.entries()) as Record<string, string | boolean>;
     payload.privacyAcknowledged = formData.get("privacyAcknowledged") === "on";
     payload.turnstileToken = token;
+    submissionKey.current ||= crypto.randomUUID();
     try {
-      const response = await fetch("/api/careers", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-      const result = await response.json() as { message?: string };
+      const response = await fetch("/api/careers", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": submissionKey.current }, body: JSON.stringify(payload) });
+      const result = await response.json() as { message?: string; accepted?: boolean };
       setMessage(result.message ?? (response.ok ? "Thank you. Your application has been sent." : "Please try again later."));
       setFailed(!response.ok);
       setDeliveryUnavailable(response.status === 503);
-      if (response.ok) { form.reset(); setToken(""); }
+      if (!response.ok) trackFormError("careers", response.status >= 500 || response.status === 429 ? "delivery" : "validation");
+      if ([400, 409, 422].includes(response.status)) submissionKey.current = "";
+      if (response.ok) {
+        if (result.accepted) trackFormSubmission("careers");
+        form.reset(); setToken("");
+        submissionKey.current = "";
+      }
     } catch {
+      trackFormError("careers", "network");
       setMessage("We could not reach the application service. Please try again later."); setFailed(true);
     } finally { setBusy(false); }
   }
 
   return (
     <div className="form-shell">
-      <form id="careers-form" onSubmit={submit}>
+      <form id="careers-form" onSubmit={submit} onFocusCapture={() => trackFormStart("careers")} onInvalidCapture={() => trackFormError("careers", "validation")}>
         <div className="honeypot" aria-hidden="true"><label htmlFor="career-website">Leave this field empty</label><input id="career-website" name="website" tabIndex={-1} autoComplete="off" /></div>
         <div className="form-grid">
           <div className="field"><label htmlFor="career-name">Name *</label><input id="career-name" name="name" autoComplete="name" maxLength={100} required /></div>
@@ -59,7 +71,7 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
           <div className="field-full"><label className="check-row"><input type="checkbox" name="privacyAcknowledged" required /><span>I have read the <Link href="/careers/privacy"><u>Recruitment Privacy Notice</u></Link> and agree to the use of these details to assess this application.</span></label></div>
         </div>
         <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
-        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role="status" aria-live="polite">{message}{deliveryUnavailable ? <> Email your application details to <a href={`mailto:${publicContacts.careers}`}>{publicContacts.careers}</a>.</> : null}</p> : null}
+        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{message}{deliveryUnavailable ? <> Email your application details to <TrackedEmailLink href={`mailto:${publicContacts.careers}`} type="careers" location="form_fallback">{publicContacts.careers}</TrackedEmailLink>.</> : null}</p> : null}
         <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Submit application"}<span aria-hidden="true">↗</span></button></div>
       </form>
     </div>

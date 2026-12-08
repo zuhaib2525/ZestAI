@@ -1,9 +1,11 @@
 "use client";
 
-import { FormEvent, useCallback, useState } from "react";
+import { FormEvent, useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { TurnstileWidget } from "@/components/turnstile-widget";
 import { publicContacts } from "@/lib/contacts";
+import { trackFormError, trackFormStart, trackFormSubmission } from "@/lib/analytics";
+import { TrackedEmailLink } from "@/components/tracked-email-link";
 
 type Props = { ready: boolean; siteKey?: string; nonce?: string };
 
@@ -13,6 +15,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const [deliveryUnavailable, setDeliveryUnavailable] = useState(false);
+  const submissionKey = useRef("");
   const updateToken = useCallback((value: string) => setToken(value), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -20,6 +23,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
     setBusy(true); setMessage(""); setFailed(false); setDeliveryUnavailable(false);
     if (!ready) {
       setMessage("Your details are valid, but online email delivery is not configured for this preview.");
+      trackFormError("contact", "delivery");
       setFailed(true); setDeliveryUnavailable(true); setBusy(false);
       return;
     }
@@ -28,21 +32,29 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
     const payload = Object.fromEntries(formData.entries()) as Record<string, string | boolean>;
     payload.privacyAcknowledged = formData.get("privacyAcknowledged") === "on";
     payload.turnstileToken = token;
+    submissionKey.current ||= crypto.randomUUID();
     try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-      const result = await response.json() as { message?: string };
+      const response = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": submissionKey.current }, body: JSON.stringify(payload) });
+      const result = await response.json() as { message?: string; accepted?: boolean };
       setMessage(result.message ?? (response.ok ? "Thank you. Your submission has been sent." : "Please try again later."));
       setFailed(!response.ok);
       setDeliveryUnavailable(response.status === 503);
-      if (response.ok) { form.reset(); setToken(""); }
+      if (!response.ok) trackFormError("contact", response.status >= 500 || response.status === 429 ? "delivery" : "validation");
+      if ([400, 409, 422].includes(response.status)) submissionKey.current = "";
+      if (response.ok) {
+        if (result.accepted) trackFormSubmission("contact");
+        form.reset(); setToken("");
+        submissionKey.current = "";
+      }
     } catch {
+      trackFormError("contact", "network");
       setMessage("We could not reach the form service. Please try again later."); setFailed(true);
     } finally { setBusy(false); }
   }
 
   return (
     <div className="form-shell">
-      <form id="contact-form" onSubmit={submit}>
+      <form id="contact-form" onSubmit={submit} onFocusCapture={() => trackFormStart("contact")} onInvalidCapture={() => trackFormError("contact", "validation")}>
         <div className="honeypot" aria-hidden="true"><label htmlFor="contact-website">Leave this field empty</label><input id="contact-website" name="website" tabIndex={-1} autoComplete="off" /></div>
         <div className="form-grid">
           <div className="field"><label htmlFor="contact-name">Name *</label><input id="contact-name" name="name" autoComplete="name" maxLength={100} required /></div>
@@ -70,7 +82,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
           <div className="field-full"><label className="check-row"><input type="checkbox" name="privacyAcknowledged" required /><span>I have read the <Link href="/privacy"><u>Privacy Notice</u></Link> and agree that the information above may be used to review and respond to this enquiry. This does not subscribe me to marketing.</span></label></div>
         </div>
         <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
-        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role="status" aria-live="polite">{message}{deliveryUnavailable ? <> Email your enquiry to <a href={`mailto:${publicContacts.enquiry}`}>{publicContacts.enquiry}</a>.</> : null}</p> : null}
+        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{message}{deliveryUnavailable ? <> Email your enquiry to <TrackedEmailLink href={`mailto:${publicContacts.enquiry}`} type="business" location="form_fallback">{publicContacts.enquiry}</TrackedEmailLink>.</> : null}</p> : null}
         <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Send enquiry"}<span aria-hidden="true">↗</span></button></div>
       </form>
     </div>

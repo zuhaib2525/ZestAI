@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { publicContacts } from "@/lib/contacts";
+import { CookieSettingsButton } from "@/components/cookie-settings-button";
+import { TrackedEmailLink } from "@/components/tracked-email-link";
 
 export function SiteFooter() {
   return (
@@ -28,10 +30,11 @@ export function SiteFooter() {
           <strong>Information</strong>
           <Link href="/contact">Contact</Link>
           <Link href="/support">Support</Link>
-          <a href={`mailto:${publicContacts.support}`}>{publicContacts.support}</a>
+          <TrackedEmailLink href={`mailto:${publicContacts.support}`} type="support" location="footer">{publicContacts.support}</TrackedEmailLink>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/cookies">Cookies</Link>
+          <CookieSettingsButton />
           <Link href="/security">Security</Link>
           <Link href="/accessibility">Accessibility</Link>
         </nav>

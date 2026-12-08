@@ -43,6 +43,7 @@ npx playwright install chromium
 - `/work` — selected organizations served; detailed case studies remain unpublished pending verification
 - `/careers` — career information and a general-application form
 - `/support` — support request form and direct support inbox
+- `/api/health` — liveness response; it does not report provider or secret state
 - `/careers/privacy` — recruitment privacy draft
 - `/contact` — enterprise enquiry form and direct email address
 - `/insights` and `/insights/[slug]` — editorial articles
@@ -55,9 +56,9 @@ npx playwright install chromium
 - Reusable layouts/components live in `src/components`; typed service, article and policy content live in `src/lib`.
 - Articles are maintained as structured TypeScript data in `src/lib/articles.ts`. This deliberately avoids a public CMS account until the company chooses one.
 - Three.js / React Three Fiber is dynamically imported for desktop users. Mobile and reduced-motion users receive a lightweight static scene; the story content remains in HTML.
-- Forms use Zod server validation and server-side Resend email delivery. No form data database or file upload endpoint is present.
-- In-memory form rate limiting is development-only. Production requests fail closed unless Upstash REST rate limiting is configured.
-- No analytics, advertising tags, tracking pixels or marketing list integration are installed.
+- Forms use Zod server validation, same-origin checks, size limits, honeypots, optional Turnstile and server-side Resend delivery. Delivered submissions receive a reference; acknowledgement emails are best-effort. No form database or file upload endpoint is present.
+- In-memory form rate limiting is development-only. Production requests fail closed unless Upstash REST rate limiting is configured; per-form limits use keyed hashes of trusted client IP and normalized email identifiers.
+- GA4 and Google Ads are optional, consent-gated integrations. No tag loads unless its ID is configured, the canonical production hostname is serving the site, and the visitor opts in. Form events contain only the form category, never entered values.
 
 ## Environment configuration
 
@@ -65,7 +66,9 @@ Copy `.env.example` to `.env.local` and replace placeholders only with verified 
 
 Contact submissions route to `contact@zestai.in`, career applications to `careers@zestai.in`, and support requests to `support@zestai.in` by default. These recipients can be overridden with `CONTACT_EMAIL`, `CAREERS_EMAIL` and `SUPPORT_EMAIL`. Actual form delivery still requires `RESEND_API_KEY`, a verified `EMAIL_FROM`, a canonical `NEXT_PUBLIC_SITE_URL`, and Upstash Redis REST credentials in production. The Turnstile site key and secret must be set together if enabled. Security and privacy contact placeholders in `.env.example` are not used by a mail route in this build.
 
-`NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are public build-time values for Next.js. All other credentials are server-only runtime secrets. A verified canonical domain, sender identity, legal entity or company location is not assumed.
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_INDEXING_ENABLED`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID` and Ads conversion labels are public build-time values. Keep indexing disabled on previews; set `NEXT_PUBLIC_INDEXING_ENABLED=true` only for the approved production hostname. Add the Google Search Console token as `GOOGLE_SITE_VERIFICATION` at build time. All other credentials are server-only runtime secrets. A verified sender identity, legal entity or company location is not assumed.
+
+To enable email delivery, configure a verified Resend sender and recipient mailboxes, `RESEND_API_KEY`, `EMAIL_FROM`, the three recipient variables, a valid canonical origin and Upstash credentials in the production environment. The code is wired for this configuration, but no provider credentials are present in the repository and delivery has not been live-tested. Optional analytics requires a real GA4 measurement ID; the primary Ads conversion additionally requires a real Ads ID and contact conversion label. No values are fabricated.
 
 ## Launch and quality status
 

@@ -118,6 +118,7 @@ export function ConsentManager() {
     window.dataLayer = window.dataLayer ?? [];
     window.gtag = (...args: [string, ...unknown[]]) => { window.dataLayer?.push(args); };
     window.gtag("consent", "default", denied);
+    window.gtag("js", new Date());
     window.gtag("consent", "update", consentUpdate(activeChoice));
     window.gtag("set", "ads_data_redaction", !activeChoice.advertising);
 

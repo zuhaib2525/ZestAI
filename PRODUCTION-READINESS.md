@@ -16,7 +16,7 @@ The website is prepared for a Vercel Preview build. The contact, careers and sup
 | High | Careers and support could not be treated as genuine accepted submissions without delivery configuration. | Both routes now share the validated email workflow and return a reference only after internal delivery. Live delivery is still unconfigured. |
 | High | No private resume storage, malware scanning, durable submission database or support dashboard exists. | No unsafe upload or false dashboard was added. Those features remain unimplemented and must be designed before collecting resumes or promising persistence. |
 | Medium | Preview hosts and unconfigured production builds could be indexed or emit incomplete canonical metadata. | Added explicit index opt-in, host-aware robots/sitemap behavior, noindex preview policy and canonical-host redirect logic. Production indexing remains off until configured. |
-| Medium | Analytics, Ads conversion and cookie choice needed a controlled, privacy-aware implementation. | Added consent-gated GA4 tracking for stream `G-64FYQTV1ZG`, the GTM container `GTM-5MVLM9RB`, Consent Mode v2 signals and non-PII event tracking. Production data receipt still needs verification. |
+| Medium | Analytics, Ads conversion and cookie choice needed a controlled, privacy-aware implementation. | Added GA4 stream `G-64FYQTV1ZG`, GTM container `GTM-5MVLM9RB`, Consent Mode v2 signals and non-PII event tracking. Production data receipt still needs verification. |
 | Medium | No reference identifier or protection against duplicate/replayed submissions. | Added short-lived idempotency state and provider idempotency keys. Production Redis configuration is required. |
 | Low | Operational monitoring was limited. | Added a minimal liveness endpoint at `/api/health`. No alerting or error-monitoring service is configured. |
 
@@ -95,7 +95,7 @@ The preferred canonical is `https://www.zestai.in`. When production indexing is 
 
 ## Analytics, GTM and Ads
 
-The site loads GA4 stream `G-64FYQTV1ZG` and GTM container `GTM-5MVLM9RB` only after a visitor opts into analytics or advertising on the canonical production host. It queues Consent Mode v2 defaults and the visitor's choice before measurement commands. GA4 uses the direct Google tag integration; do not add a second GA4 Google tag inside GTM or events may be counted twice. Consent choices are stored in a first-party `zest_consent` cookie for up to six months; users can reopen settings from the footer. Signals implemented: `analytics_storage`, `ad_storage`, `ad_user_data`, and `ad_personalization`.
+The site loads GTM container `GTM-5MVLM9RB` with Consent Mode v2 storage denied by default on the canonical production host, then sends the visitor's saved choice. Depending on tags configured in the container, Google may receive limited cookieless signals before consent. The direct GA4 tag for stream `G-64FYQTV1ZG` and non-essential measurement events are configured only after Analytics consent. Do not add a second GA4 Google tag inside GTM or events may be counted twice. Consent choices are stored in a first-party `zest_consent` cookie for up to six months; users can reopen settings from the footer. Signals implemented: `analytics_storage`, `ad_storage`, `ad_user_data`, and `ad_personalization`.
 
 Events implemented:
 

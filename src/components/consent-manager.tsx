@@ -89,6 +89,7 @@ export function ConsentManager() {
   const [advertising, setAdvertising] = useState(false);
   const lastPageView = useRef("");
   const gaConfigured = useRef(false);
+  const googleQueueInitialized = useRef(false);
   const open = preferencesOpen || (!choice && hasOptionalTags && !dismissed);
 
   useEffect(() => {
@@ -103,13 +104,12 @@ export function ConsentManager() {
   }, [choice]);
 
   useEffect(() => {
-    if (!choice) return;
     const activeChoice = {
-      analytics: choice.analytics && Boolean(gtmId || measurementId),
-      advertising: choice.advertising && Boolean(gtmId || adsId),
+      analytics: Boolean(choice?.analytics && (gtmId || measurementId)),
+      advertising: Boolean(choice?.advertising && (gtmId || adsId)),
     };
-    clearGoogleCookies(activeChoice);
-    if ((!activeChoice.analytics && !activeChoice.advertising) || !isAllowedAnalyticsHost()) {
+    if (choice) clearGoogleCookies(activeChoice);
+    if (!isAllowedAnalyticsHost()) {
       window.gtag?.("consent", "update", denied);
       lastPageView.current = "";
       document.getElementById("zest-google-tag")?.remove();
@@ -118,9 +118,12 @@ export function ConsentManager() {
 
     window.dataLayer = window.dataLayer ?? [];
     window.gtag = (...args: [string, ...unknown[]]) => { window.dataLayer?.push(args); };
-    window.gtag("consent", "default", denied);
-    window.gtag("js", new Date());
-    window.gtag("consent", "update", consentUpdate(activeChoice));
+    if (!googleQueueInitialized.current) {
+      window.gtag("consent", "default", denied);
+      window.gtag("js", new Date());
+      googleQueueInitialized.current = true;
+    }
+    if (choice) window.gtag("consent", "update", consentUpdate(activeChoice));
     window.gtag("set", "ads_data_redaction", !activeChoice.advertising);
 
     if (activeChoice.analytics && !gaConfigured.current) {
@@ -137,10 +140,6 @@ export function ConsentManager() {
     };
 
     const existing = document.getElementById("zest-google-tag") as HTMLScriptElement | null;
-    if (existing?.dataset.loaded === "true") {
-      sendPageView(pathname || "/");
-      return;
-    }
     const script = existing ?? document.createElement("script");
     script.id = "zest-google-tag";
     script.async = true;
@@ -149,13 +148,13 @@ export function ConsentManager() {
     if (nonce) script.nonce = nonce;
     if (!existing) {
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      script.onload = () => {
-        script.dataset.loaded = "true";
-        sendPageView(window.location.pathname || "/");
-      };
+      script.onload = () => { script.dataset.loaded = "true"; };
     }
     script.onerror = () => { /* Keep the site usable if analytics is unreachable. */ };
     if (!existing) document.head.appendChild(script);
+
+    if (!activeChoice.analytics) lastPageView.current = "";
+    else sendPageView(pathname || "/");
 
     if (activeChoice.analytics && !document.getElementById("zest-ga4-tag")) {
       const gaScript = document.createElement("script");
@@ -181,7 +180,7 @@ export function ConsentManager() {
       {open ? <section className="consent-panel" role="region" aria-label="Privacy preferences" aria-describedby="consent-description">
         <div className="consent-copy">
           <strong>Privacy preferences</strong>
-          <p id="consent-description">Google Tag Manager loads only after you enable analytics or advertising here. The site works without optional tags.</p>
+          <p id="consent-description">Google Tag Manager loads with storage denied by default. Analytics and advertising storage stay off unless you enable them here.</p>
         </div>
         {manage ? <div className="consent-options">
           <label><input type="checkbox" checked={analytics} disabled={!gtmId && !measurementId} onChange={(event) => setAnalytics(event.target.checked)} /> Analytics</label>

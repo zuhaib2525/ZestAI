@@ -47,7 +47,7 @@ For Resend, use a dedicated sending subdomain such as `send.zestai.in` and copy 
 - Resend or an equivalent transactional email provider and verified sender domain.
 - Upstash Redis REST or an approved production rate-limiting replacement.
 - Optional Cloudflare Turnstile account and production keys.
-- Google Search Console and Bing Webmaster Tools. GA4 and Ads tags are implemented as optional integrations and load only after visitor consent. Create and verify the actual measurement IDs and conversion labels before enabling them.
+- Google Search Console and Bing Webmaster Tools. GTM loads on the canonical production host with storage denied by default; GA4 measurement and optional Ads tags follow visitor consent. Confirm the configured IDs and use Tag Assistant to validate before launch.
 - Private object storage, malware scanning and a deletion/access-control design before adding resume upload.
 
 ## Operations

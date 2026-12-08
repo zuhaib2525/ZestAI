@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { siteConfig } from "@/lib/site";
+import { publicContacts } from "@/lib/contacts";
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-top">
+        <div className="footer-intro">
+          <Link className="brand" href="/" aria-label="Zest AI home">
+            <span className="brand-mark" aria-hidden="true" />
+            <span>ZEST</span><small>AI</small>
+          </Link>
+          <h2>Intelligence that moves business forward.</h2>
+          <p>{siteConfig.description}</p>
+          <Link className="text-link" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
+        </div>
+        <nav className="footer-column" aria-label="Explore">
+          <strong>Explore</strong>
+          <Link href="/services">Services</Link>
+          <Link href="/industries">Industries</Link>
+          <Link href="/work">Work</Link>
+          <Link href="/about">About</Link>
+          <Link href="/insights">Insights</Link>
+          <Link href="/careers">Careers</Link>
+        </nav>
+        <nav className="footer-column" aria-label="Policies and contact">
+          <strong>Information</strong>
+          <Link href="/contact">Contact</Link>
+          <Link href="/support">Support</Link>
+          <a href={`mailto:${publicContacts.support}`}>{publicContacts.support}</a>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/cookies">Cookies</Link>
+          <Link href="/security">Security</Link>
+          <Link href="/accessibility">Accessibility</Link>
+        </nav>
+      </div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</span>
+        <span>AI designed around people, process and purpose.</span>
+      </div>
+    </footer>
+  );
+}

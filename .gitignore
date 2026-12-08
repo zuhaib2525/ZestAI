@@ -1,0 +1,13 @@
+.next/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env*
+!.env.example
+next-env.d.ts
+/outputs/
+/work/
+/.DS_Store
+/tsconfig.tsbuildinfo

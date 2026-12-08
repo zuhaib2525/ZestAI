@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { CTA, Eyebrow, PageHero } from "@/components/ui";
+import { getService, services } from "@/lib/services";
+import { metadataFor, siteConfig } from "@/lib/site";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return services.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getService(slug);
+  if (!service) return {};
+  return metadataFor(service.title, `${service.intro} Learn about the process, business applications, potential benefits and important limitations.`, `/services/${service.slug}`);
+}
+
+export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service = getService(slug);
+  if (!service) notFound();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const jsonLd = {
+    "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.intro,
+    provider: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
+    ...(siteConfig.origin ? { url: `${siteConfig.origin}/services/${service.slug}` } : {}),
+  };
+
+  return <>
+    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    <PageHero label="Service" title={<>{service.title.split(" ").slice(0, -1).join(" ")} <em>{service.title.split(" ").slice(-1)}</em></>} description={service.intro} />
+    <section className="page-body"><div className="container">
+      <div className="body-copy"><Eyebrow>Business problem</Eyebrow><h2>Start with what is slowing work down.</h2><p>{service.problem}</p><h2>A solution shaped around your context.</h2><p>{service.solution}</p><h2>How the technology works</h2><p>{service.how}</p></div>
+      <div className="service-detail-grid">
+        <div className="service-detail-card"><strong>Business applications</strong>{service.applications.map((item) => <p key={item}>↗ {item}</p>)}</div>
+        <div className="service-detail-card"><strong>Potential benefits</strong>{service.benefits.map((item) => <p key={item}>↗ {item}</p>)}</div>
+        <div className="service-detail-card"><strong>Considerations</strong>{service.limitations.map((item) => <p key={item}>↗ {item}</p>)}</div>
+      </div>
+      <div className="body-copy"><h2>A clear implementation path</h2><ol><li>Understand the workflow, users, constraints and data.</li><li>Agree on the design, boundaries, evaluation cases and owners.</li><li>Build and test the smallest useful implementation.</li><li>Review real-world behavior, resolve exceptions and plan ongoing support.</li></ol><p>We propose the right level of delivery after we understand the scope. Timelines and outcomes depend on system access, data quality, vendor constraints and the decisions made during discovery.</p></div>
+    </div></section>
+    <CTA title={`Talk with us about ${service.title.toLowerCase()}.`} description="Bring your workflow, questions and constraints. We will help you decide what a sensible first step looks like." />
+  </>;
+}

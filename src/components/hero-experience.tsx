@@ -34,12 +34,12 @@ export function HeroExperience() {
       <div className="hero-sticky">
         {!staticExperience ? <IntelligentScene progress={progress} /> : <div className="scene-fallback" aria-hidden="true"><span /></div>}
         <div className="hero-copy">
-          <div className="eyebrow eyebrow-light">Enterprise AI · Intelligent automation</div>
-          <h1>Make complexity <em>work for you.</em></h1>
-          <p>We connect AI, automation and enterprise systems to make everyday business work simpler, clearer and more capable.</p>
+          <div className="eyebrow eyebrow-light">AI automation for work that has outgrown manual hand-offs</div>
+          <h1>Stop asking people to be the glue. <em>Let systems move.</em></h1>
+          <p>Zest AI designs intelligent workflows that carry context across your tools, so your team can spend more attention on the work only people can do.</p>
           <div className="hero-actions">
-            <ButtonLink href="/contact" variant="lime">Discuss your project</ButtonLink>
-            <ButtonLink href="/services" variant="outline">Explore our services</ButtonLink>
+            <ButtonLink href="/contact" variant="lime">Find the work to automate</ButtonLink>
+            <ButtonLink href="/services" variant="outline">See what’s possible</ButtonLink>
           </div>
         </div>
         {!staticExperience ? (

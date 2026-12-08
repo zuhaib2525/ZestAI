@@ -8,18 +8,17 @@ import { articles } from "@/lib/articles";
 import { siteConfig } from "@/lib/site";
 import { ClientLogoGrid } from "@/components/client-logo-grid";
 import { publicContacts } from "@/lib/contacts";
+import { AutomationJourney } from "@/components/automation-journey";
+import { FounderSpotlight } from "@/components/founder-spotlight";
+import { metadataFor } from "@/lib/site";
 
-export const metadata = {
-  title: "Enterprise AI & Automation Consultancy",
-  description: "Zest AI helps businesses connect artificial intelligence, intelligent automation and enterprise systems around the work that matters.",
-  ...(siteConfig.origin && siteConfig.indexable ? { alternates: { canonical: "/" } } : {}),
-};
+export const metadata = metadataFor("AI Automation & Intelligent Workflow Consulting", "Zest AI, founded by Tanvi Chugh, designs intelligent automation and connected workflows around the work people actually do.", "/");
 
 const problems = [
-  { title: "Work scattered across tools", text: "People repeat the same updates between inboxes, spreadsheets and systems that do not share context." },
-  { title: "Good data, hard to use", text: "Important information is locked in documents, policies and records that are difficult to search and act on." },
-  { title: "Growing volume, fixed capacity", text: "Teams need a better way to triage, route and prepare work without losing the care that complex decisions require." },
-  { title: "AI pilots without a path forward", text: "A promising demonstration still needs the right data, integrations, controls and operating owner to become useful." },
+  { title: "Your sharpest people move information by hand", text: "Copying a request from an inbox into a tracker is still work. So is finding context, retyping it and telling the next person what happens now." },
+  { title: "Every hand-off resets the conversation", text: "When context is scattered across tools, customers wait while teams reconstruct what has already happened." },
+  { title: "The work keeps multiplying", text: "More requests should not mean more chasing. Teams need a clearer way to triage, route and prepare work while people retain judgement." },
+  { title: "A promising AI demo meets the real workflow", text: "Useful AI needs the right data, systems, safeguards and an owner after launch. Without those, the pilot stays a pilot." },
 ];
 
 const method = [
@@ -43,6 +42,14 @@ export default async function HomePage() {
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "customer support", email: publicContacts.support, availableLanguage: "English" },
     ],
+    founder: {
+      "@type": "Person",
+      "@id": siteConfig.indexable && siteConfig.origin ? `${siteConfig.origin}/about#tanvi-chugh` : undefined,
+      name: "Tanvi Chugh",
+      jobTitle: "Founder",
+      knowsAbout: ["AI automation", "Business process automation", "Intelligent workflows"],
+      alumniOf: { "@type": "EducationalOrganization", name: "Indian School of Business", address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" } },
+    },
     knowsAbout: ["Artificial intelligence", "Intelligent automation", "Enterprise systems integration", "AI consulting"],
   };
   const website = {
@@ -60,8 +67,8 @@ export default async function HomePage() {
       <section className="section">
         <div className="container">
           <div className="intro-grid">
-            <div><Eyebrow>Business first. Intelligence by design.</Eyebrow><h2>Technology should make good work <span className="serif" style={{ color: "#668153", fontStyle: "italic" }}>flow.</span></h2></div>
-            <div className="intro-aside"><p>We help business and technology leaders turn operational friction into clear, connected systems. The work starts with understanding the process, then choosing technology that earns its place.</p><ButtonLink href="/about" variant="outline">How we work</ButtonLink></div>
+            <div><Eyebrow>Business first. Intelligence by design.</Eyebrow><h2>Your best people shouldn’t be the <span className="serif" style={{ color: "#668153", fontStyle: "italic" }}>glue.</span></h2></div>
+            <div className="intro-aside"><p>They should be solving the hard problems, serving customers and making good decisions—not carrying context from one disconnected tool to another. We start with the work, then design the system around it.</p><ButtonLink href="/about" variant="outline">Meet the founder</ButtonLink></div>
           </div>
           <div className="stat-strip" style={{ marginTop: 64 }}>
             {["Start with the work", "Use AI with intent", "Keep people in control", "Design for operation"].map((item, i) => <div className="stat-item" key={item}><strong>0{i + 1} / {item}</strong><span>{["Business context", "Practical application", "Clear hand-offs", "Long-term ownership"][i]}</span></div>)}
@@ -85,6 +92,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <AutomationJourney />
 
       <section className="section">
         <div className="container">
@@ -116,12 +125,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 10 }}>
-        <div className="container work-panel">
-          <div className="work-panel-copy"><div><Eyebrow>Client partners</Eyebrow><h3>Good work is built together.</h3><p>We’ve had the opportunity to work with teams at these organizations.</p></div><Link className="text-link" href="/work">Meet our clients <span aria-hidden="true">↗</span></Link></div>
-          <div className="work-art" aria-hidden="true"><span>Intelligence, in context</span></div>
-        </div>
-      </section>
+      <div className="section" style={{ paddingTop: 14, paddingBottom: 14 }}><div className="container"><FounderSpotlight /></div></div>
 
       <section className="section">
         <div className="container">
@@ -151,7 +155,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <CTA title="Let’s build something intelligent." />
+      <CTA title="What work is your team ready to stop carrying by hand?" description="Bring us one repeated task, one clumsy hand-off or one promising AI idea. We’ll help you find the first workflow worth changing." />
     </>
   );
 }

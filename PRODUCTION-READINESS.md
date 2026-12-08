@@ -162,3 +162,12 @@ For a Preview, push a revert commit to the branch or close the Preview. For a fu
 - No database-backed submission recovery, resumes, malware scanning, admin dashboard, persistent ticket system or alerting integration exists.
 - Production indexing is intentionally opt-in and should remain off until the production domain is verified.
 - The final accessibility, legal, production security, SEO validation and performance measurements listed above still need an account-enabled production-like run.
+
+## Review update — 2026-12-09
+
+- The homepage now includes an interactive workflow journey and a founder spotlight. The About page adds Tanvi Chugh’s MBA from ISB Hyderabad, several years with Morgan Stanley, and the business-first automation story, using only the founder background supplied by the owner. It does not add unsupported metrics, awards, testimonials or project outcomes.
+- Public policy pages now use readable, implementation-specific language and the supplied contact addresses. Internal compliance and launch records retain the unresolved production requirements; the public pages no longer display bracketed fields or a “launch draft” banner.
+- A failed form submission no longer exposes preview configuration wording. It gives a clear email fallback to the relevant supplied inbox and does not report success unless the server confirms delivery.
+- This checkout has no `.vercel` project link, no Vercel CLI, and no values for GA4, Ads, Search Console verification, Resend, sender identity or Upstash. Chrome account automation tools are not connected in this chat. The GitHub remote is available, but these account checks and live configuration could not be completed.
+- Consequently, no live GA4/Ads collection, Search Console verification, email delivery or production rate limiting is claimed. The code remains ready for real account values, and production indexing stays disabled until the canonical domain is confirmed.
+- Local verification on this review: `npm run typecheck`, `npm run lint`, `npm test` (9 tests), `npm run build` (35 routes) and `npm run test:e2e` (5 browser tests) all passed. The initial browser run reused a stale local preview; after stopping it and updating old copy assertions, all five tests passed against the fresh build.

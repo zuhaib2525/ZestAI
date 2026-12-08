@@ -4,8 +4,8 @@ test("desktop homepage keeps the business story and security headers available",
   await page.setViewportSize({ width: 1440, height: 900 });
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "Make complexity work for you." })).toBeVisible();
-  await expect(page.locator(".hero-actions").getByRole("link", { name: "Discuss your project" })).toHaveAttribute("href", "/contact");
+  await expect(page.getByRole("heading", { level: 1, name: /Stop asking people to be the glue.*Let systems move/ })).toBeVisible();
+  await expect(page.locator(".hero-actions").getByRole("link", { name: "Find the work to automate" })).toHaveAttribute("href", "/contact");
   const headers = response?.headers() ?? {};
   expect(headers["content-security-policy"]).toMatch(/script-src[^;]*nonce-/);
   expect(headers["content-security-policy"]).not.toMatch(/script-src[^;]*unsafe-(inline|eval)/);
@@ -97,7 +97,7 @@ test("client gallery and all public forms render, validate and show the right in
   await page.locator("input[name=privacyAcknowledged]").check();
   await page.route("**/api/contact", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
   await page.getByRole("button", { name: /Send enquiry/ }).click();
-  await expect(page.locator(".form-status")).toContainText(/not configured|unavailable/);
+  await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
   await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:contact@zestai.in");
   await page.screenshot({ path: "work/contact-form.png", fullPage: true });
   await expect(page.locator(".legal-banner")).toHaveCount(0);
@@ -112,7 +112,7 @@ test("client gallery and all public forms render, validate and show the right in
   await page.locator("input[name=privacyAcknowledged]").check();
   await page.route("**/api/careers", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
   await page.getByRole("button", { name: /Submit application/ }).click();
-  await expect(page.locator(".form-status")).toContainText(/not configured|unavailable/);
+  await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
   await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:careers@zestai.in");
   await expect(page.locator(".legal-banner")).toHaveCount(0);
 
@@ -127,7 +127,7 @@ test("client gallery and all public forms render, validate and show the right in
   await page.locator("input[name=privacyAcknowledged]").check();
   await page.route("**/api/support", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
   await page.getByRole("button", { name: /Send support request/ }).click();
-  await expect(page.locator(".form-status")).toContainText(/not configured|unavailable/);
+  await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
   await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:support@zestai.in");
   await expect(page.locator(".legal-banner")).toHaveCount(0);
 });

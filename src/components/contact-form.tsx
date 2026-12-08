@@ -22,7 +22,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
     event.preventDefault();
     setBusy(true); setMessage(""); setFailed(false); setDeliveryUnavailable(false);
     if (!ready) {
-      setMessage("Your details are valid, but online email delivery is not configured for this preview.");
+      setMessage("This form could not be submitted online.");
       trackFormError("contact", "delivery");
       setFailed(true); setDeliveryUnavailable(true); setBusy(false);
       return;
@@ -48,7 +48,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
       }
     } catch {
       trackFormError("contact", "network");
-      setMessage("We could not reach the form service. Please try again later."); setFailed(true);
+      setMessage("We could not reach the form service."); setFailed(true); setDeliveryUnavailable(true);
     } finally { setBusy(false); }
   }
 
@@ -82,7 +82,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
           <div className="field-full"><label className="check-row"><input type="checkbox" name="privacyAcknowledged" required /><span>I have read the <Link href="/privacy"><u>Privacy Notice</u></Link> and agree that the information above may be used to review and respond to this enquiry. This does not subscribe me to marketing.</span></label></div>
         </div>
         <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
-        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{message}{deliveryUnavailable ? <> Email your enquiry to <TrackedEmailLink href={`mailto:${publicContacts.enquiry}`} type="business" location="form_fallback">{publicContacts.enquiry}</TrackedEmailLink>.</> : null}</p> : null}
+        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{deliveryUnavailable ? <>We couldn’t send this online. Email your enquiry to <TrackedEmailLink href={`mailto:${publicContacts.enquiry}`} type="business" location="form_fallback">{publicContacts.enquiry}</TrackedEmailLink> instead.</> : message}</p> : null}
         <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Send enquiry"}<span aria-hidden="true">↗</span></button></div>
       </form>
     </div>

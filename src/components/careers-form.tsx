@@ -21,7 +21,7 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setFailed(false); setDeliveryUnavailable(false);
     if (!ready) {
-      setMessage("Your application details are valid, but online email delivery is not configured for this preview.");
+      setMessage("This application could not be submitted online.");
       trackFormError("careers", "delivery");
       setFailed(true); setDeliveryUnavailable(true); setBusy(false);
       return;
@@ -47,7 +47,7 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
       }
     } catch {
       trackFormError("careers", "network");
-      setMessage("We could not reach the application service. Please try again later."); setFailed(true);
+      setMessage("We could not reach the application service."); setFailed(true); setDeliveryUnavailable(true);
     } finally { setBusy(false); }
   }
 
@@ -71,7 +71,7 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
           <div className="field-full"><label className="check-row"><input type="checkbox" name="privacyAcknowledged" required /><span>I have read the <Link href="/careers/privacy"><u>Recruitment Privacy Notice</u></Link> and agree to the use of these details to assess this application.</span></label></div>
         </div>
         <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
-        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{message}{deliveryUnavailable ? <> Email your application details to <TrackedEmailLink href={`mailto:${publicContacts.careers}`} type="careers" location="form_fallback">{publicContacts.careers}</TrackedEmailLink>.</> : null}</p> : null}
+        {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{deliveryUnavailable ? <>We couldn’t send this online. Email your application to <TrackedEmailLink href={`mailto:${publicContacts.careers}`} type="careers" location="form_fallback">{publicContacts.careers}</TrackedEmailLink> instead.</> : message}</p> : null}
         <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Submit application"}<span aria-hidden="true">↗</span></button></div>
       </form>
     </div>

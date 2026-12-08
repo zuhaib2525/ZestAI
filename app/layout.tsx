@@ -11,22 +11,22 @@ const origin = siteConfig.origin;
 export const metadata: Metadata = {
   ...(origin && siteConfig.indexable ? { metadataBase: new URL(origin) } : {}),
   title: {
-    default: "Zest AI — Intelligence that moves business forward",
+    default: "Zest AI — AI automation for work that has outgrown manual hand-offs",
     template: "%s — Zest AI",
   },
-  description: "Enterprise AI, intelligent automation and systems integration, designed around the way your business works.",
+  description: "Zest AI designs intelligent automation and connected workflows around the way business actually works.",
   applicationName: "Zest AI",
   icons: { icon: "/favicon.svg", apple: "/icon.svg" },
   openGraph: {
     type: "website",
     siteName: "Zest AI",
-    title: "Zest AI — Intelligence that moves business forward",
-    description: "Enterprise AI, intelligent automation and systems integration, designed around the way your business works.",
+    title: "Zest AI — AI automation for work that has outgrown manual hand-offs",
+    description: "Zest AI designs intelligent automation and connected workflows around the way business actually works.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zest AI — Intelligence that moves business forward",
-    description: "Enterprise AI, intelligent automation and systems integration, designed around the way your business works.",
+    title: "Zest AI — AI automation for work that has outgrown manual hand-offs",
+    description: "Zest AI designs intelligent automation and connected workflows around the way business actually works.",
   },
   robots: {
     index: siteConfig.indexable,

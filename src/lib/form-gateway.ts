@@ -30,6 +30,43 @@ function json(body: unknown, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
+function logDependencyFailure(kind: FormKind, stage: string, error: unknown) {
+  const details = error && typeof error === "object" ? error as {
+    name?: unknown;
+    status?: unknown;
+    statusCode?: unknown;
+    code?: unknown;
+    message?: unknown;
+  } : undefined;
+  const status = typeof details?.statusCode === "number" ? details.statusCode : details?.status;
+  const code = typeof details?.code === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(details.code)
+    ? details.code
+    : undefined;
+  const message = typeof details?.message === "string" ? details.message.toLowerCase() : "";
+  const errorCategory = typeof status === "number" && status >= 400
+    ? "provider_http_error"
+    : /unauthori[sz]ed|invalid.{0,12}token|authentication|forbidden/.test(message)
+      ? "authentication"
+      : /read.?only|permission|access control|\bacl\b/.test(message)
+        ? "permission"
+        : /timeout|timed out|abort/.test(message)
+          ? "timeout"
+          : /network|fetch|socket|econn/.test(message)
+            ? "network"
+            : "provider_error";
+
+  // Keep provider diagnostics useful without logging form data, email addresses,
+  // request headers, response bodies, URLs, or credential values.
+  console.error("[form] dependency failure", {
+    kind,
+    stage,
+    errorCategory,
+    errorName: typeof details?.name === "string" ? details.name.slice(0, 60) : "UnknownError",
+    ...(typeof status === "number" ? { statusCode: status } : {}),
+    ...(code ? { code } : {}),
+  });
+}
+
 function getIp(request: NextRequest) {
   // Vercel overwrites its client-IP headers at ingress. Other production hosts must
   // set x-real-ip at a trusted proxy; never fall back to a client-controlled XFF list.
@@ -222,6 +259,7 @@ async function deliver(kind: FormKind, data: Record<string, string | boolean | u
     html: `<div style="margin:0;background:#f4f2ec;padding:28px 12px;font-family:Arial,sans-serif;color:#17252d"><div style="box-sizing:border-box;width:100%;max-width:640px;margin:0 auto;background:#fff;padding:30px 28px;border-top:4px solid #8ca66e"><p style="margin:0 0 20px;font-size:12px;letter-spacing:3px;font-weight:700;color:#526744">ZEST AI</p><h1 style="margin:0 0 10px;font-size:23px;font-weight:600">New ${escapeHtml(label.toLowerCase())}</h1><p style="margin:0 0 24px;color:#5d686d;font-size:13px;line-height:1.6">Submitted ${escapeHtml(submittedAt)}</p><p style="margin:0 0 18px;font-size:13px"><strong>Reference:</strong> ${escapeHtml(reference)}</p><table role="presentation" style="width:100%;border-collapse:collapse;border-top:1px solid #e6e9e5;font-size:13px">${rows}</table></div></div>`,
     text: `ZEST AI — New ${label.toLowerCase()}\nSubmitted: ${submittedAt}\nReference: ${reference}\n\n${Object.entries(data).filter(([key]) => !["website", "turnstileToken", "privacyAcknowledged"].includes(key)).map(([key, value]) => `${key}: ${value ?? ""}`).join("\n")}`,
   }, { idempotencyKey });
+  if (result.error) logDependencyFailure(kind, "resend_send", result.error);
   return !result.error;
 }
 
@@ -272,13 +310,15 @@ export async function handleForm(request: NextRequest, kind: FormKind) {
   }
   try {
     if (!(await verifyTurnstile(parsed.data.turnstileToken, request))) return json({ message: "Please complete the security check and try again." }, 400);
-  } catch {
+  } catch (error) {
+    logDependencyFailure(kind, "turnstile_verify", error);
     return json({ message: "The security check is temporarily unavailable. Please try again." }, 503);
   }
   const safeSubmission = { ...parsed.data };
   delete safeSubmission.website;
   delete safeSubmission.turnstileToken;
   let reservation: Reservation | undefined;
+  let stage = "redis_reserve_submission";
   try {
     reservation = await reserveSubmission(kind, idempotencyKey, safeSubmission);
     if (reservation.state === "conflict") return json({ message: "This form changed after the previous attempt. Please submit it again." }, 409);
@@ -292,6 +332,7 @@ export async function handleForm(request: NextRequest, kind: FormKind) {
       return json({ message: `Thank you. Your submission has been sent. Reference: ${reservation.record.reference}.`, reference: reservation.record.reference, accepted: true }, 200);
     }
 
+    stage = "redis_rate_limit";
     const limit = await rateLimit(request, kind, parsed.data.email);
     if (!limit.allowed) {
       await releaseSubmission(reservation);
@@ -303,15 +344,18 @@ export async function handleForm(request: NextRequest, kind: FormKind) {
     }
     const submission = parsed.data as Record<string, string | boolean | undefined>;
     const providerKey = `zest-${kind}-${reservation.identity}`;
+    stage = "resend_send";
     const sent = await deliver(kind, submission, reservation.record, `${providerKey}-internal`);
     if (!sent) {
       await releaseSubmission(reservation);
       return json({ message: "Delivery is unavailable right now. Please try again later." }, 503);
     }
     if (typeof submission.email === "string") await sendAcknowledgement(kind, submission.email, reservation.record.reference, `${providerKey}-ack`);
+    stage = "redis_finalize_submission";
     await finishSubmission(reservation);
     return json({ message: `Thank you. Your submission has been sent. Reference: ${reservation.record.reference}.`, reference: reservation.record.reference, accepted: true }, 200);
-  } catch {
+  } catch (error) {
+    logDependencyFailure(kind, stage, error);
     if (reservation?.state === "reserved") {
       try { await releaseSubmission(reservation); } catch { /* The reservation expires automatically. */ }
     }

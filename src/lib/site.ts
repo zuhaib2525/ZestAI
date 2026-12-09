@@ -3,7 +3,10 @@ export const siteConfig = {
   tagline: "Let people think. Let systems move.",
   description: "Zest AI designs intelligent automation and connected workflows around the way business actually works.",
   origin: (() => {
-    const value = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+    const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+    const value = !configured || configured.includes("YOUR-VERIFIED-DOMAIN")
+      ? (process.env.NODE_ENV === "production" ? "https://www.zestai.in" : undefined)
+      : configured;
     if (!value || value.includes("YOUR-VERIFIED-DOMAIN")) return undefined;
     try {
       const url = new URL(value);

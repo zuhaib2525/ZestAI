@@ -6,7 +6,7 @@ import { Resend } from "resend";
 import { randomUUID } from "node:crypto";
 import { careerSchema, contactSchema, supportSchema } from "@/lib/form-schemas";
 import { formRecipient } from "@/lib/contacts";
-import { hasEmailDelivery } from "@/lib/form-config";
+import { hasEmailDelivery, upstashRestCredentials } from "@/lib/form-config";
 import { siteConfig } from "@/lib/site";
 
 type FormKind = "contact" | "careers" | "support";
@@ -17,7 +17,10 @@ const redisLimits: Partial<Record<FormKind, Ratelimit>> = {};
 let redisClient: Redis | undefined;
 let resend: Resend | undefined;
 
-function getRedis(url = process.env.UPSTASH_REDIS_REST_URL, token = process.env.UPSTASH_REDIS_REST_TOKEN) {
+function getRedis(url?: string, token?: string) {
+  const configured = upstashRestCredentials();
+  url ??= configured.url;
+  token ??= configured.token;
   if (!url || !token) return undefined;
   redisClient ??= new Redis({ url, token });
   return redisClient;
@@ -38,8 +41,7 @@ function getIp(request: NextRequest) {
 }
 
 async function rateLimit(request: NextRequest, kind: FormKind, email: string) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const { url, token } = upstashRestCredentials();
   const address = getIp(request);
   const limit = kind === "careers" ? 3 : 5;
   const window = kind === "careers" ? "1 h" : "15 m";
@@ -72,7 +74,7 @@ async function rateLimit(request: NextRequest, kind: FormKind, email: string) {
 }
 
 function submissionIdentity(kind: FormKind, idempotencyKey: string, payload: unknown) {
-  const secret = process.env.UPSTASH_REDIS_REST_TOKEN || "zest-local-idempotency";
+  const secret = upstashRestCredentials().token || "zest-local-idempotency";
   const identity = createHmac("sha256", secret).update(`${kind}:${idempotencyKey}`).digest("hex");
   const payloadDigest = createHmac("sha256", secret).update(JSON.stringify(payload)).digest("hex");
   return { identity, payloadDigest };
@@ -264,7 +266,8 @@ export async function handleForm(request: NextRequest, kind: FormKind) {
   const idempotencyKey = request.headers.get("idempotency-key")?.trim() ?? "";
   if (!/^[A-Za-z0-9_-]{16,100}$/.test(idempotencyKey)) return json({ message: "Refresh the form and try again." }, 400);
   if (!hasEmailDelivery(kind)) return json({ message: "Your details passed validation, but email delivery is not configured yet." }, 503);
-  if (process.env.NODE_ENV === "production" && !(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN)) {
+  const redisCredentials = upstashRestCredentials();
+  if (process.env.NODE_ENV === "production" && !(redisCredentials.url && redisCredentials.token)) {
     return json({ message: "Your details passed validation, but secure submission is not configured yet." }, 503);
   }
   try {

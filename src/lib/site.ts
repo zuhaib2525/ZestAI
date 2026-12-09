@@ -2,8 +2,9 @@ export const siteConfig = {
   name: "ZestAI",
   alternateName: "ZestAI India",
   linkedin: "https://www.linkedin.com/company/zestai-in/",
+  googleBusinessProfile: "https://share.google/1iUpUGoufZE2HlvwB",
   tagline: "Let people think. Let systems move.",
-  description: "ZestAI India designs AI automation, software and connected business workflows for organisations in Mumbai and across India.",
+  description: "ZestAI India is an AI automation and software development company based in Malad, Mumbai, serving businesses across India.",
   origin: (() => {
     const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
     const value = !configured || configured.includes("YOUR-VERIFIED-DOMAIN")

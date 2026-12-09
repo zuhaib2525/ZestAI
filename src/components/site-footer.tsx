@@ -26,6 +26,7 @@ export function SiteFooter() {
           <Link href="/insights">Insights</Link>
           <Link href="/careers">Careers</Link>
           {siteConfig.linkedin ? <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> : null}
+          {siteConfig.googleBusinessProfile ? <a href={siteConfig.googleBusinessProfile} target="_blank" rel="noreferrer">Google Business Profile</a> : null}
         </nav>
         <nav className="footer-column" aria-label="Policies and contact">
           <strong>Information</strong>

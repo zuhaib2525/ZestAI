@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return metadataFor(service.title, `${service.title} for businesses in Mumbai and across India. ${service.short}`, `/services/${service.slug}`);
+  return metadataFor(service.title, `${service.title} for businesses in Malad and Mumbai, with delivery across India. ${service.short}`, `/services/${service.slug}`);
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,7 +28,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const serviceSchema = {
     "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.intro,
     provider: { "@type": "Organization", name: siteConfig.name, alternateName: siteConfig.alternateName, ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}) },
-    areaServed: [{ "@type": "City", name: "Mumbai" }, { "@type": "Country", name: "India" }],
+    areaServed: [{ "@type": "Place", name: "Malad, Mumbai", containedInPlace: { "@type": "City", name: "Mumbai" } }, { "@type": "City", name: "Mumbai" }, { "@type": "Country", name: "India" }],
     ...(siteConfig.origin && siteConfig.indexable ? { url: `${siteConfig.origin}/services/${service.slug}` } : {}),
   };
   const breadcrumbSchema = siteConfig.origin && siteConfig.indexable ? {

@@ -13,6 +13,7 @@ Earn qualified enquiries by making each service easy to understand, crawl and ev
 - `/sitemap.xml` includes the public information, service and article pages, including policy pages, only on the canonical production hostname.
 - Open Graph and Twitter metadata at the site and page level.
 - Organization, WebSite, ContactPoint, Service, Article and BreadcrumbList JSON-LD use the supplied public emails and existing page content; Mumbai and India are described as service areas, not office addresses. No LocalBusiness, Review, JobPosting, award, rating or fabricated case-study schema is emitted.
+- The WebSite's preferred name is `ZestAI India`, with `ZestAI` and `zestai.in` alternatives to distinguish it from the similarly named US lender. The founder-confirmed LinkedIn company profile is connected as an Organization `sameAs` identity and footer link.
 - Every page uses a unique title/description, canonical path, Open Graph and Twitter metadata; a branded Open Graph card is generated at `/opengraph-image`.
 - Responsive layouts, reduced-motion support, image-free custom illustrations and consent-gated optional analytics scripts.
 

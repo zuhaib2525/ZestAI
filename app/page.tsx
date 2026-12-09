@@ -36,6 +36,7 @@ export default async function HomePage() {
     "@id": siteConfig.indexable && siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
     name: siteConfig.name,
     alternateName: siteConfig.alternateName,
+    sameAs: [siteConfig.linkedin],
     description: siteConfig.description,
     ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}),
     ...(siteConfig.origin && siteConfig.indexable ? { logo: `${siteConfig.origin}/icon.svg` } : {}),
@@ -61,8 +62,8 @@ export default async function HomePage() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteConfig.name,
-    alternateName: siteConfig.alternateName,
+    name: siteConfig.alternateName,
+    alternateName: [siteConfig.name, "zestai.in"],
     ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, publisher: { "@id": `${siteConfig.origin}/#organization` } } : {}),
   };
 

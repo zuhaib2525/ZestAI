@@ -34,7 +34,7 @@ export function HeroExperience() {
       <div className="hero-sticky">
         {!staticExperience ? <IntelligentScene progress={progress} /> : <div className="scene-fallback" aria-hidden="true"><span /></div>}
         <div className="hero-copy">
-          <div className="eyebrow eyebrow-light">ZestAI · AI automation for businesses in Mumbai & across India</div>
+          <div className="eyebrow eyebrow-light">ZestAI India · AI automation for businesses in Mumbai & across India</div>
           <h1>Stop asking people to be the glue. <em>Let systems move.</em></h1>
           <p>ZestAI designs AI automation and custom software that carry context across your tools, so your team can spend more attention on the work only people can do.</p>
           <div className="hero-actions">

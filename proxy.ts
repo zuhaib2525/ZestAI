@@ -33,7 +33,8 @@ export function proxy(request: NextRequest) {
   }
   const canonicalHost = siteConfig.origin ? new URL(siteConfig.origin).hostname.toLowerCase() : undefined;
   const requestHost = request.nextUrl.hostname.toLowerCase();
-  if (siteConfig.indexable && canonicalHost?.startsWith("www.") && requestHost === canonicalHost.slice(4)) {
+  const isProductionDeployment = isProduction && process.env.VERCEL_ENV !== "preview";
+  if (isProductionDeployment && canonicalHost?.startsWith("www.") && requestHost === canonicalHost.slice(4)) {
     const destination = new URL(request.nextUrl.pathname + request.nextUrl.search, siteConfig.origin);
     response.headers.set("Location", destination.toString());
     return new NextResponse(null, { status: 308, headers: response.headers });
@@ -45,5 +46,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

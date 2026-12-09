@@ -17,8 +17,8 @@ export function FounderSpotlight({ variant = "compact" }: { variant?: "compact" 
         <h2 id={`founder-title-${variant}`}>
           {compact ? <>Build from the work <em>people actually do.</em></> : <>A business lens on automation. <em>A builder’s eye for what comes next.</em></>}
         </h2>
-        <p>Tanvi Chugh brings deep experience in automation. After working with Morgan Stanley over several years and earning an MBA from the Indian School of Business in Hyderabad, she built Zest AI to help businesses move repetitive work into intelligent, connected flows.</p>
-        {!compact ? <p>Her starting point is the work itself: the hand-offs, repeated decisions and missing context that quietly consume a team’s attention. Zest AI pairs automation with clear rules, useful integrations and human judgement—so technology earns its place in the business.</p> : null}
+        <p>Tanvi Chugh brings deep experience in automation. After working with Morgan Stanley over several years and earning an MBA from the Indian School of Business in Hyderabad, she built ZestAI to help businesses move repetitive work into intelligent, connected flows.</p>
+        {!compact ? <p>Her starting point is the work itself: the hand-offs, repeated decisions and missing context that quietly consume a team’s attention. ZestAI pairs automation with clear rules, useful integrations and human judgement—so technology earns its place in the business.</p> : null}
         <div className="founder-credentials" aria-label="Founder background">
           <div><small>Focus</small><strong>Automation</strong></div>
           <div><small>Experience</small><strong>Morgan Stanley</strong></div>

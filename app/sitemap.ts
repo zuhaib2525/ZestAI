@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const host = (await headers()).get("host")?.split(":")[0]?.toLowerCase();
   const canonicalHost = siteConfig.origin ? new URL(siteConfig.origin).hostname.toLowerCase() : undefined;
   if (!siteConfig.indexable || !siteConfig.origin || !canonicalHost || host !== canonicalHost) return [];
-  const stablePages = ["", "/about", "/services", "/industries", "/work", "/careers", "/contact", "/support", "/insights"];
+  const stablePages = ["", "/about", "/services", "/industries", "/work", "/careers", "/contact", "/support", "/insights", "/privacy", "/terms", "/cookies", "/data-processing", "/security", "/accessibility", "/careers/privacy"];
   return [
     ...stablePages.map((path) => ({ url: `${siteConfig.origin}${path || "/"}`, changeFrequency: "monthly" as const, priority: path === "" ? 1 : 0.7 })),
     ...services.map(({ slug }) => ({ url: `${siteConfig.origin}/services/${slug}`, changeFrequency: "monthly" as const, priority: 0.65 })),

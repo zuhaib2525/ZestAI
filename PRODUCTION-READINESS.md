@@ -15,7 +15,7 @@ The website is prepared for a Vercel Preview build. The contact, careers and sup
 | High | Public form endpoints lacked a configured, production-ready delivery and shared abuse-control path. | Added provider-backed email, fail-closed production readiness, distributed rate limits, idempotency and safe responses. Awaiting account credentials and live verification. |
 | High | Careers and support could not be treated as genuine accepted submissions without delivery configuration. | Both routes now share the validated email workflow and return a reference only after internal delivery. Live delivery is still unconfigured. |
 | High | No private resume storage, malware scanning, durable submission database or support dashboard exists. | No unsafe upload or false dashboard was added. Those features remain unimplemented and must be designed before collecting resumes or promising persistence. |
-| Medium | Preview hosts and unconfigured production builds could be indexed or emit incomplete canonical metadata. | Added explicit index opt-in, host-aware robots/sitemap behavior, noindex preview policy and canonical-host redirect logic. Production indexing remains off until configured. |
+| Medium | Preview hosts and unconfigured production builds could be indexed or emit incomplete canonical metadata. | Production is now indexable by default, Vercel Preview remains noindex, and robots/sitemap/canonical host behavior is explicit. Confirm the configured Production URL and deployed output in Search Console. |
 | Medium | Analytics, Ads conversion and cookie choice needed a controlled, privacy-aware implementation. | Added GA4 stream `G-64FYQTV1ZG`, GTM container `GTM-5MVLM9RB`, Consent Mode v2 signals and non-PII event tracking. Production data receipt still needs verification. |
 | Medium | No reference identifier or protection against duplicate/replayed submissions. | Added short-lived idempotency state and provider idempotency keys. Production Redis configuration is required. |
 | Low | Operational monitoring was limited. | Added a minimal liveness endpoint at `/api/health`. No alerting or error-monitoring service is configured. |
@@ -53,7 +53,6 @@ Set public identifiers only where required. Keep provider secrets in Vercel's en
 | Variable | Scope | Use |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Production build | `https://www.zestai.in` after confirming the canonical host. |
-| `NEXT_PUBLIC_INDEXING_ENABLED` | Production `true`; Preview/Development `false` | Explicit search indexing opt-in. Keep false until the domain is confirmed. |
 | `GOOGLE_SITE_VERIFICATION` | Production, after verification | Search Console HTML-token verification value. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Production build, optional | Real GA4 `G-...` Measurement ID. |
 | `NEXT_PUBLIC_GOOGLE_ADS_ID` | Production build, optional | Real Google Ads `AW-...` ID. |
@@ -89,9 +88,9 @@ No GA4, Ads, GTM, database, storage or error-monitoring IDs are fabricated. `SEC
 
 ## SEO and structured data
 
-The preferred canonical is `https://www.zestai.in`. When production indexing is enabled and the request host matches, public routes can emit canonical/Open Graph metadata, `robots.txt` and a host-matched sitemap; the apex host redirects to `www`. Preview and noncanonical hosts are marked `noindex`. Policy routes remain `noindex`. JSON-LD includes accurate Organization and WebSite data, Service and BreadcrumbList for service pages, and Article and BreadcrumbList for insight pages. No JobPosting is emitted without a genuine vacancy, and no Review, LocalBusiness, rating, fabricated award or outcome is added.
+The preferred canonical is `https://www.zestai.in`. Production routes emit canonical/Open Graph metadata, `robots.txt` and a host-matched sitemap; the apex host redirects to `www`. Preview and noncanonical hosts are marked `noindex`. Public policy routes are crawlable. JSON-LD includes Organization and WebSite data, Mumbai/India service areas, Service and BreadcrumbList for service pages, and Article and BreadcrumbList for insight pages. No physical office address, LocalBusiness, JobPosting, Review, rating, fabricated award or outcome is added.
 
-`NEXT_PUBLIC_INDEXING_ENABLED` currently defaults off. Before turning it on, confirm the business name/ownership, canonical host, live deployment and page metadata. Then add `zestai.in` as a Domain property in Search Console, verify using Google's exact TXT token in GoDaddy, inspect key production URLs, submit `https://www.zestai.in/sitemap.xml`, and monitor coverage and Core Web Vitals. Add the same site to Bing Webmaster Tools. Indexing and ranking timing are not guaranteed.
+Production indexing is on by default in code. Confirm the Production deployment uses `NEXT_PUBLIC_SITE_URL=https://www.zestai.in`, add `zestai.in` as a Domain property in Search Console, verify using Google's exact TXT token in GoDaddy, inspect key production URLs, submit `https://www.zestai.in/sitemap.xml`, and monitor coverage and Core Web Vitals. Add the same site to Bing Webmaster Tools. Indexing and ranking timing are not guaranteed.
 
 ## Analytics, GTM and Ads
 
@@ -143,9 +142,9 @@ Estimated starting platform spend is $0/month on eligible free tiers or about $2
 1. **Confirm inboxes:** verify `contact@zestai.in`, `careers@zestai.in` and `support@zestai.in` exist and have correct owners/retention.
 2. **Create email delivery:** Resend → Domains → Add Domain (`send.zestai.in`) → copy its generated DNS records to GoDaddy; verify the domain; create an API key; set `EMAIL_FROM` and `RESEND_API_KEY` in Vercel Production.
 3. **Create Redis:** Upstash Console → Create Database → choose a region aligned with the Vercel function region → REST API → copy URL/token into Vercel Production.
-4. **Set Vercel variables:** Project → Settings → Environment Variables. Add the production values from the table above in Production scope. Keep preview indexing false and do not expose secrets in Preview. Add Turnstile keys as a pair if enabled.
+4. **Set Vercel variables:** Project → Settings → Environment Variables. Add the production values from the table above in Production scope. Preview deployments are marked noindex in code; do not expose secrets in Preview. Add Turnstile keys as a pair if enabled.
 5. **Set DNS/domain:** Vercel Project → Settings → Domains, add `www.zestai.in` and `zestai.in`, apply only the exact Vercel DNS instructions in GoDaddy, and preserve Workspace MX. Verify both hosts and apex-to-www redirect before indexing.
-6. **Enable indexing:** after the verified production deployment works, set `NEXT_PUBLIC_INDEXING_ENABLED=true` for Production, redeploy, and verify canonical tags, `robots.txt`, sitemap, Organization/Service/Article schema and noindex on Preview.
+6. **Verify indexing:** after the SEO branch is deployed to Production, verify canonical tags, `robots.txt`, sitemap, Organization/Service/Article schema and noindex on Preview.
 7. **Add measurement IDs:** GA4 Admin → Data streams for the Measurement ID; Google Ads Goals → Conversions for the contact-conversion ID/label. Keep tags disabled until consent copy, privacy notice and account configuration are approved. Configure only one primary Ads lead conversion path.
 8. **Verify:** submit controlled test forms to the real destination inboxes, test retry/rate limits and Turnstile, inspect Vercel logs for redaction, and run Search Console/Tag Assistant. Do not use production analytics with automated tests.
 9. **Review legal and operations:** confirm privacy notice, processor terms, data region, mailbox retention, staff access, incident owner, and whether a durable encrypted lead store or private resume workflow is required before expanding collection.
@@ -160,7 +159,7 @@ For a Preview, push a revert commit to the branch or close the Preview. For a fu
 
 - Email delivery, real recipient inboxes, Redis, Turnstile, Vercel Preview, production custom-domain DNS/HTTPS, Google integrations and Search Console await external credentials/configuration.
 - No database-backed submission recovery, resumes, malware scanning, admin dashboard, persistent ticket system or alerting integration exists.
-- Production indexing is intentionally opt-in and should remain off until the production domain is verified.
+- Production indexing is enabled by default in the SEO implementation; Search Console verification and inspection are still manual.
 - The final accessibility, legal, production security, SEO validation and performance measurements listed above still need an account-enabled production-like run.
 
 ## Review update — 2026-12-09
@@ -169,5 +168,5 @@ For a Preview, push a revert commit to the branch or close the Preview. For a fu
 - Public policy pages now use readable, implementation-specific language and the supplied contact addresses. Internal compliance and launch records retain the unresolved production requirements; the public pages no longer display bracketed fields or a “launch draft” banner.
 - A failed form submission no longer exposes preview configuration wording. It gives a clear email fallback to the relevant supplied inbox and does not report success unless the server confirms delivery.
 - This checkout has no `.vercel` project link, no Vercel CLI, and no values for GA4, Ads, Search Console verification, Resend, sender identity or Upstash. Chrome account automation tools are not connected in this chat. The GitHub remote is available, but these account checks and live configuration could not be completed.
-- Consequently, no live GA4/Ads collection, Search Console verification, email delivery or production rate limiting is claimed. The code remains ready for real account values, and production indexing stays disabled until the canonical domain is confirmed.
+- Consequently, no live GA4/Ads collection, Search Console verification, email delivery or production rate limiting is claimed. The code remains ready for real account values; production indexing is enabled in the SEO implementation but the live deployment could not be verified from this workspace.
 - Local verification on this review: `npm run typecheck`, `npm run lint`, `npm test` (9 tests), `npm run build` (35 routes) and `npm run test:e2e` (5 browser tests) all passed. The initial browser run reused a stale local preview; after stopping it and updating old copy assertions, all five tests passed against the fresh build.

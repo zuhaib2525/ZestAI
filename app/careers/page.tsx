@@ -6,7 +6,7 @@ import { publicContacts } from "@/lib/contacts";
 import { metadataFor } from "@/lib/site";
 import { TrackedEmailLink } from "@/components/tracked-email-link";
 
-export const metadata = metadataFor("Careers at Zest AI", "Join a team building intelligent systems that redefine how businesses operate. Explore our culture and share a general application.", "/careers");
+export const metadata = metadataFor("Careers at ZestAI", "Join a team building intelligent systems that redefine how businesses operate. Explore our culture and share a general application.", "/careers");
 
 export default async function CareersPage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;

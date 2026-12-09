@@ -6,7 +6,7 @@ import { publicContacts } from "@/lib/contacts";
 import { metadataFor } from "@/lib/site";
 import { TrackedEmailLink } from "@/components/tracked-email-link";
 
-export const metadata = metadataFor("Support | Zest AI", "Tell the Zest AI team what you need help with. Share a support request and we will route it to the right inbox.", "/support");
+export const metadata = metadataFor("Support", "Tell the ZestAI team what you need help with. Share a support request and we will route it to the right inbox.", "/support");
 
 export default async function SupportPage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;

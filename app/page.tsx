@@ -12,7 +12,7 @@ import { AutomationJourney } from "@/components/automation-journey";
 import { FounderSpotlight } from "@/components/founder-spotlight";
 import { metadataFor } from "@/lib/site";
 
-export const metadata = metadataFor("AI Automation & Intelligent Workflow Consulting", "Zest AI, founded by Tanvi Chugh, designs intelligent automation and connected workflows around the work people actually do.", "/");
+export const metadata = metadataFor("ZestAI | AI Automation & Software Development Company in Mumbai", "ZestAI helps businesses in Mumbai and across India with AI automation, customer support workflows, AI agents and custom software development.", "/");
 
 const problems = [
   { title: "Your sharpest people move information by hand", text: "Copying a request from an inbox into a tracker is still work. So is finding context, retyping it and telling the next person what happens now." },
@@ -35,8 +35,14 @@ export default async function HomePage() {
     "@type": "Organization",
     "@id": siteConfig.indexable && siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
     name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
     description: siteConfig.description,
     ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}),
+    ...(siteConfig.origin && siteConfig.indexable ? { logo: `${siteConfig.origin}/icon.svg` } : {}),
+    areaServed: [
+      { "@type": "City", name: "Mumbai", containedInPlace: { "@type": "Country", name: "India" } },
+      { "@type": "Country", name: "India" },
+    ],
     contactPoint: [
       { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
@@ -56,6 +62,7 @@ export default async function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
     ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, publisher: { "@id": `${siteConfig.origin}/#organization` } } : {}),
   };
 
@@ -68,7 +75,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="intro-grid">
             <div><Eyebrow>Business first. Intelligence by design.</Eyebrow><h2>Your best people shouldn’t be the <span className="serif" style={{ color: "#668153", fontStyle: "italic" }}>glue.</span></h2></div>
-            <div className="intro-aside"><p>They should be solving the hard problems, serving customers and making good decisions—not carrying context from one disconnected tool to another. We start with the work, then design the system around it.</p><ButtonLink href="/about" variant="outline">Meet the founder</ButtonLink></div>
+            <div className="intro-aside"><p>They should be solving the hard problems, serving customers and making good decisions—not carrying context from one disconnected tool to another. We start with the work, then design the system around it.</p><p>ZestAI is an AI automation and software development company serving businesses in Mumbai and across India.</p><ButtonLink href="/about" variant="outline">Meet the founder</ButtonLink></div>
           </div>
           <div className="stat-strip" style={{ marginTop: 64 }}>
             {["Start with the work", "Use AI with intent", "Keep people in control", "Design for operation"].map((item, i) => <div className="stat-item" key={item}><strong>0{i + 1} / {item}</strong><span>{["Business context", "Practical application", "Clear hand-offs", "Long-term ownership"][i]}</span></div>)}
@@ -136,7 +143,7 @@ export default async function HomePage() {
 
       <section className="section" style={{ background: "#ebe7dc" }}>
         <div className="container intro-grid">
-          <div><Eyebrow>Why Zest AI</Eyebrow><h2>Good technology makes sense to the people who use it.</h2></div>
+          <div><Eyebrow>Why ZestAI</Eyebrow><h2>Good technology makes sense to the people who use it.</h2></div>
           <div className="intro-aside"><p>We bring business context into technical decisions. We explain trade-offs plainly, design for the systems already in place and build room for uncertainty, review and change.</p><Link className="text-link" href="/about">Get to know our approach <span aria-hidden="true">↗</span></Link></div>
         </div>
       </section>

@@ -1,7 +1,8 @@
 export const siteConfig = {
-  name: "Zest AI",
+  name: "ZestAI",
+  alternateName: "ZestAI India",
   tagline: "Let people think. Let systems move.",
-  description: "Zest AI designs intelligent automation and connected workflows around the way business actually works.",
+  description: "ZestAI designs AI automation, software and connected business workflows for organisations in Mumbai and across India.",
   origin: (() => {
     const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
     const value = !configured || configured.includes("YOUR-VERIFIED-DOMAIN")
@@ -11,24 +12,25 @@ export const siteConfig = {
     try {
       const url = new URL(value);
       if (url.protocol !== "https:" && process.env.NODE_ENV === "production") return undefined;
+      if (url.hostname.toLowerCase() === "zestai.in") url.hostname = "www.zestai.in";
       return url.origin;
     } catch {
       return undefined;
     }
   })(),
-  // Preview deployments stay out of search until the production owner opts in.
-  indexable: process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_INDEXING_ENABLED === "true",
+  // Vercel previews remain noindex; the production site is crawlable by default.
+  indexable: process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview",
 };
 
 export function metadataFor(title: string, description: string, path: string) {
-  const restrictedIndexPaths = new Set(["/privacy", "/terms", "/cookies", "/data-processing", "/security", "/accessibility", "/careers/privacy"]);
+  const absoluteTitle = path === "/" ? title : `${title} | ZestAI`;
   return {
-    title,
+    title: { absolute: absoluteTitle },
     description,
     ...(siteConfig.origin && siteConfig.indexable ? { alternates: { canonical: path } } : {}),
-    ...(!siteConfig.indexable || restrictedIndexPaths.has(path) ? { robots: { index: false, follow: false } } : {}),
-    openGraph: { title, description, type: "website", ...(siteConfig.origin && siteConfig.indexable ? { url: path } : {}) },
-    twitter: { card: "summary_large_image" as const, title, description },
+    ...(!siteConfig.indexable ? { robots: { index: false, follow: false } } : {}),
+    openGraph: { title: absoluteTitle, description, type: "website", siteName: siteConfig.alternateName, images: ["/opengraph-image"], ...(siteConfig.origin && siteConfig.indexable ? { url: path } : {}) },
+    twitter: { card: "summary_large_image" as const, title: absoluteTitle, description, images: ["/opengraph-image"] },
   };
 }
 

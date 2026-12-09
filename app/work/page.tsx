@@ -2,7 +2,7 @@ import { ClientLogoGrid } from "@/components/client-logo-grid";
 import { Eyebrow, PageHero } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
-export const metadata = metadataFor("Organizations We've Worked With | Zest AI", "Meet a selection of organizations we’ve worked with across industries.", "/work");
+export const metadata = metadataFor("Organizations We've Worked With", "Meet a selection of organizations ZestAI has worked with across industries.", "/work");
 
 export default function WorkPage() {
   return <>

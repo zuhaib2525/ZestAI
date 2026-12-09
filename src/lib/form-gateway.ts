@@ -229,10 +229,10 @@ async function sendAcknowledgement(kind: FormKind, email: string, reference: str
   if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return;
   resend ??= new Resend(process.env.RESEND_API_KEY);
   const content = kind === "contact"
-    ? "Your project enquiry has reached the Zest AI team."
+    ? "Your project enquiry has reached the ZestAI team."
     : kind === "careers"
-      ? "Your application has reached the Zest AI team."
-      : "Your support request has reached the Zest AI team.";
+      ? "Your application has reached the ZestAI team."
+      : "Your support request has reached the ZestAI team.";
   try {
     await resend.emails.send({
       from: process.env.EMAIL_FROM,

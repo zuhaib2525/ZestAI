@@ -30,10 +30,10 @@ export function ClientLogoGrid() {
     <ul className="client-logo-grid" aria-label="Organizations served">
       {clientOrganizations.map((organization, index) => <li className="client-logo-card" key={organization.name} style={{ "--card-index": index } as CSSProperties}>
         <div className="client-card-head"><span>0{index + 1}</span><span>FIELD RECORD</span></div>
-        <div className="client-logo-face"><span className="client-face-glint" aria-hidden="true" /><Image src={organization.src} alt="" width={organization.width} height={organization.height} sizes="(max-width: 700px) 40vw, (max-width: 1000px) 28vw, 17vw" /></div>
+        <div className="client-logo-face"><span className="client-face-glint" aria-hidden="true" /><Image src={organization.src} alt={`${organization.name} logo`} width={organization.width} height={organization.height} sizes="(max-width: 700px) 40vw, (max-width: 1000px) 28vw, 17vw" /></div>
         <div className="client-card-foot"><strong>{organization.name}</strong><span>CLIENT PARTNER</span></div>
       </li>)}
     </ul>
-    <div className="client-stage-foot"><span>SELECTED CLIENTS</span><span>ZEST AI · ORGANIZATION SERIES</span></div>
+    <div className="client-stage-foot"><span>SELECTED CLIENTS</span><span>ZESTAI · ORGANIZATION SERIES</span></div>
   </div>;
 }

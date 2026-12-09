@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <Link className="brand" href="/" aria-label="Zest AI home">
+      <Link className="brand" href="/" aria-label="ZestAI home">
         <span className="brand-mark" aria-hidden="true" />
         <span>ZEST</span><small>AI</small>
       </Link>

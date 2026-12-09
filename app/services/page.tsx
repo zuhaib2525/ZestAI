@@ -3,7 +3,7 @@ import { CTA, PageHero, SectionHeading } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 import { services } from "@/lib/services";
 
-export const metadata = metadataFor("AI Automation & Enterprise Technology Services", "Explore AI consulting, workflow and business process automation, agent development, conversational AI and enterprise integration services.", "/services");
+export const metadata = metadataFor("AI Automation Services in Mumbai & India", "Looking for an AI automation agency? Explore workflow automation, customer support automation, AI agents and custom software for Mumbai and India businesses.", "/services");
 
 export default function ServicesPage() {
   return <>

@@ -2,17 +2,18 @@
 
 ## Search objective
 
-Earn qualified international enquiries by making each service easy to understand, crawl and evaluate. No search position is guaranteed. The brand and canonical domain must be cleared before a public indexing campaign because “Zest AI” is already used by a US AI lending company.
+Earn qualified enquiries by making each service easy to understand, crawl and evaluate. The target market supplied by the founder is Mumbai and India. No search position is guaranteed. The name “Zest AI” is also used by an established US AI lending company, so the Indian site consistently identifies itself as “ZestAI” and uses the geographic alternate site name “ZestAI India.” Name selection and trademark clearance remain the company’s responsibility.
 
 ## Technical foundation implemented
 
 - Server-rendered Next.js App Router pages; service/article content is present in HTML.
 - Separate service routes, article routes, metadata, descriptive page headings and internal links.
-- Configurable canonical origin; canonicals and absolute social URLs are emitted only when the origin is valid, indexing is explicitly enabled for production and the request host matches.
-- `/robots.txt` blocks indexing by default and on noncanonical hosts; the production hostname allows public pages and disallows `/api/` only when `NEXT_PUBLIC_INDEXING_ENABLED=true`.
-- `/sitemap.xml` contains intended public pages only when indexing is enabled and the request host matches the configured canonical hostname.
+- Canonical origin defaults to `https://www.zestai.in` for production and remains configurable with `NEXT_PUBLIC_SITE_URL`; production is indexable by default while Vercel Preview remains noindex.
+- `/robots.txt` allows public pages on the canonical production hostname and disallows `/api/`; Preview and noncanonical hosts are blocked.
+- `/sitemap.xml` includes the public information, service and article pages, including policy pages, only on the canonical production hostname.
 - Open Graph and Twitter metadata at the site and page level.
-- Organization, WebSite, ContactPoint, Service, Article and BreadcrumbList JSON-LD use only supplied public emails and existing page content. No LocalBusiness, Review, JobPosting, award, rating or fabricated case-study schema is emitted.
+- Organization, WebSite, ContactPoint, Service, Article and BreadcrumbList JSON-LD use the supplied public emails and existing page content; Mumbai and India are described as service areas, not office addresses. No LocalBusiness, Review, JobPosting, award, rating or fabricated case-study schema is emitted.
+- Every page uses a unique title/description, canonical path, Open Graph and Twitter metadata; a branded Open Graph card is generated at `/opengraph-image`.
 - Responsive layouts, reduced-motion support, image-free custom illustrations and consent-gated optional analytics scripts.
 
 ## Search intent and page map
@@ -34,7 +35,7 @@ Keyword themes below come from the founder’s brief and page intent. Search vol
 
 ## Markets and localization
 
-The initial architecture supports India, UAE, UK, EU/EEA, US, Singapore and other markets without asserting a physical office, current engagement or project-specific results. The Work page lists five founder-confirmed organizations served; this does not establish local presence or active contracts. Do not create pages such as `/ai-company-in-dubai` by replacing a city name. Add a region page only after the business confirms it actively serves that market and can provide differentiated evidence: local operating details, a relevant use case, applicable privacy/contract terms, local support and genuinely useful content. Keep one canonical service page where search intent is the same.
+The site targets Mumbai and India as service areas without claiming a street address or walk-in office. The Work page lists founder-confirmed organizations served; this does not establish local presence or active contracts. Do not create thin location pages by swapping city names. Add another region page only after the business confirms it actively serves that market and can provide differentiated evidence: local operating details, relevant use cases, applicable privacy/contract terms, local support and genuinely useful content. Keep one canonical service page where search intent is the same.
 
 ## 90-day content and authority plan
 
@@ -63,7 +64,7 @@ Target “good” field values from Google’s current documentation: LCP ≤2.5
 ## Current limitations
 
 - Search volume and keyword difficulty have not been researched with authenticated keyword tools.
-- The domain and legal identity are not set, so canonical URLs and an indexable sitemap are intentionally withheld.
-- No Search Console, Bing, GA4 or Google Ads account is connected. Search Console verification is supported through `GOOGLE_SITE_VERIFICATION`.
+- Production canonical URLs and indexable sitemap are emitted by default; confirm `NEXT_PUBLIC_SITE_URL=https://www.zestai.in` and the live www-to-apex redirect after deployment.
+- Search Console, Bing, GA4 or Google Ads account access is not connected to this code workspace. Search Console verification is supported through `GOOGLE_SITE_VERIFICATION`.
 - The `/work` page may list the five founder-confirmed organizations served using supplied logos. Detailed case studies, endorsements and outcome claims remain unpublished pending verification and appropriate approval.
 - Page one rankings cannot be promised.

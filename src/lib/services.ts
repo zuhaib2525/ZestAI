@@ -43,7 +43,7 @@ export const services: Service[] = [
     limitations: ["Agent outputs can still be wrong or incomplete.", "Agents should not receive broad production permissions or make consequential decisions without appropriate controls."],
   },
   {
-    slug: "business-process-automation", title: "Business Process Automation", short: "Remove avoidable friction from operational work.",
+    slug: "business-process-automation", title: "Business Workflow Automation Services", short: "Remove avoidable friction from operational work.",
     intro: "Process engineering and automation for repeatable work that crosses teams, tools and approval boundaries.",
     problem: "Legacy procedures and fragmented systems can make routine work slow, opaque and hard to improve.",
     solution: "We map the current process, simplify avoidable steps and implement automation with ownership, exception handling and measurable service indicators.",
@@ -53,7 +53,7 @@ export const services: Service[] = [
     limitations: ["Automation cannot repair unclear policy or missing ownership by itself.", "The change may require process and role updates in addition to software."],
   },
   {
-    slug: "customer-support-automation", title: "Customer Support Automation", short: "Give service teams context, consistency and control.",
+    slug: "customer-support-automation", title: "AI Customer Support Automation", short: "Give service teams context, consistency and control.",
     intro: "Support tooling that helps customers find answers and helps agents resolve requests with relevant, governed information.",
     problem: "High volumes of repeated questions can consume agent time, while fragmented knowledge makes accurate responses harder.",
     solution: "We connect approved knowledge and support systems to assist with triage, retrieval and draft responses, keeping escalation visible.",

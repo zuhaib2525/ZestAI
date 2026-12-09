@@ -32,11 +32,13 @@ export default async function HomePage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const org = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "@id": siteConfig.indexable && siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
     name: siteConfig.name,
     alternateName: siteConfig.alternateName,
     sameAs: [siteConfig.linkedin, siteConfig.googleBusinessProfile],
+    email: publicContacts.enquiry,
+    address: { "@type": "PostalAddress", ...siteConfig.address },
     description: siteConfig.description,
     ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}),
     ...(siteConfig.origin && siteConfig.indexable ? { logo: `${siteConfig.origin}/icon.svg` } : {}),

@@ -15,6 +15,7 @@ export function SiteFooter() {
           </Link>
           <h2>Intelligence that moves business forward.</h2>
           <p>{siteConfig.description}</p>
+          <p>{siteConfig.addressDisplay}</p>
           <Link className="text-link" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
         </div>
         <nav className="footer-column" aria-label="Explore">

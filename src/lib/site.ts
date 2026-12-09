@@ -3,6 +3,14 @@ export const siteConfig = {
   alternateName: "ZestAI India",
   linkedin: "https://www.linkedin.com/company/zestai-in/",
   googleBusinessProfile: "https://share.google/1iUpUGoufZE2HlvwB",
+  address: {
+    streetAddress: "Office No. 202, Ijmima Complex, Malad Mindspace Backroad, Mindspace",
+    addressLocality: "Malad West",
+    addressRegion: "Mumbai, Maharashtra",
+    postalCode: "400064",
+    addressCountry: "IN",
+  },
+  addressDisplay: "Office No. 202, Ijmima Complex, Malad Mindspace Backroad, Malad, Mindspace, Malad West, Mumbai, Maharashtra 400064, India",
   tagline: "Let people think. Let systems move.",
   description: "ZestAI India is an AI automation and software development company based in Malad, Mumbai, serving businesses across India.",
   origin: (() => {

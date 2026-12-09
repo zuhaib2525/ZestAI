@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/ui";
+import { siteConfig } from "@/lib/site";
 
 export function FounderSpotlight({ variant = "compact" }: { variant?: "compact" | "full" }) {
   const compact = variant === "compact";
@@ -25,6 +26,7 @@ export function FounderSpotlight({ variant = "compact" }: { variant?: "compact" 
           <div><small>MBA</small><strong>ISB · Hyderabad</strong></div>
         </div>
         {compact ? <Link className="founder-link" href="/about">Meet Tanvi <span aria-hidden="true">↗</span></Link> : null}
+        {siteConfig.linkedin ? <a className="founder-link" href={siteConfig.linkedin} target="_blank" rel="noreferrer">Follow ZestAI on LinkedIn <span aria-hidden="true">↗</span></a> : null}
       </div>
     </section>
   );

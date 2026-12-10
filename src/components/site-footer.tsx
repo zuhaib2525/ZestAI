@@ -13,15 +13,18 @@ export function SiteFooter() {
             <span className="brand-mark" aria-hidden="true" />
             <span>ZEST</span><small>AI</small>
           </Link>
-          <h2>AI-native services for critical operations.</h2>
+          <h2>AI-native financial operations for global supply chains.</h2>
           <p>{siteConfig.description}</p>
           <p>{siteConfig.addressDisplay}</p>
           <Link className="text-link" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
         </div>
         <nav className="footer-column" aria-label="Explore">
           <strong>Explore</strong>
-          <Link href="/solutions">Solutions</Link>
-          <Link href="/technology">Technology</Link>
+          <Link href="/solutions">Services</Link>
+          <Link href="/solutions/freight-invoice-audit">Freight invoice audit</Link>
+          <Link href="/solutions/accounts-payable-exception-management">Accounts payable exceptions</Link>
+          <Link href="/solutions/supplier-payment-reconciliation">Supplier and payment reconciliation</Link>
+          <Link href="/technology">Our approach</Link>
           <Link href="/demo">Workflow example</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/work">Work</Link>

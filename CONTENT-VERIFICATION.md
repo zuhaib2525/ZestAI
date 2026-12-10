@@ -6,9 +6,9 @@ This register tracks owner-supplied facts, public client references and service 
 
 | Claim | Source | Public wording |
 | --- | --- | --- |
-| ZestAI is an AI-native managed services company based in Mumbai, India. | Owner brief and company contact details. | Describe the managed outcome model and the team's responsibility for recurring work. Do not imply market leadership or measured impact. |
-| Finance operations, freight invoice auditing and security questionnaire/evidence operations are the primary service areas. | Owner's latest brief. | Present as three focused service lines with scoped deliverables and clear review ownership. |
-| Tax preparation operations support is offered to qualified tax firms under professional direction. | Owner's clarification in this brief. | Limit the service to document organization, workpaper preparation and workflow administration. The qualified tax professional retains tax advice, review and filing. Agree client authorization and data handling before intake. |
+| ZestAI is building AI-native financial operations for global supply chains. | Owner's latest positioning brief. | Use this positioning; describe shared execution technology as in development. |
+| Freight invoice auditing and cost recovery is the flagship pilot, connected to AP exception management and supplier/payment reconciliation pilots. | Owner's latest positioning brief. | Show deliverables, workflow, pilot status, authorization boundaries and no guaranteed savings or recovery. |
+| Initial target customers include importers, exporters, wholesalers, distributors, manufacturers and logistics-intensive businesses in the United States, United Kingdom, UAE, Canada, Australia and Switzerland. | Owner's latest positioning brief. | Describe these as target customer profiles and markets, not current coverage or customer relationships. |
 | Tanvi Chugh is the founder; she worked at Morgan Stanley and studied at ISB Hyderabad. | Owner-supplied founder facts. | State only the name, founder role, employer and school. Do not add a degree, role, dates, awards, achievements or personal story without confirmation. |
 
 ## Selected client relationships
@@ -27,10 +27,9 @@ Names and marks identify past client relationships. They do not imply endorsemen
 
 ## Service and technology claims
 
-- Service descriptions are presented as ZestAI's current managed service offers under the owner's direction. Avoid guaranteed savings, turnaround, accuracy, volume or availability claims unless supported by current operating records.
-- The invoice workflow page uses fixed example records and deterministic rules. Public copy calls it an illustrative workflow example. Its counts are not ZestAI operating metrics.
-- The service delivery explanation describes an AI-assisted operating model. Do not claim a proprietary model, certifications, integration inventory or security controls that are not confirmed.
-- Tax-firm support must remain within qualified professional direction. Taxpayer data requires a separate approved intake and authorization process; the general website form must not accept tax files or sensitive records.
+- Service descriptions are presented as pilot offerings under the owner's direction. Confirm scope, readiness, tools, review ownership and customer approvals before any engagement. Avoid guaranteed savings, turnaround, accuracy, volume or availability claims.
+- The invoice/payment workflow page uses fixed example records and deterministic rules. Public copy calls it illustrative. Its counts are not ZestAI operating metrics.
+- The shared AI-native execution architecture and reusable software components are in development. Do not claim an available proprietary platform, model, integration inventory, certifications or security controls that are not confirmed.
 
 ## Search and structured data
 

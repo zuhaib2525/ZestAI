@@ -11,8 +11,8 @@ export const siteConfig = {
     addressCountry: "IN",
   },
   addressDisplay: "Office No. 202, Ijmima Complex, Malad Mindspace Backroad, Malad, Mindspace, Malad West, Mumbai, Maharashtra 400064, India",
-  tagline: "AI-native services for critical operations.",
-  description: "ZestAI runs recurring finance, freight and security-compliance operations with AI-assisted workflows, accountable human review and clear reporting.",
+  tagline: "AI-native financial operations for global supply chains.",
+  description: "ZestAI is building AI-native financial operations for global supply chains, starting with freight invoice auditing, accounts payable exceptions and supplier reconciliation.",
   origin: (() => {
     const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
     const value = !configured || configured.includes("YOUR-VERIFIED-DOMAIN")

@@ -7,35 +7,35 @@ import { metadataFor, siteConfig } from "@/lib/site";
 import { publicContacts } from "@/lib/contacts";
 
 export const metadata = metadataFor(
-  "ZestAI | AI-Native Managed Operations",
-  "AI-native managed services from India for finance operations, freight invoice auditing and security compliance. Get recurring work completed, reviewed and reported.",
+  "ZestAI | Complex Operations. Verified Outcomes.",
+  "ZestAI is building AI-native financial operations for global supply chains. Start with a freight invoice auditing and cost recovery pilot, supported by connected accounts payable and supplier reconciliation workflows.",
   "/",
 );
 
 const serviceLines = [
   {
     number: "01",
-    label: "FINANCE OPERATIONS",
-    title: "Invoice reconciliation and receivables",
-    copy: "Reconcile invoices and payments, investigate discrepancies, coordinate approved overdue-invoice follow-ups and return a reviewed monthly report.",
-    deliverable: "Matched records · resolved exceptions · receivables status",
-    href: "/solutions/invoice-reconciliation",
-  },
-  {
-    number: "02",
-    label: "FREIGHT OPERATIONS",
-    title: "Freight invoice auditing",
-    copy: "Compare freight bills with rate cards, shipment records and agreed accessorial charges. Document duplicate charges, billing errors and dispute evidence.",
-    deliverable: "Audited bills · exceptions · dispute-ready evidence",
+    label: "FLAGSHIP · FREIGHT OPERATIONS",
+    title: "Freight Invoice Auditing and Cost Recovery",
+    copy: "Validate freight rates, verify surcharges, detect duplicate charges and track authorized carrier disputes, credits and recovery status.",
+    deliverable: "Validated bills · documented exceptions · recovery tracking",
     href: "/solutions/freight-invoice-audit",
   },
   {
+    number: "02",
+    label: "ACCOUNTS PAYABLE",
+    title: "Accounts Payable Exception Management",
+    copy: "Validate invoices, match purchase orders and delivery records, investigate supplier discrepancies and return approval-ready documentation.",
+    deliverable: "Validated invoices · investigated exceptions · evidence packets",
+    href: "/solutions/accounts-payable-exception-management",
+  },
+  {
     number: "03",
-    label: "SECURITY COMPLIANCE",
-    title: "Questionnaires and evidence operations",
-    copy: "Complete customer security questionnaires from approved evidence, route unclear answers for qualified review and keep recurring requests organized.",
-    deliverable: "Completed questionnaires · evidence register · review queue",
-    href: "/solutions/security-compliance-operations",
+    label: "SUPPLIER FINANCE",
+    title: "Supplier and Payment Reconciliation",
+    copy: "Reconcile supplier statements and payments, track credit notes, investigate outstanding balances and report open exceptions.",
+    deliverable: "Matched payments · tracked credits · balance investigations",
+    href: "/solutions/supplier-payment-reconciliation",
   },
 ];
 
@@ -65,7 +65,7 @@ export default async function HomePage() {
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "customer support", email: publicContacts.support, availableLanguage: "English" },
     ],
-    knowsAbout: ["AI-native managed services", "Invoice reconciliation", "Accounts receivable operations", "Freight invoice auditing", "Security compliance operations", "Tax firm operations support"],
+    knowsAbout: ["AI-native financial operations", "Global supply chains", "Freight invoice auditing", "Accounts payable exception management", "Supplier statement reconciliation", "Payment reconciliation"],
   };
   const website = {
     "@context": "https://schema.org",
@@ -81,66 +81,66 @@ export default async function HomePage() {
       <div className="home-hero-grid" aria-hidden="true" />
       <div className="container home-hero-layout">
         <div className="home-hero-copy">
-          <Eyebrow light>AI-native managed services · Mumbai, India</Eyebrow>
-          <h1>Critical work,<br /><em>handled end to end.</em></h1>
-          <p>ZestAI runs recurring finance, freight and security-compliance operations with AI-assisted workflows and accountable human review. Your team gets completed work, reviewed exceptions and clear reporting.</p>
-          <p className="home-hero-focus">A managed service for the work that keeps coming back.</p>
+          <Eyebrow light>AI-native financial operations · global supply chains</Eyebrow>
+          <h1>Complex operations.<br /><em>Verified outcomes.</em></h1>
+          <p>We execute critical financial and logistics operations through intelligent technology and human expertise. From freight invoice auditing to supplier reconciliation, we deliver completed work rather than another software tool.</p>
+          <p className="home-hero-focus">ZestAI is building AI-native financial operations for global supply chains.</p>
           <div className="content-hero-actions">
-            <ButtonLink href="/contact" variant="lime">Discuss your operation</ButtonLink>
-            <ButtonLink href="/solutions" variant="outline">Explore services</ButtonLink>
+            <ButtonLink href="/contact?service=freight-audit" variant="lime">Request a Pilot</ButtonLink>
+            <ButtonLink href="/contact?service=freight-audit" variant="outline">Discuss Your Operations</ButtonLink>
           </div>
-          <Link className="hero-text-link" href="/demo">See an invoice workflow example <span aria-hidden="true">↗</span></Link>
+          <Link className="hero-text-link" href="/solutions/freight-invoice-audit">Explore the flagship freight audit pilot <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="hero-operation-visual" role="img" aria-label="A managed business workflow moves from approved inputs through AI-assisted processing and human review to completed work">
-          <div className="visual-label-row"><span>MANAGED OPERATIONS</span><span>MONTHLY DELIVERY</span></div>
+          <div className="visual-label-row"><span>FINANCIAL OPERATIONS</span><span>PILOT WORKFLOW</span></div>
           <div className="visual-flow">
-            <div className="visual-node"><small>INPUT</small><strong>Invoices<br />Shipment data<br />Evidence</strong><span className="visual-file-mark">▤</span></div>
+            <div className="visual-node"><small>INPUT</small><strong>Freight bills<br />Rate cards<br />Shipment data</strong><span className="visual-file-mark">▤</span></div>
             <span className="visual-connector" aria-hidden="true">→</span>
-            <div className="visual-node visual-node-engine"><small>EXECUTION</small><strong>AI<br />Workflows</strong><span className="visual-engine-mark" aria-hidden="true"><i /><i /><i /><i /></span></div>
+            <div className="visual-node visual-node-engine"><small>EXECUTION · IN DEVELOPMENT</small><strong>Shared<br />AI-native<br />architecture</strong><span className="visual-engine-mark" aria-hidden="true"><i /><i /><i /><i /></span></div>
             <span className="visual-connector" aria-hidden="true">→</span>
-            <div className="visual-node"><small>QUALITY</small><strong>Rules<br />Review<br />Resolution</strong><span className="visual-check-mark">✓</span></div>
+            <div className="visual-node"><small>QUALITY</small><strong>Validation<br />Human review<br />Resolution</strong><span className="visual-check-mark">✓</span></div>
           </div>
-          <div className="visual-output"><span className="visual-output-dot" /><div><small>RETURNED TO YOU</small><strong>Completed work and a clear report</strong></div><span aria-hidden="true">↗</span></div>
-          <p className="visual-footnote">AI-assisted processing · accountable human review</p>
+          <div className="visual-output"><span className="visual-output-dot" /><div><small>RETURNED TO YOU</small><strong>Audited bills and tracked exceptions</strong></div><span aria-hidden="true">↗</span></div>
+          <p className="visual-footnote">Pilot scope · agreed rules · accountable review</p>
         </div>
       </div>
-      <a className="hero-downlink" href="#services"><span>Explore managed services</span><b aria-hidden="true">↓</b></a>
+      <a className="hero-downlink" href="#services"><span>Explore the three service workflows</span><b aria-hidden="true">↓</b></a>
     </section>
 
     <section className="section client-proof-section"><div className="container">
-      <div className="section-heading"><Eyebrow>Selected client relationships</Eyebrow><h2>Experience with established organizations.</h2><p>Our work spans teams in financial services, consumer products, real estate and specialist business services.</p></div>
+      <div className="section-heading"><Eyebrow>Selected client relationships</Eyebrow><h2>Relationships built across different teams.</h2><p>These marks identify prior client relationships only. ZestAI does not imply endorsement, a current affiliation or a particular service scope.</p></div>
       <ClientLogoGrid />
       <p className="client-relationship-note">Names and marks identify past client relationships and do not imply endorsement.</p>
     </div></section>
 
     <section className="section services-section" id="services"><div className="container">
-      <div className="section-heading"><Eyebrow>Managed service lines</Eyebrow><h2>One operating partner.<br /><em>Focused, recurring work.</em></h2><p>We take responsibility for a defined business workflow, use AI to move it forward and return reviewed work your team can act on.</p></div>
+      <div className="section-heading"><Eyebrow>Three connected service workflows</Eyebrow><h2>One operating system in development.<br /><em>Three recurring services.</em></h2><p>Start with freight invoice auditing and cost recovery. Accounts payable exception management and supplier reconciliation extend the same financial operations focus.</p></div>
       <div className="service-lines-grid">{serviceLines.map((service) => <article className="service-line-card" key={service.number}>
         <div className="service-line-head"><span>{service.number}</span><small>{service.label}</small></div>
         <h3>{service.title}</h3><p>{service.copy}</p>
         <div className="service-line-output"><span>YOU RECEIVE</span><strong>{service.deliverable}</strong></div>
         <Link className="arrow-link" href={service.href}>Explore this service <span aria-hidden="true">↗</span></Link>
       </article>)}</div>
-      <div className="specialist-service-note"><div><Eyebrow>Specialist operations</Eyebrow><h3>Tax preparation support for qualified firms</h3><p>Document organization, workpaper preparation and workflow administration under a qualified tax professional’s direction.</p></div><Link className="arrow-link" href="/solutions/tax-operations">Explore tax-firm support <span aria-hidden="true">↗</span></Link></div>
+      <div className="specialist-service-note"><div><Eyebrow>Pilot status</Eyebrow><h3>New engagements start with a defined pilot.</h3><p>Scope, data readiness, review responsibilities and delivery boundaries are agreed before work begins. The shared execution architecture and reusable software components are in development.</p></div><Link className="arrow-link" href="/technology">How the shared architecture is developing <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section operating-model-section"><div className="container">
-      <div className="section-heading"><Eyebrow>How the service is sold</Eyebrow><h2>Recurring capacity. Completed outcomes.</h2><p>Set the operating scope and cadence once. ZestAI runs the agreed workflow each month and returns work at the volume and service level your team needs.</p></div>
+      <div className="section-heading"><Eyebrow>Operating model</Eyebrow><h2>Recurring service revenue. Measurable work.</h2><p>Each engagement is scoped around recurring workload, review boundaries and a reporting cadence. We measure completed work and exception status without promising savings or recovery.</p></div>
       <div className="model-grid">
-        <article><span>01 / SCOPE</span><h3>One defined workflow</h3><p>Agree the inputs, workload, review owner, service levels and acceptance rules.</p><small>Monthly delivery plan</small></article>
-        <article><span>02 / EXECUTION</span><h3>AI built into delivery</h3><p>Automate repetitive processing and keep business rules and human judgement in the loop.</p><small>Managed by ZestAI</small></article>
-        <article className="model-zest"><span>03 / OUTCOME</span><h3>Work returned complete</h3><p>Receive reconciled records, audited bills, completed evidence or a reviewed report.</p><small>Recurring service fees</small></article>
+        <article><span>01 / SCOPE</span><h3>One defined queue</h3><p>Agree the invoice volume, source records, exception categories and customer reviewers.</p><small>Scoped pilot plan</small></article>
+        <article><span>02 / EXECUTION</span><h3>Human-led, technology-enabled</h3><p>Apply approved rules and intelligent tools where ready; keep human review and customer decisions explicit.</p><small>Shared architecture in development</small></article>
+        <article className="model-zest"><span>03 / OUTCOME</span><h3>Visible operating results</h3><p>Track validated invoices, exceptions investigated, disputes authorized and credits recorded.</p><small>Recurring service scope</small></article>
       </div>
     </div></section>
 
     <section className="section demo-home-section" id="demo"><div className="container">
-      <div className="section-heading"><Eyebrow>Interactive workflow example</Eyebrow><h2>See invoice reconciliation move from records to review.</h2><p>Explore matching decisions, see why exceptions are routed and download a sample report.</p></div>
+      <div className="section-heading"><Eyebrow>Illustrative workflow example</Eyebrow><h2>See how a payment match can move to review.</h2><p>Explore sample matching decisions, why an exception is flagged and what review notes can contain. These are illustrative records, not customer results.</p></div>
       <ReconciliationDemo /><div className="demo-page-link"><Link className="arrow-link" href="/demo">Open the full workflow example <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section how-section"><div className="container">
-      <div className="section-heading"><Eyebrow>Delivery, end to end</Eyebrow><h2>Clear ownership from intake to report.</h2><p>One operating partner coordinates the systems, workflow and review required to complete the work.</p></div>
-      <div className="home-steps">{deliverySteps.map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div><Link className="arrow-link" href="/how-it-works">See how a managed service works <span aria-hidden="true">↗</span></Link>
+      <div className="section-heading"><Eyebrow>Pilot delivery, end to end</Eyebrow><h2>Clear ownership from intake to report.</h2><p>Each pilot agrees the records, workflow steps, review owners and acceptance criteria required to complete the work.</p></div>
+      <div className="home-steps">{deliverySteps.map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div><Link className="arrow-link" href="/how-it-works">See how a pilot is scoped <span aria-hidden="true">↗</span></Link>
     </div></section>
 
     <section className="section founder-home-section"><div className="container founder-spotlight">
@@ -149,8 +149,8 @@ export default async function HomePage() {
     </div></section>
 
     <section className="section final-cta-section"><div className="container final-cta">
-      <div><Eyebrow>Give us the recurring work</Eyebrow><h2>Get the operation off your team’s plate.</h2><p>Share the workflow, monthly volume and outcome your team needs. We’ll talk through the right service line and scope.</p></div>
-      <div className="final-cta-actions"><ButtonLink href="/contact" variant="lime">Talk with ZestAI</ButtonLink><a className="arrow-link arrow-link-light" href={`tel:${publicContacts.phoneHref}`}>{publicContacts.phoneDisplay}</a><a className="arrow-link arrow-link-light" href={`mailto:${publicContacts.enquiry}`}>{publicContacts.enquiry}</a></div>
+      <div><Eyebrow>Start with freight auditing</Eyebrow><h2>Build a clear baseline for every freight bill.</h2><p>Tell us the shipment volume, source records, charge rules and team responsible for carrier disputes. Pilot scope and authorization are agreed before work begins.</p></div>
+      <div className="final-cta-actions"><ButtonLink href="/contact?service=freight-audit" variant="lime">Request a Pilot</ButtonLink><ButtonLink href="/contact?service=freight-audit" variant="outline">Discuss Your Operations</ButtonLink><a className="arrow-link arrow-link-light" href={`mailto:${publicContacts.enquiry}`}>{publicContacts.enquiry}</a></div>
     </div></section>
   </>;
 }

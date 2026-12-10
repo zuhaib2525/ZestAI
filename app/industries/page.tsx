@@ -3,27 +3,34 @@ import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Finance, Freight and Compliance Operations | ZestAI",
-  "Explore the business teams ZestAI supports with AI-native finance operations, freight invoice auditing, security compliance and tax-firm workflow services.",
+  "Supply Chain and Financial Operations | ZestAI",
+  "ZestAI's pilot services are designed for importers, exporters, wholesalers, distributors, manufacturers and logistics-intensive businesses in six initial markets.",
   "/industries",
 );
 
 const teams = [
-  ["FINANCE LEADERS", "Controllers, AP and AR teams", "Hand recurring invoice reconciliation, payment matching, receivables follow-up and finance reporting to one managed operations partner."],
-  ["LOGISTICS OPERATORS", "Freight and transportation teams", "Review freight bills against shipments, rate agreements and accessorial terms, with documented exceptions for the team that owns carrier decisions."],
-  ["SECURITY TEAMS", "Security and compliance owners", "Keep customer questionnaires, approved evidence and recurring requests organized, with qualified review for security statements."],
-  ["TAX FIRMS", "Qualified tax professionals", "Add document and workpaper preparation capacity under the firm’s professional direction and approved client-data process."],
+  ["IMPORTERS AND EXPORTERS", "Trade and logistics finance", "Connect freight invoices, shipment records, agreed rates and carrier dispute ownership in one recurring audit workflow."],
+  ["WHOLESALERS AND DISTRIBUTORS", "High-volume supplier operations", "Validate supplier invoices against purchase orders and delivery records, then route documented exceptions to the right approver."],
+  ["MANUFACTURERS", "Procurement and accounts payable", "Investigate supplier billing differences and return approval-ready evidence without moving payment authority from your team."],
+  ["LOGISTICS-INTENSIVE BUSINESSES", "Finance teams across the supply chain", "Reconcile supplier statements, payment records and credit notes while keeping open balances and next actions visible."],
 ];
+
+const markets = ["United States", "United Kingdom", "United Arab Emirates", "Canada", "Australia", "Switzerland"];
 
 export default function IndustriesPage() {
   return <>
     <header className="content-hero content-hero-compact"><div className="container content-hero-inner">
-      <Eyebrow light>Teams we support</Eyebrow><h1>Recurring operations,<br /><em>handled by people who own them.</em></h1>
-      <p>ZestAI works with finance, freight, security and qualified tax teams that need dependable capacity for defined operational queues.</p>
-      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore service lines</ButtonLink><ButtonLink href="/contact" variant="outline">Discuss your workflow</ButtonLink></div>
+      <Eyebrow light>Initial customer focus</Eyebrow><h1>Financial operations<br /><em>inside global supply chains.</em></h1>
+      <p>Designed for importers, exporters, wholesalers, distributors, manufacturers and logistics-intensive businesses with recurring freight and supplier-finance work.</p>
+      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the three services</ButtonLink><ButtonLink href="/contact?service=freight-audit" variant="outline">Discuss Your Operations</ButtonLink></div>
     </div></header>
     <section className="section"><div className="container">
+      <div className="section-heading"><Eyebrow>Teams and workflows</Eyebrow><h2>Built around the records that connect goods and money.</h2><p>These are target customer profiles, not claims of current customer coverage. Each service starts with a scoped pilot and confirmed data readiness.</p></div>
       <div className="service-audience-grid">{teams.map(([label, title, copy], index) => <article key={label}><span>0{index + 1} / {label}</span><h2>{title}</h2><p>{copy}</p><Link className="arrow-link" href="/solutions">View services <span aria-hidden="true">↗</span></Link></article>)}</div>
+    </div></section>
+    <section className="section engine-light"><div className="container service-operating-model">
+      <div><Eyebrow>Initial target markets</Eyebrow><h2>International by design. Scoped market by market.</h2></div>
+      <div><p>Initial target markets are:</p><ul className="market-list">{markets.map((market) => <li key={market}>{market}</li>)}</ul><p>Local service availability, data handling, customer authorization and applicable operating requirements are confirmed before a pilot begins.</p></div>
     </div></section>
   </>;
 }

@@ -1,44 +1,44 @@
-import Link from "next/link";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Zest Engine | AI-Native Service Delivery",
-  "See how ZestAI combines document AI, workflow automation, business rules, human review and reporting to deliver recurring finance, freight and compliance operations.",
+  "AI-Native Execution Architecture in Development",
+  "ZestAI is developing a shared AI-native execution architecture for freight invoice audits, accounts payable exceptions and supplier reconciliation. Current offerings are scoped service pilots.",
   "/technology",
 );
 
 const layers = [
-  { number: "01", name: "Inputs", items: ["Approved documents", "Email and spreadsheets", "Customer systems and source records"], note: "Each service uses the data sources and access boundaries agreed with the customer." },
-  { number: "02", name: "AI processing", items: ["Document reading", "Field extraction", "Classification and drafting"], note: "AI handles repetitive interpretation and information movement inside the workflow." },
-  { number: "03", name: "Business rules", items: ["Matching logic", "Customer-specific policies", "Workflow routing"], note: "Rules keep repeatable decisions consistent and make the reason behind each result inspectable." },
-  { number: "04", name: "Human review", items: ["Exception investigation", "Qualified specialist input", "Approval and correction"], note: "People handle judgement calls, approve sensitive decisions and resolve unclear records." },
-  { number: "05", name: "Completed work", items: ["Updated records", "Evidence and source trace", "Operating reports"], note: "Customers receive the finished queue, open items and next actions on the agreed cadence." },
+  { number: "01", name: "Approved inputs", items: ["Freight invoices and rate agreements", "Purchase orders and delivery records", "Supplier statements and payment details"], note: "Each pilot defines the specific records, access and data handling that are approved." },
+  { number: "02", name: "Validation", items: ["Invoice and line-item checks", "Rate, amount and reference comparisons", "Duplicate and surcharge review"], note: "Reusable validation components are in development; each pilot confirms which checks are ready and in scope." },
+  { number: "03", name: "Exception workflow", items: ["Source-linked discrepancy notes", "Investigation status and next owner", "Dispute, credit and reconciliation tracking"], note: "Shared exception structures are being developed across the three connected service workflows." },
+  { number: "04", name: "Human review", items: ["Named customer decision owners", "Authorization boundaries", "Approval and correction steps"], note: "Financial approvals, payment actions and carrier dispute authority remain with the customer unless specifically authorized." },
+  { number: "05", name: "Completed work", items: ["Reviewed exception register", "Evidence and source references", "Recurring operating report"], note: "Pilot reports measure agreed work completed and status; they do not promise savings or recovery." },
 ];
 
 export default function TechnologyPage() {
   return <>
     <header className="content-hero"><div className="container content-hero-inner">
-      <Eyebrow light>Technology inside the service</Eyebrow><h1>AI does the processing.<br /><em>We own the delivery.</em></h1>
-      <p>Zest Engine connects document AI, workflow automation, customer rules and human review into one operating system for recurring business work.</p>
-      <div className="content-hero-actions"><ButtonLink href="/demo" variant="lime">Explore a workflow example</ButtonLink><ButtonLink href="/solutions" variant="outline">See the services</ButtonLink></div>
+      <Eyebrow light>Shared execution architecture · in development</Eyebrow><h1>Technology for the work.<br /><em>Human review for the outcome.</em></h1>
+      <p>ZestAI is developing reusable AI-native execution components for recurring financial operations in global supply chains. Today, each service is a scoped pilot with confirmed inputs, tools, review ownership and boundaries.</p>
+      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the three services</ButtonLink><ButtonLink href="/contact?service=freight-audit" variant="outline">Request a Pilot</ButtonLink></div>
     </div></header>
     <section className="section"><div className="container">
-      <div className="section-heading"><Eyebrow>Zest Engine</Eyebrow><h2>Technology designed around the full job.</h2><p>The service workflow connects the information, action, review and reporting required to return a complete result.</p></div>
-      <div className="engine-flow" aria-label="Zest Engine service flow from approved inputs to completed outputs">
+      <div className="section-heading"><Eyebrow>Architecture direction</Eyebrow><h2>One repeatable pattern across related queues.</h2><p>Freight audit, payables exception management and supplier reconciliation share a progression from approved records to verified work and a tracked next action.</p></div>
+      <div className="engine-flow" aria-label="Architecture direction from approved records through validation and review to completed work">
         {layers.map((layer, index) => <article className="engine-layer" key={layer.number}>
-          <div className="engine-layer-head"><span>{layer.number}</span><b>DELIVERY LAYER</b></div>
+          <div className="engine-layer-head"><span>{layer.number}</span><b>DESIGN LAYER</b></div>
           <h2>{layer.name}</h2>
           <ul>{layer.items.map((item) => <li key={item}>{item}</li>)}</ul>
           <p>{layer.note}</p>
           {index < layers.length - 1 ? <span className="engine-flow-arrow" aria-hidden="true">↓</span> : null}
         </article>)}
       </div>
+      <p className="technology-status-note"><strong>Development status:</strong> This page describes the architecture direction. It is not a claim that a proprietary software platform, model, integration or production automation suite is currently available.</p>
     </div></section>
     <section className="section engine-light"><div className="container two-column-copy">
-      <div><Eyebrow>Why it matters</Eyebrow><h2>Every repeated workflow can make delivery more consistent.</h2></div>
-      <div><p>Reusable process rules, workflow templates and review standards help teams carry the same quality expectations across monthly volume. The technology remains in service of the completed work.</p><p>Customers retain control of approved sources, sensitive decisions and final sign-off. ZestAI coordinates the processing, review path and reporting around those boundaries.</p><Link className="arrow-link" href="/how-it-works">See how service delivery works <span aria-hidden="true">↗</span></Link></div>
+      <div><Eyebrow>Path to software-like scale</Eyebrow><h2>Build reusable operations from recurring work.</h2></div>
+      <div><p>Recurring pilots create an opportunity to identify stable rules, shared exception types and review patterns across freight and supplier finance. ZestAI is developing software components around those repeatable parts while keeping customer-specific decisions explicit.</p><p>The company’s direction is service first: prove the workflow, document the operating pattern and automate only the parts that are ready. Customer approvals and financial control stay with the customer.</p></div>
     </div></section>
-    <section className="section"><div className="container split-cta"><div><Eyebrow>Built into delivery</Eyebrow><h2>One workflow. Systems, rules and reviewers working together.</h2></div><div><p>Tell us where repeated work gets stuck, what your team uses and what a complete result should include.</p><ButtonLink href="/contact" variant="dark">Talk with ZestAI</ButtonLink></div></div></section>
+    <section className="section"><div className="container split-cta"><div><Eyebrow>Start with a pilot</Eyebrow><h2>Bring one recurring exception queue.</h2></div><div><p>We will discuss the work, approved records, current tools, pilot readiness and the report your team needs.</p><ButtonLink href="/contact?service=freight-audit" variant="dark">Discuss Your Operations</ButtonLink></div></div></section>
   </>;
 }

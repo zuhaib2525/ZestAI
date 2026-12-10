@@ -41,7 +41,7 @@ export function CTA({ title = "Let’s build something intelligent.", descriptio
           <h2>{title}</h2>
           <p className="field-help" style={{ marginTop: 18, maxWidth: 480 }}>{description}</p>
         </div>
-        <ButtonLink href="/contact" analyticsEvent={serviceCategory ? { name: "service_cta_click", params: { service_category: serviceCategory, cta_location: "service_page_cta" } } : { name: "contact_cta_click", params: { cta_location: "cta_band" } }}>Discuss your project</ButtonLink>
+        <ButtonLink href="/contact" analyticsEvent={serviceCategory ? { name: "service_cta_click", params: { service_category: serviceCategory, cta_location: "service_page_cta" } } : { name: "contact_cta_click", params: { cta_location: "cta_band" } }}>Discuss Your Operations</ButtonLink>
       </div>
     </section>
   );

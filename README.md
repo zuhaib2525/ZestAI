@@ -1,6 +1,6 @@
 # ZestAI website
 
-Server-rendered Next.js website for ZestAI's AI-native managed operations services across finance, freight, security compliance and qualified tax-firm support. The site presents three focused service lines, selected client relationships and the founder profile. The workflow example uses illustrative records and fixed rules.
+Server-rendered Next.js website for ZestAI, which is building AI-native financial operations for global supply chains. The public service catalogue focuses on three scoped pilot services: freight invoice auditing and cost recovery, accounts payable exception management, and supplier and payment reconciliation. The shared execution architecture is in development; the workflow example uses illustrative records and fixed rules.
 
 > Before public launch, review the unresolved brand and domain clearance recorded in CONTENT-VERIFICATION.md.
 
@@ -30,17 +30,17 @@ Install the Playwright Chromium browser once before running browser checks:
 
 ## Public routes
 
-- / — service-company positioning, service lines, client relationships, founder profile and invoice workflow example
-- /solutions — finance, freight and security operations with specialist tax-firm support
-- /solutions/invoice-reconciliation and /solutions/receivables-operations — managed finance operations
-- /solutions/freight-invoice-audit — freight bill review and evidence
-- /solutions/security-compliance-operations — questionnaires and evidence operations
-- /solutions/tax-operations — tax-firm preparation support under qualified professional direction
-- /technology — Zest Engine service-delivery model
-- /demo — interactive invoice workflow example
+- / — focused positioning, three services, client relationships, founder profile and illustrative workflow example
+- /solutions — the three focused financial operations pilot services
+- /solutions/freight-invoice-audit — flagship freight invoice auditing and cost recovery pilot
+- /solutions/accounts-payable-exception-management — AP invoice matching and exception workflow
+- /solutions/supplier-payment-reconciliation — supplier statements, payment matching and credit tracking
+- Former finance routes redirect to the focused services; security questionnaire and tax routes redirect to /solutions
+- /technology — shared AI-native execution architecture in development
+- /demo — illustrative invoice-to-payment matching workflow
 - /how-it-works — recurring managed service delivery
 - /about — founder Tanvi Chugh and company operating principles
-- /industries — finance, logistics, security and qualified tax teams
+- /industries — target supply-chain businesses and initial markets
 - /services and /services/[slug] — permanent redirects to /solutions
 - /work — selected organizations; no detailed case studies or results are claimed
 - /contact — service enquiry using the existing delivery integration
@@ -55,7 +55,7 @@ Install the Playwright Chromium browser once before running browser checks:
 - Next.js App Router, TypeScript strict mode and React Server Components by default.
 - Reusable presentation components live in src/components; typed articles, client references and reconciliation logic live in src/lib.
 - The invoice workflow example compares illustrative invoice and payment records with fixed matching rules. It flags duplicates, missing payments, amount differences and uncertain cases, explains each result and exports a CSV.
-- The Zest Engine page describes how AI-assisted processing, customer rules, reviewers and reporting fit into managed delivery.
+- The technology page describes an execution architecture under development and distinguishes it from current scoped pilot offerings.
 - The contact form uses the existing Zod allow-list, same-origin checks, request-size limit, honeypot, optional Turnstile, Resend delivery, Upstash rate limiting and idempotency. No lead database or file upload route is present.
 - Production form delivery fails closed without Upstash and email credentials. Credentials remain server-side.
 - Analytics remain consent-gated and form events do not contain field values.

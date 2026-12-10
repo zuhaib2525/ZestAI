@@ -40,9 +40,9 @@ export function ReconciliationDemo() {
     <section className="demo-panel" aria-labelledby="demo-panel-title">
       <header className="demo-panel-header">
         <div>
-          <span className="demo-example-tag">Interactive workflow example · illustrative records</span>
-          <h2 id="demo-panel-title">Invoice reconciliation, step by step.</h2>
-          <p>Follow invoice and payment records through matching, exception review and reporting. See why each result was returned and what a reviewer should check.</p>
+          <span className="demo-example-tag">Illustrative supplier payment example · sample records</span>
+          <h2 id="demo-panel-title">Invoice-to-payment matching, step by step.</h2>
+          <p>Follow sample invoice and payment records through matching, exception review and reporting. See why each result was returned and what a reviewer should check.</p>
         </div>
         <button className="button button-lime" type="button" onClick={() => setItems(reconcile(sampleInvoices, samplePayments))}>Reset the example <span aria-hidden="true">↻</span></button>
       </header>

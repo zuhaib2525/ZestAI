@@ -4,8 +4,8 @@ import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Invoice Reconciliation Workflow Example",
-  "Explore an invoice-to-payment workflow example from ZestAI: matching records, routing discrepancies for review and exporting a clear report.",
+  "Illustrative Invoice-to-Payment Matching Example",
+  "Explore illustrative supplier payment matching records, exception routing and reporting. This example is not customer data or a production outcome.",
   "/demo",
 );
 
@@ -13,13 +13,13 @@ export default function DemoPage() {
   return <>
     <header className="content-hero content-hero-compact">
       <div className="container content-hero-inner">
-        <Eyebrow light>Interactive workflow example</Eyebrow>
+        <Eyebrow light>Illustrative supplier payment workflow</Eyebrow>
         <h1>See the work move<br /><em>from records to resolution.</em></h1>
-        <p>Explore the invoice matching, exception review and reporting steps finance teams need each month. The example shows how a completed service keeps its reasoning visible to the people who own the result.</p>
-        <div className="content-hero-actions"><ButtonLink href="#reconciliation-sample" variant="lime">Explore the workflow</ButtonLink><ButtonLink href="/contact" variant="outline">Discuss your operation</ButtonLink></div>
+        <p>Explore sample invoice-to-payment matching, exception review and reporting. The records and counts are illustrative; each pilot uses approved customer sources and agreed review rules.</p>
+        <div className="content-hero-actions"><ButtonLink href="#reconciliation-sample" variant="lime">Explore the example</ButtonLink><ButtonLink href="/contact?service=supplier-reconciliation" variant="outline">Discuss Your Operations</ButtonLink></div>
       </div>
     </header>
     <section className="section demo-page-section" id="reconciliation-sample"><div className="container"><ReconciliationDemo /></div></section>
-    <section className="section adjacent-section"><div className="container split-cta"><div><Eyebrow>Monthly finance operations</Eyebrow><h2>Your team receives the completed queue.</h2></div><div><p>Our service matches records, investigates exceptions and returns a reviewed report around your sources, rules and cadence.</p><Link className="arrow-link" href="/solutions/invoice-reconciliation">Explore invoice reconciliation <span aria-hidden="true">↗</span></Link><ButtonLink href="/contact" variant="dark">Talk with ZestAI</ButtonLink></div></div></section>
+    <section className="section adjacent-section"><div className="container split-cta"><div><Eyebrow>Supplier and payment reconciliation</Eyebrow><h2>Make unmatched balances easier to investigate.</h2></div><div><p>This illustrative workflow shows a slice of the work. A pilot can be scoped around supplier statements, payment matching, credit notes, outstanding balance investigations and reporting.</p><Link className="arrow-link" href="/solutions/supplier-payment-reconciliation">Explore supplier reconciliation <span aria-hidden="true">↗</span></Link><ButtonLink href="/contact?service=supplier-reconciliation" variant="dark">Request a Pilot</ButtonLink></div></div></section>
   </>;
 }

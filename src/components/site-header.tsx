@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
-  { href: "/solutions", label: "Solutions" },
-  { href: "/technology", label: "Technology" },
+  { href: "/solutions", label: "Services" },
+  { href: "/technology", label: "Our approach" },
   { href: "/demo", label: "Workflow example" },
   { href: "/about", label: "Company" },
   { href: "/insights", label: "Insights" },
@@ -38,7 +38,7 @@ export function SiteHeader() {
             {link.label}
           </Link>
         ))}
-        <Link className="nav-cta" href="/contact">Work with us <span aria-hidden="true">↗</span></Link>
+        <Link className="nav-cta" href="/contact?service=freight-audit">Request a Pilot <span aria-hidden="true">↗</span></Link>
       </nav>
     </header>
   );

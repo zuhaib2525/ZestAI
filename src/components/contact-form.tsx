@@ -8,9 +8,9 @@ import { trackFormError, trackFormStart, trackFormSubmission } from "@/lib/analy
 import { TrackedEmailLink } from "@/components/tracked-email-link";
 import { formFallbackMailto } from "@/lib/form-fallback";
 
-type Props = { ready: boolean; siteKey?: string; nonce?: string };
+type Props = { ready: boolean; siteKey?: string; nonce?: string; initialService?: "freight-audit" | "ap-exceptions" | "supplier-reconciliation" | "other" | "not-sure" };
 
-export function ContactForm({ ready, siteKey, nonce }: Props) {
+export function ContactForm({ ready, siteKey, nonce, initialService = "not-sure" }: Props) {
   const [busy, setBusy] = useState(false);
   const [token, setToken] = useState("");
   const [message, setMessage] = useState("");
@@ -64,8 +64,8 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
           <div className="field"><label htmlFor="contact-email">Work email *</label><input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required /></div>
           <div className="field"><label htmlFor="contact-company">Company *</label><input id="contact-company" name="company" autoComplete="organization" maxLength={120} required /></div>
           <div className="field field-full"><label htmlFor="contact-service">What kind of work do you need handled? *</label>
-            <select id="contact-service" name="serviceArea" defaultValue="not-sure" required>
-              <option value="not-sure">I’m not sure yet</option><option value="finance-operations">Finance operations</option><option value="freight-audit">Freight invoice auditing</option><option value="security-compliance">Security questionnaires and evidence</option><option value="tax-firm-support">Tax-firm operations support</option><option value="other">Other recurring operations</option>
+            <select id="contact-service" name="serviceArea" defaultValue={initialService} required>
+              <option value="not-sure">I’m not sure yet</option><option value="freight-audit">Freight invoice auditing and cost recovery</option><option value="ap-exceptions">Accounts payable exception management</option><option value="supplier-reconciliation">Supplier and payment reconciliation</option><option value="other">Other financial operations</option>
             </select>
           </div>
           <div className="field field-full"><label htmlFor="contact-workload">Approximate monthly workload *</label>
@@ -78,7 +78,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
         </div>
         <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
       {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{deliveryUnavailable ? <>We couldn’t confirm online delivery. <TrackedEmailLink href={fallbackHref} type="business" location="form_fallback">Open an email with your enquiry for {publicContacts.enquiry}</TrackedEmailLink>.</> : message}</p> : null}
-        <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Discuss a managed service"}<span aria-hidden="true">↗</span></button></div>
+        <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Send pilot inquiry"}<span aria-hidden="true">↗</span></button></div>
       </form>
     </div>
   );

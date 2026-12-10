@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("desktop homepage explains the service model and keeps security headers available", async ({ page }) => {
+test("desktop homepage explains the supply-chain finance focus and keeps security headers available", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: /Critical work, handled end to end/ })).toBeVisible();
-  await expect(page.locator(".home-hero-copy").getByRole("link", { name: "Discuss your operation" })).toHaveAttribute("href", "/contact");
+  await expect(page.getByRole("heading", { level: 1, name: /Complex operations\. Verified outcomes\./ })).toBeVisible();
+  await expect(page.locator(".home-hero-copy").getByRole("link", { name: "Request a Pilot" })).toHaveAttribute("href", "/contact?service=freight-audit");
   const headers = response?.headers() ?? {};
   expect(headers["content-security-policy"]).toMatch(/script-src[^;]*nonce-/);
   expect(headers["content-security-policy"]).not.toMatch(/script-src[^;]*unsafe-(inline|eval)/);
@@ -24,7 +24,7 @@ test("mobile homepage fits the viewport and supports the menu", async ({ page })
   await page.screenshot({ path: "work/home-mobile.png" });
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toHaveAttribute("data-open", "true");
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Solutions", exact: true }).click();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Services", exact: true }).click();
   await expect(page).toHaveURL(/\/solutions$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
@@ -39,7 +39,7 @@ test("tablet layout does not introduce horizontal overflow", async ({ page }) =>
 
 test("invoice workflow example exposes review reasons and a report", async ({ page }) => {
   await page.goto("/demo");
-  await expect(page.getByText("Interactive workflow example · illustrative records")).toBeVisible();
+  await expect(page.getByText("Illustrative supplier payment example · sample records")).toBeVisible();
   await expect(page.getByText(/This walkthrough shows how matching rules and exception routing work/)).toBeVisible();
   await page.screenshot({ path: "work/demo-desktop.png", fullPage: true });
   await page.getByRole("button", { name: /Needs review/ }).click();
@@ -90,7 +90,7 @@ test("client gallery and all public forms render, validate and show the right in
   await page.goto("/contact");
   await expect(page.locator(".contact-aside")).toContainText("contact@zestai.in");
   await expect(page.locator(".contact-aside")).toContainText("+91 93265 78075");
-  await expect(page.getByRole("link", { name: "contact@zestai.in" })).toHaveAttribute("href", "mailto:contact@zestai.in");
+  await expect(page.locator(".contact-aside").getByRole("link", { name: "contact@zestai.in" })).toHaveAttribute("href", "mailto:contact@zestai.in");
   await expect(page.locator("#contact-name")).toBeVisible();
   expect(await page.locator("#contact-form").evaluate((form) => (form as HTMLFormElement).checkValidity())).toBe(false);
   await page.locator("#contact-name").fill("Jordan Lee");
@@ -98,14 +98,14 @@ test("client gallery and all public forms render, validate and show the right in
   expect(await page.locator("#contact-form").evaluate((form) => (form as HTMLFormElement).checkValidity())).toBe(false);
   await page.locator("#contact-email").fill("jordan@example.org");
   await page.locator("#contact-company").fill("Example Ltd");
-  await page.locator("#contact-service").selectOption("finance-operations");
+  await page.locator("#contact-service").selectOption("ap-exceptions");
   await page.locator("#contact-workload").selectOption("100-500");
   await page.locator("#contact-problem").fill("We would like to improve a document workflow.");
   await page.locator("input[name=privacyAcknowledged]").check();
   await page.route("**/api/contact", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
-  await page.getByRole("button", { name: /Discuss a managed service/ }).click();
-  await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
-  await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:contact@zestai.in");
+  await page.getByRole("button", { name: /Send pilot inquiry/ }).click();
+  await expect(page.locator(".form-status")).toContainText(/couldn’t confirm online delivery/);
+  await expect(page.locator(".form-status a")).toHaveAttribute("href", /^mailto:contact@zestai\.in\?/);
   await page.screenshot({ path: "work/contact-form.png", fullPage: true });
   await expect(page.locator(".legal-banner")).toHaveCount(0);
 
@@ -119,8 +119,8 @@ test("client gallery and all public forms render, validate and show the right in
   await page.locator("input[name=privacyAcknowledged]").check();
   await page.route("**/api/careers", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
   await page.getByRole("button", { name: /Submit application/ }).click();
-  await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
-  await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:hr@zestai.in");
+  await expect(page.locator(".form-status")).toContainText(/couldn’t confirm online delivery/);
+  await expect(page.locator(".form-status a")).toHaveAttribute("href", /^mailto:hr@zestai\.in\?/);
   await expect(page.locator(".legal-banner")).toHaveCount(0);
 
   await page.goto("/support");
@@ -134,7 +134,73 @@ test("client gallery and all public forms render, validate and show the right in
   await page.locator("input[name=privacyAcknowledged]").check();
   await page.route("**/api/support", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
   await page.getByRole("button", { name: /Send support request/ }).click();
-  await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
-  await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:support@zestai.in");
+  await expect(page.locator(".form-status")).toContainText(/couldn’t confirm online delivery/);
+  await expect(page.locator(".form-status a")).toHaveAttribute("href", /^mailto:support@zestai\.in\?/);
   await expect(page.locator(".legal-banner")).toHaveCount(0);
+});
+
+test("focused service pages explain pilot scope and link to the contact form", async ({ page }) => {
+  const pages = [
+    ["/solutions/freight-invoice-audit", "Freight Invoice Auditing and Cost Recovery", "freight-audit"],
+    ["/solutions/accounts-payable-exception-management", "Accounts Payable Exception Management", "ap-exceptions"],
+    ["/solutions/supplier-payment-reconciliation", "Supplier and Payment Reconciliation", "supplier-reconciliation"],
+  ] as const;
+  for (const [path, title, service] of pages) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.getByText(/PILOT OFFERING/)).toBeVisible();
+    await expect(page.locator(".content-hero-inner").getByRole("link", { name: "Request a Pilot" })).toHaveAttribute("href", `/contact?service=${service}`);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+  }
+  await page.goto("/contact?service=ap-exceptions");
+  await expect(page.locator("#contact-service")).toHaveValue("ap-exceptions");
+  await page.goto("/solutions/security-compliance-operations");
+  await expect(page).toHaveURL(/\/solutions$/);
+  await page.goto("/solutions/tax-operations");
+  await expect(page).toHaveURL(/\/solutions$/);
+});
+
+test("contact, careers and support forms accept a successful delivery response", async ({ page }) => {
+  const responses = [
+    ["contact", "Thank you. Your submission has been sent. Reference: TEST-CONTACT."],
+    ["careers", "Thank you. Your application has been sent. Reference: TEST-CAREERS."],
+    ["support", "Thank you. Your support request has been sent. Reference: TEST-SUPPORT."],
+  ] as const;
+  for (const [form, message] of responses) {
+    await page.route(`**/api/${form}`, (route) => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ accepted: true, message }),
+    }));
+  }
+
+  await page.goto("/contact");
+  await page.locator("#contact-name").fill("Jordan Lee");
+  await page.locator("#contact-email").fill("jordan@example.org");
+  await page.locator("#contact-company").fill("Example Ltd");
+  await page.locator("#contact-service").selectOption("freight-audit");
+  await page.locator("#contact-workload").selectOption("100-500");
+  await page.locator("#contact-problem").fill("We need a scoped freight invoice audit pilot.");
+  await page.locator("#contact-form input[name=privacyAcknowledged]").check();
+  await page.getByRole("button", { name: /Send pilot inquiry/ }).click();
+  await expect(page.locator("#contact-form .form-status")).toContainText("TEST-CONTACT");
+
+  await page.goto("/careers");
+  await page.locator("#career-name").fill("Jordan Lee");
+  await page.locator("#career-email").fill("jordan@example.org");
+  await page.locator("#career-role").selectOption({ label: "Software engineering" });
+  await page.locator("#career-experience").fill("I build reliable web systems.");
+  await page.locator("#careers-form input[name=privacyAcknowledged]").check();
+  await page.getByRole("button", { name: /Submit application/ }).click();
+  await expect(page.locator("#careers-form .form-status")).toContainText("TEST-CAREERS");
+
+  await page.goto("/support");
+  await page.locator("#support-name").fill("Jordan Lee");
+  await page.locator("#support-email").fill("jordan@example.org");
+  await page.locator("#support-category").selectOption("technical-issue");
+  await page.locator("#support-subject").fill("Workspace access issue");
+  await page.locator("#support-details").fill("The sign-in page returns an error after access was approved.");
+  await page.locator("#support-form input[name=privacyAcknowledged]").check();
+  await page.getByRole("button", { name: /Send support request/ }).click();
+  await expect(page.locator("#support-form .form-status")).toContainText("TEST-SUPPORT");
 });

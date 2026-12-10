@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const host = (await headers()).get("host")?.split(":")[0]?.toLowerCase();
   const canonicalHost = siteConfig.origin ? new URL(siteConfig.origin).hostname.toLowerCase() : undefined;
   if (!siteConfig.indexable || !siteConfig.origin || !canonicalHost || host !== canonicalHost) return [];
-  const stablePages = ["", "/solutions", "/solutions/invoice-reconciliation", "/solutions/receivables-operations", "/solutions/freight-invoice-audit", "/solutions/security-compliance-operations", "/solutions/tax-operations", "/technology", "/demo", "/how-it-works", "/about", "/industries", "/work", "/careers", "/contact", "/support", "/insights", "/privacy", "/terms", "/cookies", "/data-processing", "/security", "/accessibility", "/careers/privacy"];
+  const stablePages = ["", "/solutions", "/solutions/freight-invoice-audit", "/solutions/accounts-payable-exception-management", "/solutions/supplier-payment-reconciliation", "/technology", "/demo", "/how-it-works", "/about", "/industries", "/work", "/careers", "/contact", "/support", "/insights", "/privacy", "/terms", "/cookies", "/data-processing", "/security", "/accessibility", "/careers/privacy"];
   return [
     ...stablePages.map((path) => ({ url: `${siteConfig.origin}${path || "/"}`, changeFrequency: "monthly" as const, priority: path === "" ? 1 : 0.7 })),
     ...articles.map(({ slug, date }) => ({ url: `${siteConfig.origin}/insights/${slug}`, lastModified: new Date(`${date}T12:00:00Z`), changeFrequency: "yearly" as const, priority: 0.55 })),

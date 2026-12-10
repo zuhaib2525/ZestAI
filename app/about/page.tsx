@@ -5,7 +5,7 @@ import { metadataFor, siteConfig } from "@/lib/site";
 
 export const metadata = metadataFor(
   "Tanvi Chugh, Founder of ZestAI",
-  "Meet Tanvi Chugh, founder of ZestAI, an AI-native managed operations company based in Mumbai, India.",
+  "Meet Tanvi Chugh, founder of ZestAI, building AI-native financial operations for global supply chains from Mumbai, India.",
   "/about",
 );
 
@@ -32,9 +32,9 @@ export default async function AboutPage() {
   return <>
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(founder).replace(/</g, "\\u003c") }} />
     <header className="content-hero"><div className="container content-hero-inner">
-      <Eyebrow light>Company</Eyebrow><h1>Operational work,<br /><em>owned through to done.</em></h1>
-      <p>ZestAI is an AI-native services company. We combine AI-assisted execution with accountable human review to run recurring work across finance, freight, security compliance and specialist business operations.</p>
-      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore services</ButtonLink><ButtonLink href="/contact" variant="outline">Talk with ZestAI</ButtonLink></div>
+      <Eyebrow light>Company</Eyebrow><h1>Building AI-native financial<br /><em>operations for supply chains.</em></h1>
+      <p>ZestAI is building AI-native financial operations for global supply chains. We start with freight invoice auditing and cost recovery, supported by connected accounts payable and supplier reconciliation pilots.</p>
+      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the three services</ButtonLink><ButtonLink href="/contact?service=freight-audit" variant="outline">Request a Pilot</ButtonLink></div>
     </div></header>
 
     <section className="section"><div className="container founder-profile" id="tanvi-chugh">
@@ -48,8 +48,8 @@ export default async function AboutPage() {
     </div></section>
 
     <section className="section"><div className="container company-vision">
-      <div><Eyebrow>Our direction</Eyebrow><h2>Make critical operations feel straightforward to the people who run them.</h2></div>
-      <div><p>We focus on recurring work with clear inputs, accountable owners and outputs a business can inspect. Each service is scoped around the customer’s systems, operating rules, security needs and definition of completion.</p><p>From Mumbai, ZestAI works with organizations that want dependable operational capacity and an experienced partner responsible for delivery.</p><Link className="arrow-link" href="/how-it-works">How our managed services work <span aria-hidden="true">↗</span></Link></div>
+      <div><Eyebrow>Our direction</Eyebrow><h2>Make critical supply-chain finance work easier to verify.</h2></div>
+      <div><p>Our initial focus is recurring freight and supplier-finance operations with clear inputs, accountable owners and inspectable outputs. Each pilot is scoped around approved records, customer rules, review ownership and a defined completion report.</p><p>The shared AI-native execution architecture and reusable software components are in development. Delivery scope and technology readiness are confirmed before each engagement.</p><Link className="arrow-link" href="/how-it-works">How the pilot delivery model works <span aria-hidden="true">↗</span></Link></div>
     </div></section>
   </>;
 }

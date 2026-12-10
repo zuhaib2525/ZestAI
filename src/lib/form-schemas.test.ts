@@ -4,7 +4,7 @@ import { careerSchema, contactSchema, supportSchema } from "@/lib/form-schemas";
 describe("public submission validation", () => {
   it("accepts a complete contact enquiry and rejects unexpected fields", () => {
     const submission = {
-      name: "Jordan Lee", email: "jordan@example.org", company: "Example Ltd", serviceArea: "finance-operations",
+      name: "Jordan Lee", email: "jordan@example.org", company: "Example Ltd", serviceArea: "freight-audit",
       operationalProblem: "We would like to assess a document workflow.", monthlyWorkload: "100-500",
       privacyAcknowledged: true, website: "", turnstileToken: "",
     };
@@ -12,9 +12,22 @@ describe("public submission validation", () => {
     expect(contactSchema.safeParse({ ...submission, admin: true }).success).toBe(false);
   });
 
+  it("accepts the three focused service areas and rejects retired catalogue options", () => {
+    const base = {
+      name: "Jordan Lee", email: "jordan@example.org", company: "Example Ltd",
+      operationalProblem: "We need recurring exception review.", monthlyWorkload: "100-500",
+      privacyAcknowledged: true,
+    };
+    for (const serviceArea of ["freight-audit", "ap-exceptions", "supplier-reconciliation"]) {
+      expect(contactSchema.safeParse({ ...base, serviceArea }).success).toBe(true);
+    }
+    expect(contactSchema.safeParse({ ...base, serviceArea: "security-compliance" }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...base, serviceArea: "tax-firm-support" }).success).toBe(false);
+  });
+
   it("rejects malformed email, missing acknowledgement and excessive message length", () => {
     const submission = {
-      name: "Jordan Lee", email: "not-an-email", company: "Example Ltd", serviceArea: "finance-operations",
+      name: "Jordan Lee", email: "not-an-email", company: "Example Ltd", serviceArea: "freight-audit",
       operationalProblem: "x".repeat(4001), monthlyWorkload: "100-500",
       privacyAcknowledged: false, website: "", turnstileToken: "",
     };

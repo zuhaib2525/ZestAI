@@ -41,7 +41,7 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
       setMessage(result.message ?? (response.ok ? "Thank you. Your application has been sent." : "Please try again later."));
       setFailed(!response.ok);
       setDeliveryUnavailable(response.status >= 500);
-      if (!response.ok) trackFormError("careers", response.status >= 500 || response.status === 429 ? "delivery" : "validation");
+      if (!response.ok) trackFormError("careers", response.status >= 500 || response.status === 429 ? "delivery" : "field");
       if ([400, 409, 422].includes(response.status)) submissionKey.current = "";
       if (response.ok) {
         if (result.accepted) trackFormSubmission("careers");
@@ -56,7 +56,7 @@ export function CareersForm({ ready, siteKey, nonce }: Props) {
 
   return (
     <div className="form-shell">
-      <form id="careers-form" onSubmit={submit} onFocusCapture={() => trackFormStart("careers")} onInvalidCapture={() => trackFormError("careers", "validation")}>
+      <form id="careers-form" onSubmit={submit} onFocusCapture={() => trackFormStart("careers")} onInvalidCapture={() => trackFormError("careers", "field")}>
         <div className="honeypot" aria-hidden="true"><label htmlFor="career-website">Leave this field empty</label><input id="career-website" name="website" tabIndex={-1} autoComplete="off" /></div>
         <div className="form-grid">
           <div className="field"><label htmlFor="career-name">Name *</label><input id="career-name" name="name" autoComplete="name" maxLength={100} required /></div>

@@ -42,7 +42,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
       setMessage(result.message ?? (response.ok ? "Thank you. Your submission has been sent." : "Please try again later."));
       setFailed(!response.ok);
       setDeliveryUnavailable(response.status >= 500);
-      if (!response.ok) trackFormError("contact", response.status >= 500 || response.status === 429 ? "delivery" : "validation");
+      if (!response.ok) trackFormError("contact", response.status >= 500 || response.status === 429 ? "delivery" : "field");
       if ([400, 409, 422].includes(response.status)) submissionKey.current = "";
       if (response.ok) {
         if (result.accepted) trackFormSubmission("contact");
@@ -57,7 +57,7 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
 
   return (
     <div className="form-shell">
-      <form id="contact-form" onSubmit={submit} onFocusCapture={() => trackFormStart("contact")} onInvalidCapture={() => trackFormError("contact", "validation")}>
+      <form id="contact-form" onSubmit={submit} onFocusCapture={() => trackFormStart("contact")} onInvalidCapture={() => trackFormError("contact", "field")}>
         <div className="honeypot" aria-hidden="true"><label htmlFor="contact-website">Leave this field empty</label><input id="contact-website" name="website" tabIndex={-1} autoComplete="off" /></div>
         <div className="form-grid">
           <div className="field"><label htmlFor="contact-name">Name *</label><input id="contact-name" name="name" autoComplete="name" maxLength={100} required /></div>

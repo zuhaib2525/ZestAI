@@ -1,7 +1,7 @@
 "use client";
 
 export type FormAnalyticsKind = "contact" | "careers" | "support";
-export type FormErrorKind = "validation" | "delivery" | "network";
+export type FormErrorKind = "field" | "delivery" | "network";
 export type SiteAnalyticsEvent =
   | { name: "contact_cta_click"; params: { cta_location: string } }
   | { name: "service_cta_click"; params: { service_category: string; cta_location: string } }

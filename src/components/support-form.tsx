@@ -40,7 +40,7 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
       const result = await response.json() as { message?: string; accepted?: boolean };
       setMessage(result.message ?? (response.ok ? "Thank you. Your support request has been sent." : "Please try again later."));
       setFailed(!response.ok); setDeliveryUnavailable(response.status >= 500);
-      if (!response.ok) trackFormError("support", response.status >= 500 || response.status === 429 ? "delivery" : "validation");
+      if (!response.ok) trackFormError("support", response.status >= 500 || response.status === 429 ? "delivery" : "field");
       if ([400, 409, 422].includes(response.status)) submissionKey.current = "";
       if (response.ok) {
         if (result.accepted) trackFormSubmission("support");
@@ -54,7 +54,7 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
   }
 
   return <div className="form-shell">
-    <form id="support-form" onSubmit={submit} onFocusCapture={() => trackFormStart("support")} onInvalidCapture={() => trackFormError("support", "validation")}>
+    <form id="support-form" onSubmit={submit} onFocusCapture={() => trackFormStart("support")} onInvalidCapture={() => trackFormError("support", "field")}>
       <div className="honeypot" aria-hidden="true"><label htmlFor="support-website">Leave this field empty</label><input id="support-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="form-grid">
         <div className="field"><label htmlFor="support-name">Name *</label><input id="support-name" name="name" autoComplete="name" maxLength={100} required /></div>

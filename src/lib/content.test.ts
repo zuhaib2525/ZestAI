@@ -1,15 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { services } from "@/lib/services";
 import { articles } from "@/lib/articles";
+import { operationalMetrics } from "@/lib/operational-metrics";
 
 describe("public content", () => {
-  it("contains all twelve service routes with distinct slugs and limits", () => {
-    expect(services).toHaveLength(12);
-    expect(new Set(services.map((service) => service.slug)).size).toBe(12);
-    for (const service of services) {
-      expect(service.problem.length).toBeGreaterThan(20);
-      expect(service.limitations.length).toBeGreaterThan(0);
-    }
+  it("defines operational measures without publishing unverified values", () => {
+    expect(operationalMetrics.map((metric) => metric.label)).toEqual([
+      "Cost per completed task",
+      "Turnaround time",
+      "Accuracy",
+      "Exception rate",
+      "Human review minutes",
+      "Customer acceptance",
+      "Retention",
+      "Gross margin",
+      "Revenue per employee",
+    ]);
+    expect(operationalMetrics.every((metric) => metric.value === undefined)).toBe(true);
   });
 
   it("has unique article routes and section content", () => {

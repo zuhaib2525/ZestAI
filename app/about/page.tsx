@@ -1,70 +1,38 @@
-import { headers } from "next/headers";
-import { CTA, Eyebrow, PageHero } from "@/components/ui";
-import { FounderSpotlight } from "@/components/founder-spotlight";
-import { metadataFor, siteConfig } from "@/lib/site";
+import Link from "next/link";
+import { ButtonLink, Eyebrow } from "@/components/ui";
+import { metadataFor } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "About ZestAI & Founder Tanvi Chugh",
-  "Meet Tanvi Chugh, founder of ZestAI. Her automation experience, several years working with Morgan Stanley and MBA from ISB Hyderabad shape a business-first approach to intelligent workflows.",
+  "Company | ZestAI",
+  "ZestAI is building AI-native business services that combine intelligent systems and human expertise to execute critical business operations.",
   "/about",
 );
 
 const principles = [
-  ["Start with the work", "Map the task, the people around it and where context gets lost. Choose technology after the problem is clear."],
-  ["Give AI the right job", "Use AI where interpretation helps. Keep rules explicit, validate important outputs and make uncertainty visible."],
-  ["Design for the whole flow", "Connect the steps before and after the model: permissions, systems, review, exceptions and ownership."],
-  ["Leave people in control", "Make it clear what the system did, why it did it and when a person needs to decide."],
+  ["Outcomes over tools", "Customers should receive completed work with a clear acceptance process."],
+  ["Rules where rules work", "Use explicit business logic for deterministic decisions and make its limits visible."],
+  ["People own judgement", "Route uncertainty to a reviewer and preserve a clear path to correct the result."],
+  ["Repeatability earns scale", "Turn validated steps into reusable workflows only after they work for customers."],
 ];
 
-const founderJourney = [
-  { marker: "01", label: "Business foundation", title: "MBA · ISB Hyderabad", text: "Tanvi’s MBA shaped a business-first lens: begin with the outcome, understand the people and process, then decide where technology belongs." },
-  { marker: "02", label: "Years at Morgan Stanley", title: "A close view of complex work", text: "Several years with Morgan Stanley gave Tanvi experience in an environment where precision, coordination and dependable systems matter every day." },
-  { marker: "03", label: "Building ZestAI", title: "From repetitive work to forward motion", text: "She started ZestAI to bring that perspective to automation: connect the steps around a task, keep important decisions visible and give teams less manual work to carry." },
-];
-
-export default async function AboutPage() {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const founder = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    ...(siteConfig.origin && siteConfig.indexable ? { "@id": `${siteConfig.origin}/about#tanvi-chugh` } : {}),
-    name: "Tanvi Chugh",
-    jobTitle: "Founder",
-    worksFor: { "@type": "Organization", name: siteConfig.name, alternateName: siteConfig.alternateName, ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}) },
-    alumniOf: { "@type": "EducationalOrganization", name: "Indian School of Business", address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" } },
-    knowsAbout: ["AI automation", "Business process automation", "Intelligent workflows"],
-    description: "Tanvi Chugh brings deep experience in automation, several years working with Morgan Stanley, and an MBA from the Indian School of Business in Hyderabad to her work building ZestAI.",
-  };
-
+export default function AboutPage() {
   return <>
-    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(founder).replace(/</g, "\\u003c") }} />
-    <PageHero label="The founder behind ZestAI" title={<>Automation that gives people room to <em>think bigger.</em></>} description="Tanvi Chugh built ZestAI around a question: what could your team do if technology carried the repetitive work between decisions?" />
-    <section className="page-body"><div className="container">
-      <FounderSpotlight variant="full" />
-
-      <div className="founder-journey">
-        <div className="founder-journey-heading"><Eyebrow>The path to ZestAI</Eyebrow><h2>Business insight. Enterprise experience. A company built to make work move.</h2></div>
-        <div className="founder-journey-grid">{founderJourney.map((step) => <article className="founder-journey-card" key={step.marker}><span>{step.marker}</span><small>{step.label}</small><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
-      </div>
-
-      <div className="founder-manifesto">
-        <Eyebrow>A point of view</Eyebrow>
-        <p className="founder-manifesto-statement">You shouldn’t need a team of people to keep your tools talking to each other.</p>
-        <p>That is the difference between adding another AI tool and designing a better operating flow. Automation should make the work around good decisions quieter, clearer and easier to own.</p>
-      </div>
-
-      <div className="intro-grid founder-vision">
-        <div><Eyebrow>The idea behind ZestAI</Eyebrow><h2>AI should move the work forward—not make the work harder to trust.</h2></div>
-        <div className="intro-aside"><p>ZestAI brings process understanding, automation and systems integration into one practice. We look for work that repeats, context that gets lost and steps that hold a team back.</p><p>Then we design an intelligent workflow around the real operating environment: the tools already in place, the people who own the outcome and the moments that still need human judgement.</p></div>
-      </div>
-
-      <div className="founder-approach">
-        <div className="founder-approach-heading"><Eyebrow>How we build</Eyebrow><h2>Ambition, with its feet on the floor.</h2><p>Bold about what technology can change. Exacting about how it earns trust.</p></div>
-        <div className="method-grid">{principles.map(([title, text], index) => <div className="method-step" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
-      </div>
-
-      <div className="career-block founder-future"><h2>The future we’re building toward</h2><div><p>Operations should feel less like a relay race between inboxes and more like a connected system with a clear next step. People should be able to see what happened, trust what the system prepared and spend their attention where it changes the outcome.</p><p>That is the work Tanvi started ZestAI to do: make intelligent automation feel less like another tool to manage and more like work finally moving.</p></div></div>
+    <header className="content-hero"><div className="container content-hero-inner">
+      <Eyebrow light>Company</Eyebrow><h1>Business services,<br /><em>built around intelligence.</em></h1>
+      <p>ZestAI is building AI-native business services that combine intelligent systems and human expertise to execute critical business operations.</p>
+      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the focus</ButtonLink><ButtonLink href="/contact" variant="outline">Work with us</ButtonLink></div>
+    </div></header>
+    <section className="section"><div className="container company-mission">
+      <div><Eyebrow>Why ZestAI exists</Eyebrow><h2>Give teams a better way to get important work done.</h2></div>
+      <div><p>Businesses often coordinate software, employees, external providers and operational management to complete the same recurring work. ZestAI’s ambition is to combine accountable service delivery with systems that can make each validated workflow more repeatable.</p><p>The company is at the beginning of that work. The first proposed focus is invoice reconciliation, and it still needs customer validation.</p></div>
     </div></section>
-    <CTA title="Show us where work gets stuck." description="We’ll help you identify the hand-off, repeated task or AI opportunity that could make the biggest difference to your team." />
+    <section className="section engine-light"><div className="container">
+      <div className="section-heading"><Eyebrow>How we want to work</Eyebrow><h2>Make the system accountable for the result.</h2><p>Technology should increase the quality and repeatability of service delivery. People should be able to inspect the output and decide where judgement is needed.</p></div>
+      <div className="company-principles">{principles.map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+    </div></section>
+    <section className="section"><div className="container company-vision">
+      <div><Eyebrow>Long-term vision</Eyebrow><h2>To build the intelligence and execution infrastructure behind the world’s business operations.</h2></div>
+      <div><p>This is a direction, not a claim about current scale. ZestAI plans to start with one document-heavy workflow, learn from customer needs and build the operational technology that earns the right to expand.</p><Link className="arrow-link" href="/technology">See the proposed architecture <span aria-hidden="true">↗</span></Link></div>
+    </div></section>
   </>;
 }

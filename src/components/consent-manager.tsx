@@ -135,8 +135,8 @@ export function ConsentManager() {
       if (!activeChoice.analytics || lastPageView.current === path) return;
       lastPageView.current = path;
       window.gtag?.("event", "zest_page_view", { page_path: path, page_location: `${window.location.origin}${path}` });
-      const service = path.match(/^\/services\/([a-z0-9-]+)$/);
-      if (service) trackSiteEvent({ name: "service_page_view", params: { service_category: service[1] } });
+      const solution = path.match(/^\/solutions\/([a-z0-9-]+)$/);
+      if (solution) trackSiteEvent({ name: "service_page_view", params: { service_category: solution[1] } });
     };
 
     const existing = document.getElementById("zest-google-tag") as HTMLScriptElement | null;

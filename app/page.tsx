@@ -1,172 +1,143 @@
 import Link from "next/link";
 import { headers } from "next/headers";
-import { HeroExperience } from "@/components/hero-experience";
-import { ButtonLink, CTA, Eyebrow, SectionHeading } from "@/components/ui";
-import { services } from "@/lib/services";
-import { industries } from "@/lib/industries";
-import { articles } from "@/lib/articles";
-import { siteConfig } from "@/lib/site";
-import { ClientLogoGrid } from "@/components/client-logo-grid";
+import { ButtonLink, Eyebrow } from "@/components/ui";
+import { ReconciliationDemo } from "@/components/reconciliation-demo";
+import { metadataFor, siteConfig } from "@/lib/site";
 import { publicContacts } from "@/lib/contacts";
-import { AutomationJourney } from "@/components/automation-journey";
-import { FounderSpotlight } from "@/components/founder-spotlight";
-import { metadataFor } from "@/lib/site";
+import { MetricGrid } from "@/components/metric-grid";
+import { operationalMetrics } from "@/lib/operational-metrics";
 
-export const metadata = metadataFor("ZestAI | AI Automation & Software Development Company in Mumbai", "ZestAI is an AI automation and software development company based in Malad, Mumbai, helping businesses across India improve workflows, customer support and AI systems.", "/");
+export const metadata = metadataFor(
+  "ZestAI | AI-Native Business Services",
+  "ZestAI combines AI systems and human expertise to execute critical business operations. Explore the proposed invoice reconciliation pilot and interactive synthetic demo.",
+  "/",
+);
 
-const problems = [
-  { title: "Your sharpest people move information by hand", text: "Copying a request from an inbox into a tracker is still work. So is finding context, retyping it and telling the next person what happens now." },
-  { title: "Every hand-off resets the conversation", text: "When context is scattered across tools, customers wait while teams reconstruct what has already happened." },
-  { title: "The work keeps multiplying", text: "More requests should not mean more chasing. Teams need a clearer way to triage, route and prepare work while people retain judgement." },
-  { title: "A promising AI demo meets the real workflow", text: "Useful AI needs the right data, systems, safeguards and an owner after launch. Without those, the pilot stays a pilot." },
+const deliverables = [
+  "Invoice extraction and field validation",
+  "Invoice-to-payment matching",
+  "Duplicate and discrepancy detection",
+  "Exception investigation with human review",
+  "Reconciliation reports with an audit trail",
 ];
 
-const method = [
-  { number: "01", title: "Understand", text: "See the work as people do it. Map the process, goals, constraints and points that need human judgement." },
-  { number: "02", title: "Shape", text: "Choose a suitable pattern, define success and agree how the system should handle uncertainty." },
-  { number: "03", title: "Engineer", text: "Build the integration, workflow and safeguards around the systems your team already uses." },
-  { number: "04", title: "Improve", text: "Evaluate with real tasks, support the rollout and evolve the solution with its owners." },
+const workflow = [
+  ["01", "Understand the process", "Map the current work, inputs, owners and exceptions."],
+  ["02", "Define the outcome", "Agree measurable deliverables, boundaries and acceptance criteria."],
+  ["03", "Execute with systems", "Use AI where interpretation helps and deterministic rules where they fit."],
+  ["04", "Review uncertain work", "Make exceptions visible and keep reviewers accountable for judgement."],
+  ["05", "Deliver and measure", "Return completed work and track quality, effort and acceptance."],
 ];
 
 export default async function HomePage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const org = {
+  const organization = {
     "@context": "https://schema.org",
-    "@type": ["Organization", "LocalBusiness"],
-    "@id": siteConfig.indexable && siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
+    "@type": "Organization",
     name: siteConfig.name,
     alternateName: siteConfig.alternateName,
+    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, logo: siteConfig.origin + "/icon.svg" } : {}),
     sameAs: [siteConfig.linkedin, siteConfig.googleBusinessProfile],
     email: publicContacts.enquiry,
-    address: { "@type": "PostalAddress", ...siteConfig.address },
     description: siteConfig.description,
-    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}),
-    ...(siteConfig.origin && siteConfig.indexable ? { logo: `${siteConfig.origin}/icon.svg` } : {}),
-    areaServed: [
-      { "@type": "Place", name: "Malad, Mumbai", containedInPlace: { "@type": "City", name: "Mumbai", containedInPlace: { "@type": "Country", name: "India" } } },
-      { "@type": "City", name: "Mumbai", containedInPlace: { "@type": "Country", name: "India" } },
-      { "@type": "Country", name: "India" },
-    ],
     contactPoint: [
       { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "customer support", email: publicContacts.support, availableLanguage: "English" },
     ],
-    founder: {
-      "@type": "Person",
-      "@id": siteConfig.indexable && siteConfig.origin ? `${siteConfig.origin}/about#tanvi-chugh` : undefined,
-      name: "Tanvi Chugh",
-      jobTitle: "Founder",
-      knowsAbout: ["AI automation", "Business process automation", "Intelligent workflows"],
-      alumniOf: { "@type": "EducationalOrganization", name: "Indian School of Business", address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" } },
-    },
-    knowsAbout: ["Artificial intelligence", "Intelligent automation", "Enterprise systems integration", "AI consulting"],
+    knowsAbout: ["AI-native business services", "Document-intensive operations", "Finance operations", "Invoice reconciliation"],
   };
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.alternateName,
     alternateName: [siteConfig.name, "zestai.in"],
-    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, publisher: { "@id": `${siteConfig.origin}/#organization` } } : {}),
+    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}),
   };
 
-  return (
-    <>
-      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify([org, website]).replace(/</g, "\\u003c") }} />
-      <HeroExperience />
-
-      <section className="section">
-        <div className="container">
-          <div className="intro-grid">
-            <div><Eyebrow>Business first. Intelligence by design.</Eyebrow><h2>Your best people shouldn’t be the <span className="serif" style={{ color: "#668153", fontStyle: "italic" }}>glue.</span></h2></div>
-            <div className="intro-aside"><p>They should be solving the hard problems, serving customers and making good decisions—not carrying context from one disconnected tool to another. We start with the work, then design the system around it.</p><p>ZestAI is based in Malad, Mumbai, and works with businesses across India on AI automation and software development.</p><ButtonLink href="/about" variant="outline">Meet the founder</ButtonLink></div>
+  return <>
+    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify([organization, website]).replace(/</g, "\\u003c") }} />
+    <section className="home-hero">
+      <div className="home-hero-grid" aria-hidden="true" />
+      <div className="container home-hero-layout">
+        <div className="home-hero-copy">
+          <Eyebrow light>AI-native business services</Eyebrow>
+          <h1>The future of services is <em>AI-native.</em></h1>
+          <p>ZestAI combines AI systems and human expertise to execute critical business operations. We deliver the work, not another tool to manage.</p>
+          <p className="home-hero-focus">Proposed first workflow: managed invoice reconciliation with reviewed exceptions.</p>
+          <div className="content-hero-actions">
+            <ButtonLink href="/contact" variant="lime">Work with us</ButtonLink>
+            <ButtonLink href="/how-it-works" variant="outline">See how it works</ButtonLink>
           </div>
-          <div className="stat-strip" style={{ marginTop: 64 }}>
-            {["Start with the work", "Use AI with intent", "Keep people in control", "Design for operation"].map((item, i) => <div className="stat-item" key={item}><strong>0{i + 1} / {item}</strong><span>{["Business context", "Practical application", "Clear hand-offs", "Long-term ownership"][i]}</span></div>)}
+          <Link className="hero-text-link" href="/demo">Explore the demo <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="hero-operation-visual" role="img" aria-label="Business documents and payment records become matched, reviewed, and reported work">
+          <div className="visual-label-row"><span>DOCUMENT OPERATIONS</span><span>PROPOSED MODEL</span></div>
+          <div className="visual-flow">
+            <div className="visual-node"><small>INPUT</small><strong>Invoices<br />Payments<br />Rules</strong><span className="visual-file-mark">▤</span></div>
+            <span className="visual-connector" aria-hidden="true">→</span>
+            <div className="visual-node visual-node-engine"><small>EXECUTION</small><strong>Zest<br />Engine</strong><span className="visual-engine-mark" aria-hidden="true"><i /><i /><i /><i /></span></div>
+            <span className="visual-connector" aria-hidden="true">→</span>
+            <div className="visual-node"><small>QUALITY</small><strong>Rules<br />Review<br />Trace</strong><span className="visual-check-mark">✓</span></div>
           </div>
+          <div className="visual-output"><span className="visual-output-dot" /><div><small>DELIVERABLE</small><strong>Completed work with an inspectable report</strong></div><span aria-hidden="true">↗</span></div>
+          <p className="visual-footnote">Illustrative architecture · demo uses synthetic data</p>
         </div>
-      </section>
+      </div>
+      <a className="hero-downlink" href="#why-services-change"><span>Why services are changing</span><b aria-hidden="true">↓</b></a>
+    </section>
 
-      <section className="section client-home-section">
-        <div className="container">
-          <div className="client-home-heading"><Eyebrow>Client partners</Eyebrow><h2>Good work is built together.</h2><p>We’re proud to have worked with the organizations below.</p></div>
-          <ClientLogoGrid />
-          <div className="client-home-link"><ButtonLink href="/work" variant="outline">See selected organizations</ButtonLink></div>
-        </div>
-      </section>
+    <section className="section problem-section" id="why-services-change"><div className="container">
+      <div className="section-heading"><Eyebrow>The operational gap</Eyebrow><h2>Businesses buy software, people and service teams—and still own the work.</h2><p>Software can make a task faster. It does not always complete the task, resolve the exception or carry responsibility for the result.</p></div>
+      <div className="problem-grid">
+        <article><span>01 / TOOLS</span><h3>Software organizes the work.</h3><p>Teams still configure it, move information between systems and decide what happens when the data does not line up.</p></article>
+        <article><span>02 / CAPACITY</span><h3>People complete the work.</h3><p>Manual review and repeated hand-offs consume time. More volume often means more coordination and added capacity.</p></article>
+        <article><span>03 / ACCOUNTABILITY</span><h3>The customer remains the operator.</h3><p>When each vendor sells a tool or a block of hours, someone inside the business still has to own the outcome.</p></article>
+      </div>
+    </div></section>
 
-      <section className="section problem-section">
-        <div className="container">
-          <SectionHeading label="The work behind the work" title="Complexity is where progress gets stuck." description="We focus on the underlying process: the repeated hand-offs, unclear information and disconnected decisions that slow teams down." light />
-          <div className="problem-list">
-            {problems.map((problem, index) => <div className="problem-row" key={problem.title}><span>0{index + 1}</span><h3>{problem.title}</h3><p>{problem.text}</p></div>)}
-          </div>
-        </div>
-      </section>
+    <section className="section operating-model-section"><div className="container">
+      <div className="section-heading"><Eyebrow>A different operating model</Eyebrow><h2>Sell the completed work.</h2><p>ZestAI aims to combine managed-service accountability with technology-led execution. The model is a hypothesis to prove through narrow customer pilots.</p></div>
+      <div className="model-grid">
+        <article><span>01</span><h3>Traditional software</h3><p>Provides a tool for a customer team to operate.</p><small>Customer still runs the process</small></article>
+        <article><span>02</span><h3>Traditional outsourcing</h3><p>Provides human capacity to carry out the process.</p><small>Capacity often grows with volume</small></article>
+        <article className="model-zest"><span>03 / ZESTAI</span><h3>AI-native service delivery</h3><p>Combines systems and human review to deliver a defined business outcome.</p><small>Technology is designed into execution</small></article>
+      </div>
+    </div></section>
 
-      <AutomationJourney />
+    <section className="section focus-section"><div className="container focus-layout">
+      <div><Eyebrow>Proposed first focus · finance operations</Eyebrow><h2>Managed invoice reconciliation.</h2><p>Invoice and payment records can arrive through documents, spreadsheets, email and existing systems. The proposed service would match them, flag exceptions and return a reviewed report.</p><span className="proposal-tag">Proposed starting market · not yet validated</span><div className="focus-actions"><ButtonLink href="/solutions/invoice-reconciliation" variant="dark">See proposed scope</ButtonLink><Link className="arrow-link" href="/contact">Explore a pilot <span aria-hidden="true">↗</span></Link></div></div>
+      <div className="deliverable-card"><div className="deliverable-card-head"><span>Potential deliverables</span><span>FINANCE OPERATIONS</span></div><ul>{deliverables.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ul><p>Scope and acceptance criteria would be agreed with the customer before a pilot begins.</p></div>
+    </div></section>
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading label="What we do" title="One connected practice. Built around your priorities." description="From the first opportunity assessment to production engineering, our services meet teams at the point they need help." />
-          <div className="service-grid">
-            {services.slice(0, 6).map((service, index) => <Link className="service-card" href={`/services/${service.slug}`} key={service.slug}>
-              <span className="service-icon" aria-hidden="true">{["↗", "⌘", "✳", "⌗", "◌", "◎"][index]}</span>
-              <div><h3>{service.title}</h3><p>{service.short}</p></div><span className="card-arrow" aria-hidden="true">↗</span>
-            </Link>)}
-          </div>
-          <div style={{ marginTop: 30 }}><ButtonLink href="/services" variant="outline">Explore all capabilities</ButtonLink></div>
-        </div>
-      </section>
+    <section className="section engine-preview-section"><div className="container engine-preview">
+      <div className="engine-preview-copy"><Eyebrow light>Proposed execution architecture</Eyebrow><h2>Zest Engine is designed around completion, validation and review.</h2><p>The proposed system connects document understanding, deterministic workflow rules, exception handling and human quality assurance. It is a design direction, not a production platform claim.</p><ButtonLink href="/technology" variant="lime">Explore the architecture</ButtonLink></div>
+      <div className="engine-preview-layers" aria-label="Proposed execution layers">{[["INPUT", "Documents · email · systems"], ["INTELLIGENCE", "Context · extraction · classification"], ["EXECUTION", "Workflow · rules · structured actions"], ["RELIABILITY", "Validation · exceptions · review"], ["OUTPUT", "Verified work · report · audit trail"]].map(([name, detail], index) => <div key={name}><span>0{index + 1}</span><strong>{name}</strong><small>{detail}</small></div>)}</div>
+    </div></section>
 
-      <section className="section network-section">
-        <div className="container network-grid">
-          <div className="network-copy"><Eyebrow>People · process · systems</Eyebrow><h2>Automation with a place in the bigger picture.</h2><p>AI is most useful when it fits the whole workflow: the people making decisions, the systems holding context and the rules that keep work moving responsibly.</p><ButtonLink href="/services/ai-agent-development" variant="dark">Explore intelligent agents</ButtonLink></div>
-          <div className="network-graphic" role="img" aria-label="Illustration of AI connecting people, operations, data and enterprise systems">
-            <div className="network-orbit"><span className="network-node">PEOPLE</span><span className="network-node">OPERATIONS</span><span className="network-node">DATA</span><span className="network-node">SYSTEMS</span><span className="network-core">INTELLIGENCE</span></div>
-          </div>
-        </div>
-      </section>
+    <section className="section demo-home-section" id="demo"><div className="container">
+      <div className="section-heading"><Eyebrow>Public prototype · no sign-in</Eyebrow><h2>Try a reconciliation workflow.</h2><p>Inspect the match rules, exception reasons and report using synthetic invoices and payments. This sample uses deterministic logic, not AI.</p></div>
+      <ReconciliationDemo /><div className="demo-page-link"><Link className="arrow-link" href="/demo">Open the full demo <span aria-hidden="true">↗</span></Link></div>
+    </div></section>
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading label="Industry context" title="Different industries. The same respect for how work really happens." description="We shape each engagement around the operating context, vocabulary, systems and safeguards that matter to the team." />
-          <div className="industries">{industries.map((industry, index) => <div className="industry" key={industry.name}><span>0{index + 1} / Context</span><h3>{industry.name}</h3></div>)}</div>
-          <p className="field-help" style={{ marginTop: 16 }}>We bring the right mix of AI, automation and engineering to the challenges teams face every day.</p>
-        </div>
-      </section>
+    <section className="section how-section"><div className="container">
+      <div className="section-heading"><Eyebrow>How a pilot would work</Eyebrow><h2>Clear steps. An agreed definition of done.</h2><p>A pilot starts with a small workflow and gets measured before any expansion is proposed.</p></div>
+      <div className="home-steps">{workflow.map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div><Link className="arrow-link" href="/how-it-works">See the pilot process <span aria-hidden="true">↗</span></Link>
+    </div></section>
 
-      <div className="section" style={{ paddingTop: 14, paddingBottom: 14 }}><div className="container"><FounderSpotlight /></div></div>
+    <section className="section scale-section"><div className="container scale-layout">
+      <div><Eyebrow>Why this model could scale</Eyebrow><h2>Reuse the system. Measure the work.</h2><p>The hypothesis is that validated workflow templates and better evaluation can reduce repeated manual effort as volume grows. The economics must be measured in pilots; there are no margin or efficiency results to report yet.</p></div>
+      <MetricGrid className="compact-metrics" metrics={operationalMetrics} />
+    </div></section>
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading label="A considered process" title="Move forward in clear, testable steps." description="Each stage creates a decision point, so business, engineering and risk owners can see what is being built and why." />
-          <div className="method-grid">{method.map((step) => <div className="method-step" key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div>
-        </div>
-      </section>
+    <section className="section mission-section"><div className="container mission-layout">
+      <div><Eyebrow light>Long-term vision</Eyebrow><h2>Build the intelligence and execution infrastructure behind the world’s business operations.</h2></div>
+      <div><p>ZestAI exists to make critical business work easier to complete, inspect and improve. We are starting with one proposed workflow and will expand only where customers validate the need.</p><Link className="arrow-link arrow-link-light" href="/about">More about the company <span aria-hidden="true">↗</span></Link></div>
+    </div></section>
 
-      <section className="section" style={{ background: "#ebe7dc" }}>
-        <div className="container intro-grid">
-          <div><Eyebrow>Why ZestAI</Eyebrow><h2>Good technology makes sense to the people who use it.</h2></div>
-          <div className="intro-aside"><p>We bring business context into technical decisions. We explain trade-offs plainly, design for the systems already in place and build room for uncertainty, review and change.</p><Link className="text-link" href="/about">Get to know our approach <span aria-hidden="true">↗</span></Link></div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading label="Ideas for the work ahead" title="A practical point of view on applied AI." description="Thoughtful guidance for teams choosing, integrating and operating intelligent systems." />
-          <div className="insight-list">{articles.map((article) => <Link className="insight-row" href={`/insights/${article.slug}`} key={article.slug}><time dateTime={article.date}>{new Date(`${article.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })}</time><h3>{article.title}</h3><span aria-hidden="true">↗</span></Link>)}</div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container work-panel" style={{ background: "#e7e9df" }}>
-          <div className="work-panel-copy"><div><Eyebrow>Careers</Eyebrow><h3>Build intelligent systems with us.</h3><p>We are building intelligent systems that redefine how businesses operate. Join us.</p></div><Link className="text-link" href="/careers">Explore careers <span aria-hidden="true">↗</span></Link></div>
-          <div className="work-art" aria-hidden="true" style={{ background: "linear-gradient(135deg,#243841,#607566 58%,#c0d68e)" }}><span>People at the centre</span></div>
-        </div>
-      </section>
-
-      <CTA title="What work is your team ready to stop carrying by hand?" description="Bring us one repeated task, one clumsy hand-off or one promising AI idea. We’ll help you find the first workflow worth changing." />
-    </>
-  );
+    <section className="section final-cta-section"><div className="container final-cta">
+      <div><Eyebrow>Start with a specific problem</Eyebrow><h2>Give us the work. We’ll focus on the outcome.</h2><p>Discuss a scoped invoice reconciliation pilot with clear deliverables and a review process.</p></div>
+      <div className="final-cta-actions"><ButtonLink href="/contact" variant="lime">Work with us</ButtonLink><Link className="arrow-link arrow-link-light" href="/solutions/invoice-reconciliation">Explore a pilot <span aria-hidden="true">↗</span></Link></div>
+    </div></section>
+  </>;
 }

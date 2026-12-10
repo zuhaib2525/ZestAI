@@ -60,30 +60,17 @@ export function ContactForm({ ready, siteKey, nonce }: Props) {
           <div className="field"><label htmlFor="contact-name">Name *</label><input id="contact-name" name="name" autoComplete="name" maxLength={100} required /></div>
           <div className="field"><label htmlFor="contact-email">Work email *</label><input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required /></div>
           <div className="field"><label htmlFor="contact-company">Company *</label><input id="contact-company" name="company" autoComplete="organization" maxLength={120} required /></div>
-          <div className="field"><label htmlFor="contact-designation">Designation *</label><input id="contact-designation" name="designation" autoComplete="organization-title" maxLength={100} required /></div>
-          <div className="field"><label htmlFor="contact-country">Country *</label>
-            <select id="contact-country" name="country" defaultValue="" required>
-              <option value="" disabled>Select a country</option>
-              {["India", "United Arab Emirates", "United Kingdom", "United States", "Singapore", "Germany", "France", "Australia", "Other"].map((country) => <option key={country}>{country}</option>)}
+          <div className="field field-full"><label htmlFor="contact-workload">Approximate monthly workload *</label>
+            <select id="contact-workload" name="monthlyWorkload" defaultValue="unknown" required>
+              <option value="unknown">Not sure yet</option><option value="under-100">Under 100 items</option><option value="100-500">100–500 items</option><option value="501-2000">501–2,000 items</option><option value="over-2000">More than 2,000 items</option>
             </select>
           </div>
-          <div className="field"><label htmlFor="contact-requirement">Type of requirement *</label>
-            <select id="contact-requirement" name="requirement" defaultValue="" required>
-              <option value="" disabled>Select an area</option>
-              {["AI automation consulting", "AI workflow automation", "AI agents", "Business process automation", "Customer support automation", "Conversational AI", "CRM or systems integration", "Custom AI engineering", "AI strategy and implementation", "Other / not sure"].map((option) => <option key={option}>{option}</option>)}
-            </select>
-          </div>
-          <div className="field field-full"><label htmlFor="contact-scope">Estimated project scope *</label>
-            <select id="contact-scope" name="scope" defaultValue="unsure" required>
-              <option value="exploratory">Exploring options</option><option value="single-workflow">One workflow or use case</option><option value="department">Multiple workflows or one department</option><option value="enterprise">Enterprise programme</option><option value="unsure">Not sure yet</option>
-            </select>
-          </div>
-          <div className="field field-full"><label htmlFor="contact-message">What would you like to improve? *</label><textarea id="contact-message" name="message" maxLength={4000} required /><span className="field-help">Please avoid confidential, personal or regulated information in this first message.</span></div>
+          <div className="field field-full"><label htmlFor="contact-problem">What operational work would you like help completing? *</label><textarea id="contact-problem" name="operationalProblem" maxLength={4000} required /><span className="field-help">Include the systems and exception types if useful. Please do not send credentials, customer records, invoices or confidential information.</span></div>
           <div className="field-full"><label className="check-row"><input type="checkbox" name="privacyAcknowledged" required /><span>I have read the <Link href="/privacy"><u>Privacy Notice</u></Link> and agree that the information above may be used to review and respond to this enquiry. This does not subscribe me to marketing.</span></label></div>
         </div>
         <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
         {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{deliveryUnavailable ? <>We couldn’t send this online. Email your enquiry to <TrackedEmailLink href={`mailto:${publicContacts.enquiry}`} type="business" location="form_fallback">{publicContacts.enquiry}</TrackedEmailLink> instead.</> : message}</p> : null}
-        <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Send enquiry"}<span aria-hidden="true">↗</span></button></div>
+        <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Request a pilot discussion"}<span aria-hidden="true">↗</span></button></div>
       </form>
     </div>
   );

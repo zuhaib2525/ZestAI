@@ -1,16 +1,24 @@
-import { CTA, PageHero, SectionHeading } from "@/components/ui";
-import { industries } from "@/lib/industries";
+import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
-export const metadata = metadataFor("Industries | Applied AI & Automation", "Explore industry contexts for AI, intelligent automation and enterprise systems integration.", "/industries");
+export const metadata = metadataFor(
+  "Potential Expansion Areas | ZestAI",
+  "Invoice reconciliation is a proposed starting point. Logistics document operations and customer operations are possible areas for future validation, not current ZestAI services.",
+  "/industries",
+);
 
 export default function IndustriesPage() {
   return <>
-    <PageHero label="Industry context" title={<>Every business has its own <em>operating logic.</em></>} description="Good automation understands the language, systems and responsibilities of the people doing the work. We adapt our approach to that context." />
-    <section className="section"><div className="container"><SectionHeading label="Where capabilities can apply" title="Built for the realities of different kinds of work." description="These are contexts where our capabilities may be useful. Listing an industry does not imply a past client engagement or sector-specific credential." />
-      <div className="industries">{industries.map((industry, index) => <article className="industry" key={industry.name}><span>0{index + 1} / Context</span><h3>{industry.name}</h3><p className="field-help" style={{ marginTop: 10 }}>{industry.description}</p></article>)}</div>
+    <header className="content-hero content-hero-compact"><div className="container content-hero-inner">
+      <Eyebrow light>Possible future directions</Eyebrow><h1>Expand only after<br /><em>the first workflow is proven.</em></h1>
+      <p>ZestAI is exploring invoice reconciliation as a proposed initial focus. These adjacent areas are ideas for customer discovery, not established capabilities or active services.</p>
+    </div></header>
+    <section className="section"><div className="container">
+      <div className="future-grid">
+        <article><span>Potential area 01</span><h2>Logistics document operations</h2><p>Investigate repetitive document checks, record matching and exception follow-up where a customer can define an accepted outcome.</p></article>
+        <article><span>Potential area 02</span><h2>Customer operations</h2><p>Investigate one narrow, document-heavy workflow only after discovery confirms a real buyer, existing budget and safe review process.</p></article>
+      </div>
+      <div className="industry-current-note"><Eyebrow>Current focus</Eyebrow><p>Managed invoice reconciliation is also a hypothesis. Customer discovery will determine whether it is the right first market.</p><ButtonLink href="/solutions/invoice-reconciliation" variant="dark">Explore the proposed focus</ButtonLink></div>
     </div></section>
-    <section className="section" style={{ background: "#e8e7df" }}><div className="container intro-grid"><div><SectionHeading label="One principle across every sector" title="Make the process legible before automating it." /></div><div className="intro-aside"><p>We begin with process owners and users, understand what the system must protect, and shape the integration so people can see where information came from and what happens next.</p></div></div></section>
-    <CTA />
   </>;
 }

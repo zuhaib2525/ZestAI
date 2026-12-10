@@ -2,70 +2,68 @@
 
 ## Search objective
 
-Earn qualified enquiries by making each service easy to understand, crawl and evaluate. The target market supplied by the founder is Mumbai and India. No search position is guaranteed. The name “Zest AI” is also used by an established US AI lending company, so the Indian site consistently identifies itself as “ZestAI” and uses the geographic alternate site name “ZestAI India.” Name selection and trademark clearance remain the company’s responsibility.
+Make ZestAI's proposed service understandable to international B2B prospects. The initial focus is managed invoice reconciliation, a hypothesis that still needs customer validation. The site does not claim current global coverage, a production service, a performance result or a search position.
 
-## Technical foundation implemented
+The owner requested keeping the ZestAI name and www.zestai.in domain. The name is also used by an established US AI lending company. Trademark and domain clearance remain launch dependencies; see CONTENT-VERIFICATION.md. This document is not a legal opinion.
 
-- Server-rendered Next.js App Router pages; service/article content is present in HTML.
-- Separate service routes, article routes, metadata, descriptive page headings and internal links.
-- Canonical origin defaults to `https://www.zestai.in` for production and remains configurable with `NEXT_PUBLIC_SITE_URL`; production is indexable by default while Vercel Preview remains noindex.
-- `/robots.txt` allows public pages on the canonical production hostname and disallows `/api/`; Preview and noncanonical hosts are blocked.
-- `/sitemap.xml` includes the public information, service and article pages, including policy pages, only on the canonical production hostname.
-- Open Graph and Twitter metadata at the site and page level.
-- Organization, WebSite, ContactPoint, Service, Article and BreadcrumbList JSON-LD use the supplied public emails and existing page content; Mumbai and India are described as service areas, not office addresses. No LocalBusiness, Review, JobPosting, award, rating or fabricated case-study schema is emitted.
-- The WebSite's preferred name is `ZestAI India`, with `ZestAI` and `zestai.in` alternatives to distinguish it from the similarly named US lender. The founder-confirmed LinkedIn company profile is connected as an Organization `sameAs` identity and footer link.
-- Every page uses a unique title/description, canonical path, Open Graph and Twitter metadata; a branded Open Graph card is generated at `/opengraph-image`.
-- Responsive layouts, reduced-motion support, image-free custom illustrations and consent-gated optional analytics scripts.
+## Technical foundation
+
+- Server-rendered Next.js App Router pages with unique headings and metadata.
+- Focused routes for Solutions, invoice reconciliation, Technology, Demo, How it works, Company and Insights.
+- Former /services routes permanently redirect to /solutions.
+- Canonical production origin is configurable with NEXT_PUBLIC_SITE_URL and defaults to https://www.zestai.in in production.
+- Page metadata sets noindex when siteConfig.indexable is false. The sitemap is emitted only for the canonical production host.
+- robots.txt allows public paths and disallows /api/.
+- Open Graph and Twitter cards use current AI-native service positioning.
+- Organization, WebSite, ContactPoint, Article and BreadcrumbList structured data use existing contact information and page content. The site does not emit LocalBusiness, Review, Service, JobPosting, award or rating claims.
+- The Organization identity retains the existing ZestAI India alternate name and confirmed LinkedIn company profile.
+- Analytics remain consent-gated. Form event tracking does not include field contents.
+- The public invoice demo uses synthetic data and deterministic rules; it is not presented as AI or production processing.
 
 ## Search intent and page map
 
-Keyword themes below come from the founder’s brief and page intent. Search volumes, difficulty and local phrasing have not been validated with Google Keyword Planner, Search Console or a local keyword provider.
+Keyword themes come from the owner's brief. Search volume and difficulty have not been researched with authenticated keyword tools.
 
-| Search intent | Example theme | Primary page | Notes |
+| Search intent | Example terms | Primary page | Notes |
 | --- | --- | --- | --- |
-| Commercial / consultative | AI automation company; AI automation consulting | `/services/ai-automation-consulting` | Explain assessment scope, inputs, process and limits. |
-| Commercial / delivery | AI workflow automation; workflow automation services | `/services/ai-workflow-automation` | Distinguish rules, AI and human review. |
-| Commercial / technical | AI agent development; autonomous AI agents | `/services/ai-agent-development` | Use bounded-agent language; avoid capability hype. |
-| Commercial / enterprise | enterprise AI solutions; AI integration services | `/services/enterprise-systems-integration` | Use enterprise architecture and ownership context. |
-| Commercial / process | business process automation | `/services/business-process-automation` | Keep the process improvement need central. |
-| Commercial / product | conversational AI; AI chatbot development | `/services/conversational-ai` | Explain when search, a form or a chatbot is appropriate. |
-| Commercial / data | document processing automation; data extraction | `/services/document-data-processing` | Explain validation and confidence-aware review. |
-| Informational | how to choose an AI automation pilot | `/insights/choosing-an-ai-automation-opportunity` | Specific, useful guidance linked to consulting. |
-| Informational | designing AI agents with human control | `/insights/designing-useful-ai-agents` | Link to agent development and governance content. |
-| Informational | enterprise AI integration planning | `/insights/integrating-ai-with-enterprise-systems` | Link to integration service and strategy. |
+| Category | AI-native services; AI-native service company | / | State what work is delivered and who retains review responsibility. |
+| Business operations | AI-powered business operations; AI-enabled managed services | /solutions | Keep the message centered on completed outcomes. |
+| Finance operations | Managed invoice reconciliation; finance operations outsourcing | /solutions/invoice-reconciliation | Label the service as proposed and pending validation. |
+| Product evaluation | Invoice reconciliation demo; document processing workflow | /demo | Synthetic records, deterministic matching, no AI or live integration. |
+| Technical evaluation | Zest Engine; document workflow validation | /technology | Architecture is proposed, not production software. |
+| Pilot process | AI-native service pilot; managed service pilot | /how-it-works | Explain scope, acceptance, review and measurement. |
+| Informational | Document operations pilot scope | /insights/choosing-an-ai-automation-opportunity | Preserve the existing URL while aligning its content. |
+| Informational | Reviewable document workflows | /insights/designing-useful-ai-agents | Explain deterministic checks and exception paths. |
+| Informational | AI-native service metrics | /insights/integrating-ai-with-enterprise-systems | Define measures without fabricated values. |
 
 ## Markets and localization
 
-The site targets Mumbai and India as service areas without claiming a street address or walk-in office. The Work page lists founder-confirmed organizations served; this does not establish local presence or active contracts. Do not create thin location pages by swapping city names. Add another region page only after the business confirms it actively serves that market and can provide differentiated evidence: local operating details, relevant use cases, applicable privacy/contract terms, local support and genuinely useful content. Keep one canonical service page where search intent is the same.
+The positioning addresses international B2B buyers without asserting service coverage in every region. The Work page retains the existing selected-organization list and makes no claims about scope, outcome or endorsement. The Industries page identifies logistics and customer operations as ideas for future validation, not active services. Do not add location pages until operating coverage, support and local terms are verified.
 
-## 90-day content and authority plan
+## Content plan
 
-| Period | Work | Deliverable / measurement |
-| --- | --- | --- |
-| Days 1–15 | Clear the brand and domain; gather actual buyer language, sales questions and customer interview notes. Use Keyword Planner and Search Console once a verified domain is live. | Approved brand/query set; exclude duplicate or unsupported regional targets. |
-| Days 16–30 | Review service-page intent and titles against actual query language. Verify schema, canonical, robots, sitemap, mobile and crawl rendering. | Baseline Search Console property, crawl report, query/page map. |
-| Days 31–45 | Publish a practical process-assessment guide and a buyer’s checklist for evaluating an AI automation pilot. | One useful asset with reviewer, date, source notes and service links. |
-| Days 46–60 | Publish a data-flow / security review guide for integrating AI with enterprise applications. Interview a technical owner before writing. | Original practitioner perspective; cite authoritative references and avoid compliance guarantees. |
-| Days 61–75 | Publish a role-specific guide (e.g. support operations or document workflows) only after a real audience and use case are confirmed. | Differentiated article, no client story without permission. |
-| Days 76–90 | Review queries, impressions, conversions and engagement. Refresh only where evidence shows a gap; plan the next cluster based on buyer questions. | Search performance and enquiry quality review; backlog for next quarter. |
+1. Validate buyer language and the proposed invoice reconciliation workflow through customer discovery.
+2. Research search queries in Search Console and a keyword tool after the production domain is verified.
+3. Publish practical guidance on document pilot scoping, exception handling and acceptance criteria.
+4. Add customer-specific pages only after a segment and workflow are validated.
+5. Measure qualified enquiries and workflow fit; do not optimize only for page views.
 
 ## Measurement and setup
 
-1. Choose the final canonical domain, configure DNS/TLS and set `NEXT_PUBLIC_SITE_URL` at build time.
-2. Verify a Domain property in Google Search Console and the equivalent site in Bing Webmaster Tools.
-3. Submit `/sitemap.xml`; inspect representative service/article URLs and robots/canonical output.
-4. Use Google’s Rich Results Test / Schema Markup Validator to confirm only valid applicable types appear.
-5. Track organic impressions, clicks, non-branded commercial queries, qualified enquiries and service-page-to-contact journeys.
-6. GA4 and Google Ads code is present but inactive until real IDs and conversion labels are supplied. Tags are consent-gated and restricted to the configured production hostname. Test that no requests fire before consent.
+1. Confirm NEXT_PUBLIC_SITE_URL is https://www.zestai.in at production build time.
+2. Verify a Domain property in Google Search Console and the site in Bing Webmaster Tools.
+3. Submit /sitemap.xml and inspect canonical tags, robots output and representative pages.
+4. Validate applicable JSON-LD with a schema validator.
+5. Track search impressions, non-branded queries, qualified enquiries and service-page-to-contact journeys.
+6. Keep analytics and advertising tags consent-gated. Test that optional requests do not fire before consent.
 
-## Core Web Vitals and performance
+## Performance and limitations
 
-Target “good” field values from Google’s current documentation: LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1 at the 75th percentile. These are goals, not measured results. Test production with PageSpeed Insights / CrUX after launch and lab tests on mobile. The WebGL experience is secondary to readable HTML and must be measured separately from a no-WebGL / reduced-motion fallback. [Google Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals).
+Core Web Vitals targets are LCP at or below 2.5 s, INP at or below 200 ms and CLS at or below 0.1 at the 75th percentile. These are goals, not measurements. Test production with PageSpeed Insights / CrUX and mobile lab checks after deployment. The demo's production performance has not been measured.
 
-## Current limitations
-
-- Search volume and keyword difficulty have not been researched with authenticated keyword tools.
-- Production canonical URLs and indexable sitemap are emitted by default; confirm `NEXT_PUBLIC_SITE_URL=https://www.zestai.in` and the live www-to-apex redirect after deployment.
-- Search Console, Bing, GA4 or Google Ads account access is not connected to this code workspace. Search Console verification is supported through `GOOGLE_SITE_VERIFICATION`.
-- The `/work` page may list the five founder-confirmed organizations served using supplied logos. Detailed case studies, endorsements and outcome claims remain unpublished pending verification and appropriate approval.
-- Page one rankings cannot be promised.
+- Search volume and keyword difficulty have not been checked with authenticated tools.
+- The invoice reconciliation wedge and target buyer remain hypotheses.
+- No production accuracy, processing history, customer count, revenue, growth, savings, margin or service capacity is claimed.
+- The public prototype uses fixed synthetic records and deterministic matching only.
+- Search Console and the production deployment are not connected to this coding session.
+- Trademark clearance and the live www-to-apex redirect still require owner review.

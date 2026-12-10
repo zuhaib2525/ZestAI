@@ -4,8 +4,8 @@ import { careerSchema, contactSchema, supportSchema } from "@/lib/form-schemas";
 describe("public submission validation", () => {
   it("accepts a complete contact enquiry and rejects unexpected fields", () => {
     const submission = {
-      name: "Jordan Lee", email: "jordan@example.org", company: "Example Ltd", designation: "Operations Director",
-      country: "India", requirement: "AI workflow automation", scope: "single-workflow", message: "We would like to assess a document workflow.",
+      name: "Jordan Lee", email: "jordan@example.org", company: "Example Ltd",
+      operationalProblem: "We would like to assess a document workflow.", monthlyWorkload: "100-500",
       privacyAcknowledged: true, website: "", turnstileToken: "",
     };
     expect(contactSchema.safeParse(submission).success).toBe(true);
@@ -14,8 +14,8 @@ describe("public submission validation", () => {
 
   it("rejects malformed email, missing acknowledgement and excessive message length", () => {
     const submission = {
-      name: "Jordan Lee", email: "not-an-email", company: "Example Ltd", designation: "Director",
-      country: "India", requirement: "AI workflow automation", scope: "single-workflow", message: "x".repeat(4001),
+      name: "Jordan Lee", email: "not-an-email", company: "Example Ltd",
+      operationalProblem: "x".repeat(4001), monthlyWorkload: "100-500",
       privacyAcknowledged: false, website: "", turnstileToken: "",
     };
     expect(contactSchema.safeParse(submission).success).toBe(false);

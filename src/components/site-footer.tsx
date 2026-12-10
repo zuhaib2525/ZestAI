@@ -13,17 +13,19 @@ export function SiteFooter() {
             <span className="brand-mark" aria-hidden="true" />
             <span>ZEST</span><small>AI</small>
           </Link>
-          <h2>Intelligence that moves business forward.</h2>
+          <h2>The future of services is AI-native.</h2>
           <p>{siteConfig.description}</p>
           <p>{siteConfig.addressDisplay}</p>
           <Link className="text-link" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
         </div>
         <nav className="footer-column" aria-label="Explore">
           <strong>Explore</strong>
-          <Link href="/services">Services</Link>
-          <Link href="/industries">Industries</Link>
+          <Link href="/solutions">Solutions</Link>
+          <Link href="/technology">Technology</Link>
+          <Link href="/demo">Demo</Link>
+          <Link href="/how-it-works">How it works</Link>
           <Link href="/work">Work</Link>
-          <Link href="/about">About</Link>
+          <Link href="/about">Company</Link>
           <Link href="/insights">Insights</Link>
           <Link href="/careers">Careers</Link>
           {siteConfig.linkedin ? <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> : null}

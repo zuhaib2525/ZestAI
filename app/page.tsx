@@ -1,32 +1,49 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { ButtonLink, Eyebrow } from "@/components/ui";
+import { ClientLogoGrid } from "@/components/client-logo-grid";
 import { ReconciliationDemo } from "@/components/reconciliation-demo";
 import { metadataFor, siteConfig } from "@/lib/site";
 import { publicContacts } from "@/lib/contacts";
-import { MetricGrid } from "@/components/metric-grid";
-import { operationalMetrics } from "@/lib/operational-metrics";
 
 export const metadata = metadataFor(
-  "ZestAI | AI-Native Business Services",
-  "ZestAI combines AI systems and human expertise to execute critical business operations. Explore the proposed invoice reconciliation pilot and interactive synthetic demo.",
+  "ZestAI | AI-Native Managed Operations",
+  "AI-native managed services from India for finance operations, freight invoice auditing and security compliance. Get recurring work completed, reviewed and reported.",
   "/",
 );
 
-const deliverables = [
-  "Invoice extraction and field validation",
-  "Invoice-to-payment matching",
-  "Duplicate and discrepancy detection",
-  "Exception investigation with human review",
-  "Reconciliation reports with an audit trail",
+const serviceLines = [
+  {
+    number: "01",
+    label: "FINANCE OPERATIONS",
+    title: "Invoice reconciliation and receivables",
+    copy: "Reconcile invoices and payments, investigate discrepancies, coordinate approved overdue-invoice follow-ups and return a reviewed monthly report.",
+    deliverable: "Matched records · resolved exceptions · receivables status",
+    href: "/solutions/invoice-reconciliation",
+  },
+  {
+    number: "02",
+    label: "FREIGHT OPERATIONS",
+    title: "Freight invoice auditing",
+    copy: "Compare freight bills with rate cards, shipment records and agreed accessorial charges. Document duplicate charges, billing errors and dispute evidence.",
+    deliverable: "Audited bills · exceptions · dispute-ready evidence",
+    href: "/solutions/freight-invoice-audit",
+  },
+  {
+    number: "03",
+    label: "SECURITY COMPLIANCE",
+    title: "Questionnaires and evidence operations",
+    copy: "Complete customer security questionnaires from approved evidence, route unclear answers for qualified review and keep recurring requests organized.",
+    deliverable: "Completed questionnaires · evidence register · review queue",
+    href: "/solutions/security-compliance-operations",
+  },
 ];
 
-const workflow = [
-  ["01", "Understand the process", "Map the current work, inputs, owners and exceptions."],
-  ["02", "Define the outcome", "Agree measurable deliverables, boundaries and acceptance criteria."],
-  ["03", "Execute with systems", "Use AI where interpretation helps and deterministic rules where they fit."],
-  ["04", "Review uncertain work", "Make exceptions visible and keep reviewers accountable for judgement."],
-  ["05", "Deliver and measure", "Return completed work and track quality, effort and acceptance."],
+const deliverySteps = [
+  ["01", "Scope the queue", "Agree the recurring tasks, approved inputs, boundaries and service levels."],
+  ["02", "Run the workflow", "Use AI-assisted processing and business rules to move work through the agreed steps."],
+  ["03", "Review exceptions", "Route judgement calls to the right person and record the resolution."],
+  ["04", "Return completed work", "Deliver reviewed outputs, supporting evidence and a concise operating report."],
 ];
 
 export default async function HomePage() {
@@ -34,18 +51,21 @@ export default async function HomePage() {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
     name: siteConfig.name,
     alternateName: siteConfig.alternateName,
     ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, logo: siteConfig.origin + "/icon.svg" } : {}),
     sameAs: [siteConfig.linkedin, siteConfig.googleBusinessProfile],
     email: publicContacts.enquiry,
+    telephone: publicContacts.phoneDisplay,
     description: siteConfig.description,
+    founder: { "@type": "Person", name: "Tanvi Chugh", url: siteConfig.origin ? `${siteConfig.origin}/about#tanvi-chugh` : undefined },
     contactPoint: [
-      { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, availableLanguage: "English" },
+      { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, telephone: publicContacts.phoneDisplay, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "customer support", email: publicContacts.support, availableLanguage: "English" },
     ],
-    knowsAbout: ["AI-native business services", "Document-intensive operations", "Finance operations", "Invoice reconciliation"],
+    knowsAbout: ["AI-native managed services", "Invoice reconciliation", "Accounts receivable operations", "Freight invoice auditing", "Security compliance operations", "Tax firm operations support"],
   };
   const website = {
     "@context": "https://schema.org",
@@ -61,83 +81,76 @@ export default async function HomePage() {
       <div className="home-hero-grid" aria-hidden="true" />
       <div className="container home-hero-layout">
         <div className="home-hero-copy">
-          <Eyebrow light>AI-native business services</Eyebrow>
-          <h1>The future of services is <em>AI-native.</em></h1>
-          <p>ZestAI combines AI systems and human expertise to execute critical business operations. We deliver the work, not another tool to manage.</p>
-          <p className="home-hero-focus">Proposed first workflow: managed invoice reconciliation with reviewed exceptions.</p>
+          <Eyebrow light>AI-native managed services · Mumbai, India</Eyebrow>
+          <h1>Critical work,<br /><em>handled end to end.</em></h1>
+          <p>ZestAI runs recurring finance, freight and security-compliance operations with AI-assisted workflows and accountable human review. Your team gets completed work, reviewed exceptions and clear reporting.</p>
+          <p className="home-hero-focus">A managed service for the work that keeps coming back.</p>
           <div className="content-hero-actions">
-            <ButtonLink href="/contact" variant="lime">Work with us</ButtonLink>
-            <ButtonLink href="/how-it-works" variant="outline">See how it works</ButtonLink>
+            <ButtonLink href="/contact" variant="lime">Discuss your operation</ButtonLink>
+            <ButtonLink href="/solutions" variant="outline">Explore services</ButtonLink>
           </div>
-          <Link className="hero-text-link" href="/demo">Explore the demo <span aria-hidden="true">↗</span></Link>
+          <Link className="hero-text-link" href="/demo">See an invoice workflow example <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="hero-operation-visual" role="img" aria-label="Business documents and payment records become matched, reviewed, and reported work">
-          <div className="visual-label-row"><span>DOCUMENT OPERATIONS</span><span>PROPOSED MODEL</span></div>
+        <div className="hero-operation-visual" role="img" aria-label="A managed business workflow moves from approved inputs through AI-assisted processing and human review to completed work">
+          <div className="visual-label-row"><span>MANAGED OPERATIONS</span><span>MONTHLY DELIVERY</span></div>
           <div className="visual-flow">
-            <div className="visual-node"><small>INPUT</small><strong>Invoices<br />Payments<br />Rules</strong><span className="visual-file-mark">▤</span></div>
+            <div className="visual-node"><small>INPUT</small><strong>Invoices<br />Shipment data<br />Evidence</strong><span className="visual-file-mark">▤</span></div>
             <span className="visual-connector" aria-hidden="true">→</span>
-            <div className="visual-node visual-node-engine"><small>EXECUTION</small><strong>Zest<br />Engine</strong><span className="visual-engine-mark" aria-hidden="true"><i /><i /><i /><i /></span></div>
+            <div className="visual-node visual-node-engine"><small>EXECUTION</small><strong>AI<br />Workflows</strong><span className="visual-engine-mark" aria-hidden="true"><i /><i /><i /><i /></span></div>
             <span className="visual-connector" aria-hidden="true">→</span>
-            <div className="visual-node"><small>QUALITY</small><strong>Rules<br />Review<br />Trace</strong><span className="visual-check-mark">✓</span></div>
+            <div className="visual-node"><small>QUALITY</small><strong>Rules<br />Review<br />Resolution</strong><span className="visual-check-mark">✓</span></div>
           </div>
-          <div className="visual-output"><span className="visual-output-dot" /><div><small>DELIVERABLE</small><strong>Completed work with an inspectable report</strong></div><span aria-hidden="true">↗</span></div>
-          <p className="visual-footnote">Illustrative architecture · demo uses synthetic data</p>
+          <div className="visual-output"><span className="visual-output-dot" /><div><small>RETURNED TO YOU</small><strong>Completed work and a clear report</strong></div><span aria-hidden="true">↗</span></div>
+          <p className="visual-footnote">AI-assisted processing · accountable human review</p>
         </div>
       </div>
-      <a className="hero-downlink" href="#why-services-change"><span>Why services are changing</span><b aria-hidden="true">↓</b></a>
+      <a className="hero-downlink" href="#services"><span>Explore managed services</span><b aria-hidden="true">↓</b></a>
     </section>
 
-    <section className="section problem-section" id="why-services-change"><div className="container">
-      <div className="section-heading"><Eyebrow>The operational gap</Eyebrow><h2>Businesses buy software, people and service teams—and still own the work.</h2><p>Software can make a task faster. It does not always complete the task, resolve the exception or carry responsibility for the result.</p></div>
-      <div className="problem-grid">
-        <article><span>01 / TOOLS</span><h3>Software organizes the work.</h3><p>Teams still configure it, move information between systems and decide what happens when the data does not line up.</p></article>
-        <article><span>02 / CAPACITY</span><h3>People complete the work.</h3><p>Manual review and repeated hand-offs consume time. More volume often means more coordination and added capacity.</p></article>
-        <article><span>03 / ACCOUNTABILITY</span><h3>The customer remains the operator.</h3><p>When each vendor sells a tool or a block of hours, someone inside the business still has to own the outcome.</p></article>
-      </div>
+    <section className="section client-proof-section"><div className="container">
+      <div className="section-heading"><Eyebrow>Selected client relationships</Eyebrow><h2>Experience with established organizations.</h2><p>Our work spans teams in financial services, consumer products, real estate and specialist business services.</p></div>
+      <ClientLogoGrid />
+      <p className="client-relationship-note">Names and marks identify past client relationships and do not imply endorsement.</p>
+    </div></section>
+
+    <section className="section services-section" id="services"><div className="container">
+      <div className="section-heading"><Eyebrow>Managed service lines</Eyebrow><h2>One operating partner.<br /><em>Focused, recurring work.</em></h2><p>We take responsibility for a defined business workflow, use AI to move it forward and return reviewed work your team can act on.</p></div>
+      <div className="service-lines-grid">{serviceLines.map((service) => <article className="service-line-card" key={service.number}>
+        <div className="service-line-head"><span>{service.number}</span><small>{service.label}</small></div>
+        <h3>{service.title}</h3><p>{service.copy}</p>
+        <div className="service-line-output"><span>YOU RECEIVE</span><strong>{service.deliverable}</strong></div>
+        <Link className="arrow-link" href={service.href}>Explore this service <span aria-hidden="true">↗</span></Link>
+      </article>)}</div>
+      <div className="specialist-service-note"><div><Eyebrow>Specialist operations</Eyebrow><h3>Tax preparation support for qualified firms</h3><p>Document organization, workpaper preparation and workflow administration under a qualified tax professional’s direction.</p></div><Link className="arrow-link" href="/solutions/tax-operations">Explore tax-firm support <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section operating-model-section"><div className="container">
-      <div className="section-heading"><Eyebrow>A different operating model</Eyebrow><h2>Sell the completed work.</h2><p>ZestAI aims to combine managed-service accountability with technology-led execution. The model is a hypothesis to prove through narrow customer pilots.</p></div>
+      <div className="section-heading"><Eyebrow>How the service is sold</Eyebrow><h2>Recurring capacity. Completed outcomes.</h2><p>Set the operating scope and cadence once. ZestAI runs the agreed workflow each month and returns work at the volume and service level your team needs.</p></div>
       <div className="model-grid">
-        <article><span>01</span><h3>Traditional software</h3><p>Provides a tool for a customer team to operate.</p><small>Customer still runs the process</small></article>
-        <article><span>02</span><h3>Traditional outsourcing</h3><p>Provides human capacity to carry out the process.</p><small>Capacity often grows with volume</small></article>
-        <article className="model-zest"><span>03 / ZESTAI</span><h3>AI-native service delivery</h3><p>Combines systems and human review to deliver a defined business outcome.</p><small>Technology is designed into execution</small></article>
+        <article><span>01 / SCOPE</span><h3>One defined workflow</h3><p>Agree the inputs, workload, review owner, service levels and acceptance rules.</p><small>Monthly delivery plan</small></article>
+        <article><span>02 / EXECUTION</span><h3>AI built into delivery</h3><p>Automate repetitive processing and keep business rules and human judgement in the loop.</p><small>Managed by ZestAI</small></article>
+        <article className="model-zest"><span>03 / OUTCOME</span><h3>Work returned complete</h3><p>Receive reconciled records, audited bills, completed evidence or a reviewed report.</p><small>Recurring service fees</small></article>
       </div>
     </div></section>
 
-    <section className="section focus-section"><div className="container focus-layout">
-      <div><Eyebrow>Proposed first focus · finance operations</Eyebrow><h2>Managed invoice reconciliation.</h2><p>Invoice and payment records can arrive through documents, spreadsheets, email and existing systems. The proposed service would match them, flag exceptions and return a reviewed report.</p><span className="proposal-tag">Proposed starting market · not yet validated</span><div className="focus-actions"><ButtonLink href="/solutions/invoice-reconciliation" variant="dark">See proposed scope</ButtonLink><Link className="arrow-link" href="/contact">Explore a pilot <span aria-hidden="true">↗</span></Link></div></div>
-      <div className="deliverable-card"><div className="deliverable-card-head"><span>Potential deliverables</span><span>FINANCE OPERATIONS</span></div><ul>{deliverables.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ul><p>Scope and acceptance criteria would be agreed with the customer before a pilot begins.</p></div>
-    </div></section>
-
-    <section className="section engine-preview-section"><div className="container engine-preview">
-      <div className="engine-preview-copy"><Eyebrow light>Proposed execution architecture</Eyebrow><h2>Zest Engine is designed around completion, validation and review.</h2><p>The proposed system connects document understanding, deterministic workflow rules, exception handling and human quality assurance. It is a design direction, not a production platform claim.</p><ButtonLink href="/technology" variant="lime">Explore the architecture</ButtonLink></div>
-      <div className="engine-preview-layers" aria-label="Proposed execution layers">{[["INPUT", "Documents · email · systems"], ["INTELLIGENCE", "Context · extraction · classification"], ["EXECUTION", "Workflow · rules · structured actions"], ["RELIABILITY", "Validation · exceptions · review"], ["OUTPUT", "Verified work · report · audit trail"]].map(([name, detail], index) => <div key={name}><span>0{index + 1}</span><strong>{name}</strong><small>{detail}</small></div>)}</div>
-    </div></section>
-
     <section className="section demo-home-section" id="demo"><div className="container">
-      <div className="section-heading"><Eyebrow>Public prototype · no sign-in</Eyebrow><h2>Try a reconciliation workflow.</h2><p>Inspect the match rules, exception reasons and report using synthetic invoices and payments. This sample uses deterministic logic, not AI.</p></div>
-      <ReconciliationDemo /><div className="demo-page-link"><Link className="arrow-link" href="/demo">Open the full demo <span aria-hidden="true">↗</span></Link></div>
+      <div className="section-heading"><Eyebrow>Interactive workflow example</Eyebrow><h2>See invoice reconciliation move from records to review.</h2><p>Explore matching decisions, see why exceptions are routed and download a sample report.</p></div>
+      <ReconciliationDemo /><div className="demo-page-link"><Link className="arrow-link" href="/demo">Open the full workflow example <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section how-section"><div className="container">
-      <div className="section-heading"><Eyebrow>How a pilot would work</Eyebrow><h2>Clear steps. An agreed definition of done.</h2><p>A pilot starts with a small workflow and gets measured before any expansion is proposed.</p></div>
-      <div className="home-steps">{workflow.map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div><Link className="arrow-link" href="/how-it-works">See the pilot process <span aria-hidden="true">↗</span></Link>
+      <div className="section-heading"><Eyebrow>Delivery, end to end</Eyebrow><h2>Clear ownership from intake to report.</h2><p>One operating partner coordinates the systems, workflow and review required to complete the work.</p></div>
+      <div className="home-steps">{deliverySteps.map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div><Link className="arrow-link" href="/how-it-works">See how a managed service works <span aria-hidden="true">↗</span></Link>
     </div></section>
 
-    <section className="section scale-section"><div className="container scale-layout">
-      <div><Eyebrow>Why this model could scale</Eyebrow><h2>Reuse the system. Measure the work.</h2><p>The hypothesis is that validated workflow templates and better evaluation can reduce repeated manual effort as volume grows. The economics must be measured in pilots; there are no margin or efficiency results to report yet.</p></div>
-      <MetricGrid className="compact-metrics" metrics={operationalMetrics} />
-    </div></section>
-
-    <section className="section mission-section"><div className="container mission-layout">
-      <div><Eyebrow light>Long-term vision</Eyebrow><h2>Build the intelligence and execution infrastructure behind the world’s business operations.</h2></div>
-      <div><p>ZestAI exists to make critical business work easier to complete, inspect and improve. We are starting with one proposed workflow and will expand only where customers validate the need.</p><Link className="arrow-link arrow-link-light" href="/about">More about the company <span aria-hidden="true">↗</span></Link></div>
+    <section className="section founder-home-section"><div className="container founder-spotlight">
+      <div className="founder-emblem" aria-hidden="true"><span>TC</span><i className="founder-emblem-orbit founder-emblem-orbit-one" /><i className="founder-emblem-orbit founder-emblem-orbit-two" /><small>ZESTAI · FOUNDER</small></div>
+      <div className="founder-spotlight-copy"><Eyebrow light>Founded by Tanvi Chugh</Eyebrow><h2>Built for the work <em>businesses need done.</em></h2><p>Tanvi brings experience at Morgan Stanley and studies at the Indian School of Business, Hyderabad, to ZestAI’s operations-first approach to AI-native services.</p><div className="founder-credentials"><div><small>Professional experience</small><strong>Morgan Stanley</strong></div><div><small>Education</small><strong>ISB Hyderabad</strong></div></div><Link className="founder-link" href="/about">Meet the founder <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section final-cta-section"><div className="container final-cta">
-      <div><Eyebrow>Start with a specific problem</Eyebrow><h2>Give us the work. We’ll focus on the outcome.</h2><p>Discuss a scoped invoice reconciliation pilot with clear deliverables and a review process.</p></div>
-      <div className="final-cta-actions"><ButtonLink href="/contact" variant="lime">Work with us</ButtonLink><Link className="arrow-link arrow-link-light" href="/solutions/invoice-reconciliation">Explore a pilot <span aria-hidden="true">↗</span></Link></div>
+      <div><Eyebrow>Give us the recurring work</Eyebrow><h2>Get the operation off your team’s plate.</h2><p>Share the workflow, monthly volume and outcome your team needs. We’ll talk through the right service line and scope.</p></div>
+      <div className="final-cta-actions"><ButtonLink href="/contact" variant="lime">Talk with ZestAI</ButtonLink><a className="arrow-link arrow-link-light" href={`tel:${publicContacts.phoneHref}`}>{publicContacts.phoneDisplay}</a><a className="arrow-link arrow-link-light" href={`mailto:${publicContacts.enquiry}`}>{publicContacts.enquiry}</a></div>
     </div></section>
   </>;
 }

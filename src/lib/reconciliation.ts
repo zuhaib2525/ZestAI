@@ -24,23 +24,23 @@ export type ReconciliationItem = {
 };
 
 export const sampleInvoices: InvoiceRecord[] = [
-  { id: "DOC-001", supplier: "Northstar Foods (synthetic)", invoiceNumber: "NF-7311", amountCents: 1_480_000, dueDate: "2026-09-04" },
-  { id: "DOC-002", supplier: "Aster Logistics (synthetic)", invoiceNumber: "AS-0209", amountCents: 820_000, dueDate: "2026-09-09" },
-  { id: "DOC-003", supplier: "Beacon Studio (synthetic)", invoiceNumber: "BS-0884", amountCents: 390_000, dueDate: "2026-09-12" },
-  { id: "DOC-004", supplier: "Cedar Supply (synthetic)", invoiceNumber: "CS-0113", amountCents: 120_000, dueDate: "2026-09-15" },
-  { id: "DOC-005", supplier: "Cedar Supply (synthetic)", invoiceNumber: "CS-0113", amountCents: 120_000, dueDate: "2026-09-15" },
-  { id: "DOC-006", supplier: "Northstar Foods (synthetic)", invoiceNumber: "NF-7324", amountCents: 640_000, dueDate: "2026-09-16" },
-  { id: "DOC-007", supplier: "Ember Works (synthetic)", invoiceNumber: "EW-0552", amountCents: 275_000, dueDate: "2026-09-18" },
-  { id: "DOC-008", supplier: "Pinecone Media (synthetic)", invoiceNumber: "PM-0100", amountCents: 510_000, dueDate: "2026-09-20" },
+  { id: "DOC-001", supplier: "Supplier North", invoiceNumber: "NF-7311", amountCents: 1_480_000, dueDate: "2026-09-04" },
+  { id: "DOC-002", supplier: "Aster Logistics", invoiceNumber: "AS-0209", amountCents: 820_000, dueDate: "2026-09-09" },
+  { id: "DOC-003", supplier: "Beacon Studio", invoiceNumber: "BS-0884", amountCents: 390_000, dueDate: "2026-09-12" },
+  { id: "DOC-004", supplier: "Cedar Supply", invoiceNumber: "CS-0113", amountCents: 120_000, dueDate: "2026-09-15" },
+  { id: "DOC-005", supplier: "Cedar Supply", invoiceNumber: "CS-0113", amountCents: 120_000, dueDate: "2026-09-15" },
+  { id: "DOC-006", supplier: "Supplier North", invoiceNumber: "NF-7324", amountCents: 640_000, dueDate: "2026-09-16" },
+  { id: "DOC-007", supplier: "Ember Works", invoiceNumber: "EW-0552", amountCents: 275_000, dueDate: "2026-09-18" },
+  { id: "DOC-008", supplier: "Pinecone Media", invoiceNumber: "PM-0100", amountCents: 510_000, dueDate: "2026-09-20" },
 ];
 
 export const samplePayments: PaymentRecord[] = [
-  { id: "PAY-771", supplier: "Northstar Foods (synthetic)", reference: "NF-7311", amountCents: 1_480_000, paidDate: "2026-09-03" },
-  { id: "PAY-772", supplier: "Aster Logistics (synthetic)", reference: "AS-0209", amountCents: 800_000, paidDate: "2026-09-08" },
-  { id: "PAY-773", supplier: "Cedar Supply (synthetic)", reference: "CS-0113", amountCents: 120_000, paidDate: "2026-09-14" },
-  { id: "PAY-774", supplier: "Northstar Foods (synthetic)", reference: "NF-7324", amountCents: 640_000, paidDate: "2026-09-16" },
-  { id: "PAY-775", supplier: "Ember Works (synthetic)", reference: "", amountCents: 275_000, paidDate: "2026-09-17" },
-  { id: "PAY-776", supplier: "Beacon Studio (synthetic)", reference: "", amountCents: 300_000, paidDate: "2026-09-11" },
+  { id: "PAY-771", supplier: "Supplier North", reference: "NF-7311", amountCents: 1_480_000, paidDate: "2026-09-03" },
+  { id: "PAY-772", supplier: "Aster Logistics", reference: "AS-0209", amountCents: 800_000, paidDate: "2026-09-08" },
+  { id: "PAY-773", supplier: "Cedar Supply", reference: "CS-0113", amountCents: 120_000, paidDate: "2026-09-14" },
+  { id: "PAY-774", supplier: "Supplier North", reference: "NF-7324", amountCents: 640_000, paidDate: "2026-09-16" },
+  { id: "PAY-775", supplier: "Ember Works", reference: "", amountCents: 275_000, paidDate: "2026-09-17" },
+  { id: "PAY-776", supplier: "Beacon Studio", reference: "", amountCents: 300_000, paidDate: "2026-09-11" },
 ];
 
 const normalize = (value: string) => value.toLocaleLowerCase("en").replace(/[^a-z0-9]/g, "");

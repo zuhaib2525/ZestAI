@@ -13,6 +13,7 @@ export const contactSchema = z.object({
   name: safeText(100),
   email: z.string().trim().email().max(254),
   company: safeText(120),
+  serviceArea: z.enum(["finance-operations", "freight-audit", "security-compliance", "tax-firm-support", "other", "not-sure"]),
   operationalProblem: safeText(4000),
   monthlyWorkload: z.enum(["under-100", "100-500", "501-2000", "over-2000", "unknown"]),
   privacyAcknowledged: z.literal(true),

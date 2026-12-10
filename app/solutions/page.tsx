@@ -3,58 +3,44 @@ import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "AI-Native Business Services for Document Operations",
-  "ZestAI is exploring managed, AI-enabled document operations. See the proposed invoice reconciliation pilot and the work it is designed to deliver.",
+  "AI-Native Finance, Freight and Compliance Operations",
+  "Explore ZestAI managed services for invoice reconciliation, receivables follow-up, freight invoice auditing, security compliance and tax-firm operations.",
   "/solutions",
 );
 
-const deliverables = [
-  "Structured invoice fields checked against the source document",
-  "Invoice-to-payment matches with a clear rule trail",
-  "Duplicates, missing payments and amount differences flagged",
-  "Uncertain cases routed for human review",
-  "A reconciliation report and audit-ready record of each decision",
+const services = [
+  { number: "01", category: "FINANCE OPERATIONS", title: "Invoice reconciliation and receivables", description: "Match supplier invoices and payments, investigate discrepancies, track incoming cash and coordinate approved overdue-invoice follow-ups.", href: "/solutions/invoice-reconciliation", output: "Reconciled records · exception queue · aging report" },
+  { number: "02", category: "FREIGHT OPERATIONS", title: "Freight invoice auditing", description: "Audit bills against shipment records and agreed rates. Identify duplicate charges and document billing exceptions.", href: "/solutions/freight-invoice-audit", output: "Audited bills · charge exceptions · dispute evidence" },
+  { number: "03", category: "SECURITY COMPLIANCE", title: "Questionnaires and evidence", description: "Complete customer questionnaires from approved evidence and keep recurring security requests organized for review.", href: "/solutions/security-compliance-operations", output: "Completed responses · evidence register · review queue" },
 ];
 
 export default function SolutionsPage() {
   return <>
     <header className="content-hero">
       <div className="container content-hero-inner">
-        <Eyebrow light>AI-native business services</Eyebrow>
-        <h1>Give us the work.<br /><em>Get a verified outcome.</em></h1>
-        <p>ZestAI combines intelligent systems and human expertise to execute critical business operations. We are testing a focused starting point in document-intensive finance work.</p>
-        <div className="content-hero-actions">
-          <ButtonLink href="/solutions/invoice-reconciliation" variant="lime">Explore invoice reconciliation</ButtonLink>
-          <ButtonLink href="/demo" variant="outline">See the sample</ButtonLink>
-        </div>
+        <Eyebrow light>AI-native managed services</Eyebrow>
+        <h1>Give us the work.<br /><em>Get the outcome.</em></h1>
+        <p>ZestAI takes ownership of recurring operational workflows across finance, freight, security compliance and specialist tax-firm support. AI moves the work forward; people review exceptions and stand behind delivery.</p>
+        <div className="content-hero-actions"><ButtonLink href="/contact" variant="lime">Discuss your operation</ButtonLink><ButtonLink href="/demo" variant="outline">Explore a workflow example</ButtonLink></div>
       </div>
     </header>
 
     <section className="section"><div className="container">
-      <div className="service-focus-card">
-        <div className="service-focus-copy">
-          <span className="proposal-tag">Proposed first workflow · validation needed</span>
-          <Eyebrow>Finance operations</Eyebrow>
-          <h2>Managed invoice reconciliation</h2>
-          <p>Accounts payable teams compare invoices, payment records and exception details across documents and systems. ZestAI is exploring a managed service that completes that work and returns reviewed, traceable results.</p>
-          <Link className="arrow-link" href="/solutions/invoice-reconciliation">See the proposed scope <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className="service-focus-deliverables">
-          <strong>Potential pilot deliverables</strong>
-          <ul>{deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
-          <small>Scope, data access, matching rules and review thresholds would be agreed with each pilot customer.</small>
-        </div>
-      </div>
+      <div className="section-heading"><Eyebrow>Focused service lines</Eyebrow><h2>Defined work. Recurring delivery.</h2><p>Each service has a clear operating boundary, an accountable review path and an output your team can use.</p></div>
+      <div className="service-lines-grid service-lines-grid-index">{services.map((service) => <article className="service-line-card" key={service.number}>
+        <div className="service-line-head"><span>{service.number}</span><small>{service.category}</small></div>
+        <h2>{service.title}</h2><p>{service.description}</p>
+        <div className="service-line-output"><span>DELIVERY OUTPUT</span><strong>{service.output}</strong></div>
+        <Link className="arrow-link" href={service.href}>View service details <span aria-hidden="true">↗</span></Link>
+      </article>)}</div>
+      <div className="specialist-service-note"><div><Eyebrow>Additional specialist support</Eyebrow><h3>Tax preparation operations for qualified firms</h3><p>Document organization, workpaper preparation and workflow administration under a qualified tax professional’s direction.</p></div><Link className="arrow-link" href="/solutions/tax-operations">Explore tax-firm support <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
-    <section className="section adjacent-section"><div className="container">
-      <div className="section-heading"><Eyebrow>Expansion ideas</Eyebrow><h2>One workflow at a time.</h2><p>Logistics document operations and customer operations are possible future areas to investigate. They are not presented as current ZestAI services.</p></div>
-      <div className="future-grid">
-        <article><span>Potential area 01</span><h3>Logistics documents</h3><p>Test whether repeated document checks and exception handling have a clear owner, measurable outcome and reusable process.</p></article>
-        <article><span>Potential area 02</span><h3>Customer operations</h3><p>Explore a specific workflow only after customer discovery confirms a recurring need and a safe human review path.</p></article>
-      </div>
+    <section className="section engine-light"><div className="container service-operating-model">
+      <div><Eyebrow>One operating model</Eyebrow><h2>Recurring service, delivered from India.</h2></div>
+      <div><p>Based in Mumbai, ZestAI works with international businesses and specialist firms that need dependable capacity for recurring operational work.</p><p>Monthly scope, approved systems, data access, reviewer responsibilities and service levels are agreed with each client. Fees are structured around recurring workload and defined outcomes.</p><Link className="arrow-link" href="/how-it-works">See how delivery works <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
-    <section className="section"><div className="container split-cta"><div><Eyebrow>Start with one process</Eyebrow><h2>Bring us the reconciliation work you want to stop carrying by hand.</h2></div><div><p>We will scope a small pilot around your documents, systems, exception rules and acceptance criteria.</p><ButtonLink href="/contact" variant="dark">Explore a pilot</ButtonLink></div></div></section>
+    <section className="section adjacent-section"><div className="container split-cta"><div><Eyebrow>Bring a recurring queue</Eyebrow><h2>Start with work your team already has to do.</h2></div><div><p>Tell us what arrives each month, where exceptions build up and what a complete result looks like to your team.</p><ButtonLink href="/contact" variant="dark">Talk with ZestAI</ButtonLink></div></div></section>
   </>;
 }

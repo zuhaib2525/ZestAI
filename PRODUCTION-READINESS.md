@@ -38,7 +38,7 @@ Files modified: `.env.example`, `DEPLOYMENT.md`, `PRIVACY-COMPLIANCE.md`, `QA.md
 | Careers form | Implemented as an email-based application with name, email, role, experience, LinkedIn and portfolio fields. Live delivery awaits credentials. Resume upload and private applicant file management are not implemented. |
 | Support form | Implemented as an email-based request with category, subject and details. It gets a reference after delivery; no ticket dashboard or case-management system exists. Live delivery awaits credentials. |
 | Server-side validation | Implemented with strict schemas, field allow-lists, size limits, same-origin checks and escaped email HTML. |
-| Email routing | Code defaults to `contact@zestai.in`, `careers@zestai.in` and `support@zestai.in` per the owner's instruction. The addresses must exist as Workspace mailboxes, groups or aliases with appropriate access. Their existence and receipt were not tested. |
+| Email routing | Code defaults to `contact@zestai.in`, `hr@zestai.in` and `support@zestai.in` per the owner's instruction. The addresses must exist as Workspace mailboxes, groups or aliases with appropriate access. Their existence and receipt must be confirmed in the mail provider. |
 | Transactional email | Implemented but awaiting Resend account, verified sender domain and Vercel production secrets. Internal notification is authoritative; submitter acknowledgement is best-effort. |
 | Rate limiting and duplicate prevention | Implemented but awaiting Upstash production credentials. Contact/support: 5 per 15 minutes per trusted IP and normalized email; careers: 3 per hour per trusted IP and normalized email. Limits are per identity, not a single global cap. |
 | Turnstile | Optional integration is implemented but awaits a site key and secret. It does not require changing GoDaddy nameservers. |
@@ -61,7 +61,7 @@ Set public identifiers only where required. Keep provider secrets in Vercel's en
 | `RESEND_API_KEY` | Production secret | Restricted transactional-mail API key. |
 | `EMAIL_FROM` | Production | Verified sender, for example `Zest AI <website@send.zestai.in>` after that domain is verified. |
 | `CONTACT_EMAIL` | Production | `contact@zestai.in`. |
-| `CAREERS_EMAIL` | Production | `careers@zestai.in`. |
+| `CAREERS_EMAIL` | Production | `hr@zestai.in`. |
 | `SUPPORT_EMAIL` | Production | `support@zestai.in`. |
 | `UPSTASH_REDIS_REST_URL` | Production secret/config | Production Redis REST endpoint. |
 | `UPSTASH_REDIS_REST_TOKEN` | Production secret | Redis REST token; also keys HMAC identifiers and payload digests. |
@@ -139,7 +139,7 @@ Estimated starting platform spend is $0/month on eligible free tiers or about $2
 
 ## Manual launch checklist
 
-1. **Confirm inboxes:** verify `contact@zestai.in`, `careers@zestai.in` and `support@zestai.in` exist and have correct owners/retention.
+1. **Confirm inboxes:** verify `contact@zestai.in`, `hr@zestai.in` and `support@zestai.in` exist and have correct owners/retention.
 2. **Create email delivery:** Resend → Domains → Add Domain (`send.zestai.in`) → copy its generated DNS records to GoDaddy; verify the domain; create an API key; set `EMAIL_FROM` and `RESEND_API_KEY` in Vercel Production.
 3. **Create Redis:** Upstash Console → Create Database → choose a region aligned with the Vercel function region → REST API → copy URL/token into Vercel Production.
 4. **Set Vercel variables:** Project → Settings → Environment Variables. Add the production values from the table above in Production scope. Preview deployments are marked noindex in code; do not expose secrets in Preview. Add Turnstile keys as a pair if enabled.

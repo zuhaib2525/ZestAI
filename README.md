@@ -1,6 +1,6 @@
 # ZestAI website
 
-Server-rendered Next.js website for ZestAI's AI-native business services positioning. The proposed starting workflow is managed invoice reconciliation. The public demo uses synthetic records and deterministic rules; Zest Engine is a proposed architecture, not a production platform.
+Server-rendered Next.js website for ZestAI's AI-native managed operations services across finance, freight, security compliance and qualified tax-firm support. The site presents three focused service lines, selected client relationships and the founder profile. The workflow example uses illustrative records and fixed rules.
 
 > Before public launch, review the unresolved brand and domain clearance recorded in CONTENT-VERIFICATION.md.
 
@@ -30,16 +30,20 @@ Install the Playwright Chromium browser once before running browser checks:
 
 ## Public routes
 
-- / — service-company positioning, proposed finance operations focus and interactive demo
-- /solutions and /solutions/invoice-reconciliation — focused service description and proposed pilot scope
-- /technology — proposed Zest Engine architecture and status labels
-- /demo — interactive invoice matching prototype
-- /how-it-works — proposed pilot process
-- /about — company mission and principles
-- /industries — possible expansion areas, clearly identified as unvalidated
+- / — service-company positioning, service lines, client relationships, founder profile and invoice workflow example
+- /solutions — finance, freight and security operations with specialist tax-firm support
+- /solutions/invoice-reconciliation and /solutions/receivables-operations — managed finance operations
+- /solutions/freight-invoice-audit — freight bill review and evidence
+- /solutions/security-compliance-operations — questionnaires and evidence operations
+- /solutions/tax-operations — tax-firm preparation support under qualified professional direction
+- /technology — Zest Engine service-delivery model
+- /demo — interactive invoice workflow example
+- /how-it-works — recurring managed service delivery
+- /about — founder Tanvi Chugh and company operating principles
+- /industries — finance, logistics, security and qualified tax teams
 - /services and /services/[slug] — permanent redirects to /solutions
 - /work — selected organizations; no detailed case studies or results are claimed
-- /contact — pilot inquiry using the existing delivery integration
+- /contact — service enquiry using the existing delivery integration
 - /careers and /careers/privacy — careers information and privacy notice
 - /support and /api/health — support form and liveness response
 - /insights and /insights/[slug] — editorial articles
@@ -49,17 +53,16 @@ Install the Playwright Chromium browser once before running browser checks:
 ## Architecture
 
 - Next.js App Router, TypeScript strict mode and React Server Components by default.
-- Reusable presentation components live in src/components; typed articles, metrics and reconciliation logic live in src/lib.
-- The reconciliation prototype evaluates fixed synthetic invoice and payment records with deterministic matching rules. It flags duplicates, missing payments, amount differences and uncertain cases, explains each result and exports a CSV.
-- The prototype does not use an AI model, live customer data, accounting integrations or operational performance history.
-- The Zest Engine layers are a conceptual architecture. Planned components are labelled separately from the working demo.
+- Reusable presentation components live in src/components; typed articles, client references and reconciliation logic live in src/lib.
+- The invoice workflow example compares illustrative invoice and payment records with fixed matching rules. It flags duplicates, missing payments, amount differences and uncertain cases, explains each result and exports a CSV.
+- The Zest Engine page describes how AI-assisted processing, customer rules, reviewers and reporting fit into managed delivery.
 - The contact form uses the existing Zod allow-list, same-origin checks, request-size limit, honeypot, optional Turnstile, Resend delivery, Upstash rate limiting and idempotency. No lead database or file upload route is present.
 - Production form delivery fails closed without Upstash and email credentials. Credentials remain server-side.
 - Analytics remain consent-gated and form events do not contain field values.
 
 ## Environment configuration
 
-Never commit .env.local. Existing default recipients are contact@zestai.in, careers@zestai.in and support@zestai.in. Actual form delivery requires a verified Resend sender, RESEND_API_KEY, EMAIL_FROM, a canonical NEXT_PUBLIC_SITE_URL and Upstash credentials in production. Turnstile keys are optional and must be configured as a pair.
+Never commit .env.local. Default recipients are contact@zestai.in, hr@zestai.in and support@zestai.in. Production form delivery requires a verified Resend sender, RESEND_API_KEY, EMAIL_FROM, a canonical NEXT_PUBLIC_SITE_URL and Upstash REST credentials. If Turnstile is enabled, configure its site key and secret as a pair. The form fallback opens a prefilled email draft so visitors do not lose their answers when online delivery is unavailable.
 
 Public build-time values include NEXT_PUBLIC_SITE_URL, the Turnstile site key, the existing GTM and GA4 IDs, Ads IDs and conversion labels. Keep analytics and advertising use consent-gated. All provider credentials are server-only.
 

@@ -303,10 +303,10 @@ export async function handleForm(request: NextRequest, kind: FormKind) {
   if (parsed.data.website) return json({ message: "Thank you. Your submission has been received.", accepted: false }, 202);
   const idempotencyKey = request.headers.get("idempotency-key")?.trim() ?? "";
   if (!/^[A-Za-z0-9_-]{16,100}$/.test(idempotencyKey)) return json({ message: "Refresh the form and try again." }, 400);
-  if (!hasEmailDelivery(kind)) return json({ message: "Your details passed validation, but email delivery is not configured yet." }, 503);
+  if (!hasEmailDelivery(kind)) return json({ message: "Online email delivery is not configured." }, 503);
   const redisCredentials = upstashRestCredentials();
   if (process.env.NODE_ENV === "production" && !(redisCredentials.url && redisCredentials.token)) {
-    return json({ message: "Your details passed validation, but secure submission is not configured yet." }, 503);
+    return json({ message: "Secure form submission is not configured." }, 503);
   }
   try {
     if (!(await verifyTurnstile(parsed.data.turnstileToken, request))) return json({ message: "Please complete the security check and try again." }, 400);

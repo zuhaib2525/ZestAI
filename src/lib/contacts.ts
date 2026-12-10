@@ -1,7 +1,9 @@
 export const publicContacts = {
   enquiry: "contact@zestai.in",
-  careers: "careers@zestai.in",
+  careers: "hr@zestai.in",
   support: "support@zestai.in",
+  phoneDisplay: "+91 93265 78075",
+  phoneHref: "+919326578075",
 } as const;
 
 export type FormKind = "contact" | "careers" | "support";

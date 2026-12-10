@@ -4,7 +4,7 @@ import { careerSchema, contactSchema, supportSchema } from "@/lib/form-schemas";
 describe("public submission validation", () => {
   it("accepts a complete contact enquiry and rejects unexpected fields", () => {
     const submission = {
-      name: "Jordan Lee", email: "jordan@example.org", company: "Example Ltd",
+      name: "Jordan Lee", email: "jordan@example.org", company: "Example Ltd", serviceArea: "finance-operations",
       operationalProblem: "We would like to assess a document workflow.", monthlyWorkload: "100-500",
       privacyAcknowledged: true, website: "", turnstileToken: "",
     };
@@ -14,7 +14,7 @@ describe("public submission validation", () => {
 
   it("rejects malformed email, missing acknowledgement and excessive message length", () => {
     const submission = {
-      name: "Jordan Lee", email: "not-an-email", company: "Example Ltd",
+      name: "Jordan Lee", email: "not-an-email", company: "Example Ltd", serviceArea: "finance-operations",
       operationalProblem: "x".repeat(4001), monthlyWorkload: "100-500",
       privacyAcknowledged: false, website: "", turnstileToken: "",
     };

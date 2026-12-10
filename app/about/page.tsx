@@ -1,38 +1,55 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-import { metadataFor } from "@/lib/site";
+import { metadataFor, siteConfig } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Company | ZestAI",
-  "ZestAI is building AI-native business services that combine intelligent systems and human expertise to execute critical business operations.",
+  "Tanvi Chugh, Founder of ZestAI",
+  "Meet Tanvi Chugh, founder of ZestAI, an AI-native managed operations company based in Mumbai, India.",
   "/about",
 );
 
 const principles = [
-  ["Outcomes over tools", "Customers should receive completed work with a clear acceptance process."],
-  ["Rules where rules work", "Use explicit business logic for deterministic decisions and make its limits visible."],
-  ["People own judgement", "Route uncertainty to a reviewer and preserve a clear path to correct the result."],
-  ["Repeatability earns scale", "Turn validated steps into reusable workflows only after they work for customers."],
+  ["Own the outcome", "Take responsibility for a defined piece of recurring work and return a clear, usable result."],
+  ["Use AI with purpose", "Apply AI to move information through a workflow, with business rules and people guiding decisions."],
+  ["Make exceptions visible", "Give teams a clear view of what needs judgement, why it needs review and what happened next."],
+  ["Earn the next workflow", "Build adjacent services from operational experience, customer needs and accountable delivery."],
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const founder = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Tanvi Chugh",
+    jobTitle: "Founder",
+    ...(siteConfig.origin ? { url: `${siteConfig.origin}/about#tanvi-chugh` } : {}),
+    worksFor: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Indian School of Business", sameAs: "https://www.isb.edu" },
+    knowsAbout: ["AI-native business services", "Finance operations", "Business operations"],
+  };
+
   return <>
+    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(founder).replace(/</g, "\\u003c") }} />
     <header className="content-hero"><div className="container content-hero-inner">
-      <Eyebrow light>Company</Eyebrow><h1>Business services,<br /><em>built around intelligence.</em></h1>
-      <p>ZestAI is building AI-native business services that combine intelligent systems and human expertise to execute critical business operations.</p>
-      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the focus</ButtonLink><ButtonLink href="/contact" variant="outline">Work with us</ButtonLink></div>
+      <Eyebrow light>Company</Eyebrow><h1>Operational work,<br /><em>owned through to done.</em></h1>
+      <p>ZestAI is an AI-native services company. We combine AI-assisted execution with accountable human review to run recurring work across finance, freight, security compliance and specialist business operations.</p>
+      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore services</ButtonLink><ButtonLink href="/contact" variant="outline">Talk with ZestAI</ButtonLink></div>
     </div></header>
-    <section className="section"><div className="container company-mission">
-      <div><Eyebrow>Why ZestAI exists</Eyebrow><h2>Give teams a better way to get important work done.</h2></div>
-      <div><p>Businesses often coordinate software, employees, external providers and operational management to complete the same recurring work. ZestAI’s ambition is to combine accountable service delivery with systems that can make each validated workflow more repeatable.</p><p>The company is at the beginning of that work. The first proposed focus is invoice reconciliation, and it still needs customer validation.</p></div>
+
+    <section className="section"><div className="container founder-profile" id="tanvi-chugh">
+      <div className="founder-emblem" aria-hidden="true"><span>TC</span><i className="founder-emblem-orbit founder-emblem-orbit-one" /><i className="founder-emblem-orbit founder-emblem-orbit-two" /><small>ZESTAI · FOUNDER</small></div>
+      <div className="founder-profile-copy"><Eyebrow>Founder</Eyebrow><h2>Tanvi Chugh</h2><p>Tanvi Chugh founded ZestAI to make recurring business operations easier to complete, inspect and improve. Her experience at Morgan Stanley and studies at the Indian School of Business in Hyderabad inform the company’s focus on disciplined operations and clear accountability.</p><div className="founder-credentials"><div><small>Professional experience</small><strong>Morgan Stanley</strong></div><div><small>Education</small><strong>ISB Hyderabad</strong></div><div><small>Based in</small><strong>Mumbai, India</strong></div></div><Link className="arrow-link" href="/work">See selected organizations served <span aria-hidden="true">↗</span></Link></div>
     </div></section>
+
     <section className="section engine-light"><div className="container">
-      <div className="section-heading"><Eyebrow>How we want to work</Eyebrow><h2>Make the system accountable for the result.</h2><p>Technology should increase the quality and repeatability of service delivery. People should be able to inspect the output and decide where judgement is needed.</p></div>
+      <div className="section-heading"><Eyebrow>How we work</Eyebrow><h2>AI does the processing. People own the service.</h2><p>Customers hand over a recurring workflow with a clear scope. ZestAI coordinates the systems, operations and review needed to return completed work, resolved exceptions and reporting.</p></div>
       <div className="company-principles">{principles.map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
     </div></section>
+
     <section className="section"><div className="container company-vision">
-      <div><Eyebrow>Long-term vision</Eyebrow><h2>To build the intelligence and execution infrastructure behind the world’s business operations.</h2></div>
-      <div><p>This is a direction, not a claim about current scale. ZestAI plans to start with one document-heavy workflow, learn from customer needs and build the operational technology that earns the right to expand.</p><Link className="arrow-link" href="/technology">See the proposed architecture <span aria-hidden="true">↗</span></Link></div>
+      <div><Eyebrow>Our direction</Eyebrow><h2>Make critical operations feel straightforward to the people who run them.</h2></div>
+      <div><p>We focus on recurring work with clear inputs, accountable owners and outputs a business can inspect. Each service is scoped around the customer’s systems, operating rules, security needs and definition of completion.</p><p>From Mumbai, ZestAI works with organizations that want dependable operational capacity and an experienced partner responsible for delivery.</p><Link className="arrow-link" href="/how-it-works">How our managed services work <span aria-hidden="true">↗</span></Link></div>
     </div></section>
   </>;
 }

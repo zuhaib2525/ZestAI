@@ -4,7 +4,7 @@ import { formRecipient, publicContacts } from "@/lib/contacts";
 describe("company contact routes", () => {
   it("uses the requested inboxes by default", () => {
     expect(formRecipient("contact", "")).toBe("contact@zestai.in");
-    expect(formRecipient("careers", "")).toBe("careers@zestai.in");
+    expect(formRecipient("careers", "")).toBe("hr@zestai.in");
     expect(formRecipient("support", "")).toBe("support@zestai.in");
     expect(publicContacts.support).toBe("support@zestai.in");
   });

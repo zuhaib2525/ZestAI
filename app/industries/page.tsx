@@ -1,24 +1,29 @@
+import Link from "next/link";
 import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Potential Expansion Areas | ZestAI",
-  "Invoice reconciliation is a proposed starting point. Logistics document operations and customer operations are possible areas for future validation, not current ZestAI services.",
+  "Finance, Freight and Compliance Operations | ZestAI",
+  "Explore the business teams ZestAI supports with AI-native finance operations, freight invoice auditing, security compliance and tax-firm workflow services.",
   "/industries",
 );
+
+const teams = [
+  ["FINANCE LEADERS", "Controllers, AP and AR teams", "Hand recurring invoice reconciliation, payment matching, receivables follow-up and finance reporting to one managed operations partner."],
+  ["LOGISTICS OPERATORS", "Freight and transportation teams", "Review freight bills against shipments, rate agreements and accessorial terms, with documented exceptions for the team that owns carrier decisions."],
+  ["SECURITY TEAMS", "Security and compliance owners", "Keep customer questionnaires, approved evidence and recurring requests organized, with qualified review for security statements."],
+  ["TAX FIRMS", "Qualified tax professionals", "Add document and workpaper preparation capacity under the firm’s professional direction and approved client-data process."],
+];
 
 export default function IndustriesPage() {
   return <>
     <header className="content-hero content-hero-compact"><div className="container content-hero-inner">
-      <Eyebrow light>Possible future directions</Eyebrow><h1>Expand only after<br /><em>the first workflow is proven.</em></h1>
-      <p>ZestAI is exploring invoice reconciliation as a proposed initial focus. These adjacent areas are ideas for customer discovery, not established capabilities or active services.</p>
+      <Eyebrow light>Teams we support</Eyebrow><h1>Recurring operations,<br /><em>handled by people who own them.</em></h1>
+      <p>ZestAI works with finance, freight, security and qualified tax teams that need dependable capacity for defined operational queues.</p>
+      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore service lines</ButtonLink><ButtonLink href="/contact" variant="outline">Discuss your workflow</ButtonLink></div>
     </div></header>
     <section className="section"><div className="container">
-      <div className="future-grid">
-        <article><span>Potential area 01</span><h2>Logistics document operations</h2><p>Investigate repetitive document checks, record matching and exception follow-up where a customer can define an accepted outcome.</p></article>
-        <article><span>Potential area 02</span><h2>Customer operations</h2><p>Investigate one narrow, document-heavy workflow only after discovery confirms a real buyer, existing budget and safe review process.</p></article>
-      </div>
-      <div className="industry-current-note"><Eyebrow>Current focus</Eyebrow><p>Managed invoice reconciliation is also a hypothesis. Customer discovery will determine whether it is the right first market.</p><ButtonLink href="/solutions/invoice-reconciliation" variant="dark">Explore the proposed focus</ButtonLink></div>
+      <div className="service-audience-grid">{teams.map(([label, title, copy], index) => <article key={label}><span>0{index + 1} / {label}</span><h2>{title}</h2><p>{copy}</p><Link className="arrow-link" href="/solutions">View services <span aria-hidden="true">↗</span></Link></article>)}</div>
     </div></section>
   </>;
 }

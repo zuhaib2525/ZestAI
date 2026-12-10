@@ -2,68 +2,62 @@
 
 ## Search objective
 
-Make ZestAI's proposed service understandable to international B2B prospects. The initial focus is managed invoice reconciliation, a hypothesis that still needs customer validation. The site does not claim current global coverage, a production service, a performance result or a search position.
+Help international B2B buyers understand ZestAI as an AI-native managed services company: ZestAI owns recurring operational work, uses AI within delivery, and returns reviewed outputs. Lead with invoice reconciliation and receivables operations; make freight auditing and security-compliance operations clear adjacent service lines. Describe tax work as support to qualified tax firms under professional direction.
 
-The owner requested keeping the ZestAI name and www.zestai.in domain. The name is also used by an established US AI lending company. Trademark and domain clearance remain launch dependencies; see CONTENT-VERIFICATION.md. This document is not a legal opinion.
+The site does not promise search rankings, guaranteed savings, processing accuracy, turnaround, service capacity or a Google knowledge panel. Search volume and keyword difficulty have not been measured with authenticated tools.
+
+The owner requested the ZestAI name and `www.zestai.in` domain. Trademark and domain clearance remain company launch responsibilities; see CONTENT-VERIFICATION.md. This strategy is not a legal opinion.
 
 ## Technical foundation
 
-- Server-rendered Next.js App Router pages with unique headings and metadata.
-- Focused routes for Solutions, invoice reconciliation, Technology, Demo, How it works, Company and Insights.
-- Former /services routes permanently redirect to /solutions.
-- Canonical production origin is configurable with NEXT_PUBLIC_SITE_URL and defaults to https://www.zestai.in in production.
-- Page metadata sets noindex when siteConfig.indexable is false. The sitemap is emitted only for the canonical production host.
-- robots.txt allows public paths and disallows /api/.
-- Open Graph and Twitter cards use current AI-native service positioning.
-- Organization, WebSite, ContactPoint, Article and BreadcrumbList structured data use existing contact information and page content. The site does not emit LocalBusiness, Review, Service, JobPosting, award or rating claims.
-- The Organization identity retains the existing ZestAI India alternate name and confirmed LinkedIn company profile.
-- Analytics remain consent-gated. Form event tracking does not include field contents.
-- The public invoice demo uses synthetic data and deterministic rules; it is not presented as AI or production processing.
+- Server-rendered Next.js App Router pages with unique titles, descriptions and one primary heading.
+- Focused service routes for finance, receivables, freight invoice auditing, security-compliance operations and qualified tax-firm support.
+- Former `/services` routes permanently redirect to `/solutions`.
+- `NEXT_PUBLIC_SITE_URL` controls the canonical origin. The sitemap is emitted only for the canonical production host; Preview deployments remain noindex.
+- `robots.txt` allows public paths and disallows `/api/`.
+- Open Graph and Twitter cards use the AI-native managed-services positioning.
+- Organization, WebSite, founder Person, ContactPoint, Article and BreadcrumbList structured data should match visible page content. Do not add Review, LocalBusiness, JobPosting, award or rating schema without a valid basis.
+- Analytics remain consent-gated. Form events do not include submitted field values.
+- The invoice workflow example uses illustrative records and fixed rules; it is not customer data or a claim of production processing.
 
 ## Search intent and page map
 
-Keyword themes come from the owner's brief. Search volume and difficulty have not been researched with authenticated keyword tools.
-
-| Search intent | Example terms | Primary page | Notes |
+| Buyer intent | Example themes | Primary page | Page promise |
 | --- | --- | --- | --- |
-| Category | AI-native services; AI-native service company | / | State what work is delivered and who retains review responsibility. |
-| Business operations | AI-powered business operations; AI-enabled managed services | /solutions | Keep the message centered on completed outcomes. |
-| Finance operations | Managed invoice reconciliation; finance operations outsourcing | /solutions/invoice-reconciliation | Label the service as proposed and pending validation. |
-| Product evaluation | Invoice reconciliation demo; document processing workflow | /demo | Synthetic records, deterministic matching, no AI or live integration. |
-| Technical evaluation | Zest Engine; document workflow validation | /technology | Architecture is proposed, not production software. |
-| Pilot process | AI-native service pilot; managed service pilot | /how-it-works | Explain scope, acceptance, review and measurement. |
-| Informational | Document operations pilot scope | /insights/choosing-an-ai-automation-opportunity | Preserve the existing URL while aligning its content. |
-| Informational | Reviewable document workflows | /insights/designing-useful-ai-agents | Explain deterministic checks and exception paths. |
-| Informational | AI-native service metrics | /insights/integrating-ai-with-enterprise-systems | Define measures without fabricated values. |
+| Service category | AI-native managed services; AI operations company | `/` | Recurring work delivered end to end with accountable review. |
+| Finance operations | Invoice reconciliation services; accounts receivable operations; finance process outsourcing | `/solutions/invoice-reconciliation` and `/solutions/receivables-operations` | Matched records, investigated exceptions and a reviewed operating report. |
+| Freight operations | Freight invoice audit; shipping overcharge audit | `/solutions/freight-invoice-audit` | Reviewed freight bills, documented exceptions and dispute evidence. |
+| Security compliance | Security questionnaire support; compliance evidence operations | `/solutions/security-compliance-operations` | Completed questionnaires from approved evidence with a qualified review path. |
+| Tax-firm capacity | Tax preparation operations support; workpaper preparation support | `/solutions/tax-operations` | Administrative preparation support under a qualified tax professional's direction. |
+| Company and trust | ZestAI founder; ZestAI Mumbai; Tanvi Chugh | `/about` and `/work` | Founder identity and owner-supplied selected client relationships. |
+| Service evaluation | Invoice reconciliation workflow; exception review process | `/demo` and `/how-it-works` | A clearly labeled workflow example and an explanation of recurring delivery. |
 
 ## Markets and localization
 
-The positioning addresses international B2B buyers without asserting service coverage in every region. The Work page retains the existing selected-organization list and makes no claims about scope, outcome or endorsement. The Industries page identifies logistics and customer operations as ideas for future validation, not active services. Do not add location pages until operating coverage, support and local terms are verified.
+The site identifies ZestAI as based in Mumbai, India and addresses international B2B buyers without claiming coverage in every country. Avoid region-specific landing pages until service availability, local terms and support arrangements are confirmed. Tax-firm support must make the professional oversight boundary clear.
 
-## Content plan
+## Content and conversion
 
-1. Validate buyer language and the proposed invoice reconciliation workflow through customer discovery.
-2. Research search queries in Search Console and a keyword tool after the production domain is verified.
-3. Publish practical guidance on document pilot scoping, exception handling and acceptance criteria.
-4. Add customer-specific pages only after a segment and workflow are validated.
-5. Measure qualified enquiries and workflow fit; do not optimize only for page views.
+1. Keep each service page specific about work received, work returned, review ownership and recurring cadence.
+2. Link each service page to the contact form, which captures service area, monthly workload and operational need.
+3. Use only owner-confirmed client relationships and founder facts. Add testimonials, case studies, metrics or detailed scopes only when records and any required client approvals support them.
+4. Publish useful guidance on exception handling, audit evidence, questionnaire operations and cross-border service governance.
+5. Measure qualified service enquiries and service-page-to-contact journeys; do not optimize only for page views.
 
 ## Measurement and setup
 
-1. Confirm NEXT_PUBLIC_SITE_URL is https://www.zestai.in at production build time.
-2. Verify a Domain property in Google Search Console and the site in Bing Webmaster Tools.
-3. Submit /sitemap.xml and inspect canonical tags, robots output and representative pages.
-4. Validate applicable JSON-LD with a schema validator.
-5. Track search impressions, non-branded queries, qualified enquiries and service-page-to-contact journeys.
-6. Keep analytics and advertising tags consent-gated. Test that optional requests do not fire before consent.
+1. Confirm the canonical production hostname and set `NEXT_PUBLIC_SITE_URL` at build time.
+2. Verify the domain in Google Search Console and Bing Webmaster Tools; submit `/sitemap.xml` after the approved site is live.
+3. Inspect canonical tags, robots output and representative metadata on production.
+4. Validate the visible-content alignment of JSON-LD with schema tooling.
+5. Track non-branded queries, qualified enquiries and service-page-to-contact journeys after analytics configuration is confirmed.
+6. Keep analytics and advertising tags consent-gated, and verify optional requests do not fire before consent.
 
 ## Performance and limitations
 
-Core Web Vitals targets are LCP at or below 2.5 s, INP at or below 200 ms and CLS at or below 0.1 at the 75th percentile. These are goals, not measurements. Test production with PageSpeed Insights / CrUX and mobile lab checks after deployment. The demo's production performance has not been measured.
+Core Web Vitals targets are LCP at or below 2.5 s, INP at or below 200 ms and CLS at or below 0.1 at the 75th percentile. These are targets, not measurements. Check production with PageSpeed Insights / CrUX and mobile lab checks after deployment.
 
-- Search volume and keyword difficulty have not been checked with authenticated tools.
-- The invoice reconciliation wedge and target buyer remain hypotheses.
-- No production accuracy, processing history, customer count, revenue, growth, savings, margin or service capacity is claimed.
-- The public prototype uses fixed synthetic records and deterministic matching only.
-- Search Console and the production deployment are not connected to this coding session.
-- Trademark clearance and the live www-to-apex redirect still require owner review.
+- Search volume, keyword difficulty and current rankings have not been measured.
+- Production accuracy, processing history, customer count, revenue, growth, savings, margins and service capacity are not claimed.
+- Search Console and production indexing require the configured live domain.
+- Trademark clearance and live DNS / redirect behavior require owner review.

@@ -6,6 +6,7 @@ import { TurnstileWidget } from "@/components/turnstile-widget";
 import { publicContacts } from "@/lib/contacts";
 import { trackFormError, trackFormStart, trackFormSubmission } from "@/lib/analytics";
 import { TrackedEmailLink } from "@/components/tracked-email-link";
+import { formFallbackMailto } from "@/lib/form-fallback";
 
 type Props = { ready: boolean; siteKey?: string; nonce?: string };
 
@@ -15,28 +16,30 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const [deliveryUnavailable, setDeliveryUnavailable] = useState(false);
+  const [fallbackHref, setFallbackHref] = useState(`mailto:${publicContacts.support}`);
   const submissionKey = useRef("");
   const updateToken = useCallback((value: string) => setToken(value), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setMessage(""); setFailed(false); setDeliveryUnavailable(false);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries()) as Record<string, FormDataEntryValue | boolean | undefined>;
+    payload.privacyAcknowledged = formData.get("privacyAcknowledged") === "on";
+    payload.turnstileToken = token;
+    setFallbackHref(formFallbackMailto("support", payload));
     if (!ready) {
-      setMessage("This request could not be submitted online.");
+      setMessage("Online delivery is unavailable. Send your completed request by email instead.");
       trackFormError("support", "delivery");
       setFailed(true); setDeliveryUnavailable(true); setBusy(false);
       return;
     }
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries()) as Record<string, string | boolean>;
-    payload.privacyAcknowledged = formData.get("privacyAcknowledged") === "on";
-    payload.turnstileToken = token;
     submissionKey.current ||= crypto.randomUUID();
     try {
       const response = await fetch("/api/support", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": submissionKey.current }, body: JSON.stringify(payload) });
       const result = await response.json() as { message?: string; accepted?: boolean };
       setMessage(result.message ?? (response.ok ? "Thank you. Your support request has been sent." : "Please try again later."));
-      setFailed(!response.ok); setDeliveryUnavailable(response.status === 503);
+      setFailed(!response.ok); setDeliveryUnavailable(response.status >= 500);
       if (!response.ok) trackFormError("support", response.status >= 500 || response.status === 429 ? "delivery" : "validation");
       if ([400, 409, 422].includes(response.status)) submissionKey.current = "";
       if (response.ok) {
@@ -46,7 +49,7 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
       }
     } catch {
       trackFormError("support", "network");
-      setMessage("We could not reach the support service."); setFailed(true); setDeliveryUnavailable(true);
+      setMessage("We could not confirm online delivery."); setFailed(true); setDeliveryUnavailable(true);
     } finally { setBusy(false); }
   }
 
@@ -62,7 +65,7 @@ export function SupportForm({ ready, siteKey, nonce }: Props) {
         <div className="field-full"><label className="check-row"><input type="checkbox" name="privacyAcknowledged" required /><span>I have read the <Link href="/privacy"><u>Privacy Notice</u></Link> and agree that these details may be used to respond to my support request.</span></label></div>
       </div>
       <TurnstileWidget siteKey={siteKey} nonce={nonce} onToken={updateToken} />
-      {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{deliveryUnavailable ? <>We couldn’t send this online. Email your support request to <TrackedEmailLink href={`mailto:${publicContacts.support}`} type="support" location="form_fallback">{publicContacts.support}</TrackedEmailLink> instead.</> : message}</p> : null}
+      {message ? <p className="form-status" data-state={failed ? "error" : "success"} role={failed ? "alert" : "status"} aria-live={failed ? "assertive" : "polite"}>{deliveryUnavailable ? <>We couldn’t confirm online delivery. <TrackedEmailLink href={fallbackHref} type="support" location="form_fallback">Open an email with your request for {publicContacts.support}</TrackedEmailLink>.</> : message}</p> : null}
       <div className="form-actions"><span className="field-help">* Required fields</span><button className="button button-dark" type="submit" disabled={busy}>{busy ? "Sending…" : "Send support request"}<span aria-hidden="true">↗</span></button></div>
     </form>
   </div>;

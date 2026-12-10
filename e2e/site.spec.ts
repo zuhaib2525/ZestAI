@@ -4,8 +4,8 @@ test("desktop homepage explains the service model and keeps security headers ava
   await page.setViewportSize({ width: 1440, height: 900 });
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: /The future of services is AI-native/ })).toBeVisible();
-  await expect(page.locator(".home-hero-copy").getByRole("link", { name: "Work with us" })).toHaveAttribute("href", "/contact");
+  await expect(page.getByRole("heading", { level: 1, name: /Critical work, handled end to end/ })).toBeVisible();
+  await expect(page.locator(".home-hero-copy").getByRole("link", { name: "Discuss your operation" })).toHaveAttribute("href", "/contact");
   const headers = response?.headers() ?? {};
   expect(headers["content-security-policy"]).toMatch(/script-src[^;]*nonce-/);
   expect(headers["content-security-policy"]).not.toMatch(/script-src[^;]*unsafe-(inline|eval)/);
@@ -37,19 +37,19 @@ test("tablet layout does not introduce horizontal overflow", async ({ page }) =>
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("synthetic reconciliation demo exposes deterministic exceptions and a report", async ({ page }) => {
+test("invoice workflow example exposes review reasons and a report", async ({ page }) => {
   await page.goto("/demo");
-  await expect(page.getByText("Working prototype · Synthetic data")).toBeVisible();
-  await expect(page.getByText(/does not use AI or connect to a live system/)).toBeVisible();
+  await expect(page.getByText("Interactive workflow example · illustrative records")).toBeVisible();
+  await expect(page.getByText(/This walkthrough shows how matching rules and exception routing work/)).toBeVisible();
   await page.screenshot({ path: "work/demo-desktop.png", fullPage: true });
-  await page.getByRole("button", { name: /Needs attention/ }).click();
+  await page.getByRole("button", { name: /Needs review/ }).click();
   await expect(page.locator(".demo-item")).toHaveCount(6);
   await expect(page.locator(".demo-items")).toContainText("Amount difference");
   await expect(page.locator(".demo-items")).toContainText("Possible duplicate");
   await expect(page.locator(".demo-items")).toContainText("No payment found");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download CSV" }).click();
-  expect((await download).suggestedFilename()).toBe("zestai-synthetic-reconciliation.csv");
+  expect((await download).suggestedFilename()).toBe("zestai-reconciliation-example.csv");
 });
 
 test("cookie preferences keep configured Google tags consent-gated", async ({ page }) => {
@@ -64,13 +64,14 @@ test("client gallery and all public forms render, validate and show the right in
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/work");
   await expect(page.locator(".skip-link")).not.toBeInViewport();
-  await expect(page.getByText(/Detailed case studies|No testimonial|does not imply endorsement/)).toHaveCount(0);
+  await expect(page.getByText(/do not imply endorsement/)).toBeVisible();
   const logoCards = page.locator(".client-logo-card");
-  await expect(logoCards).toHaveCount(5);
+  await expect(logoCards).toHaveCount(7);
   for (const card of await logoCards.all()) {
     await expect(card.locator(".client-card-foot strong")).toBeVisible();
     const logo = card.locator("img");
-    await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    if (await logo.count()) await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    else await expect(card.locator(".client-wordmark")).toBeVisible();
   }
   const logoGrid = page.locator(".client-logo-grid");
   expect(await logoGrid.evaluate((element) => getComputedStyle(element).transformStyle)).toBe("preserve-3d");
@@ -88,6 +89,7 @@ test("client gallery and all public forms render, validate and show the right in
 
   await page.goto("/contact");
   await expect(page.locator(".contact-aside")).toContainText("contact@zestai.in");
+  await expect(page.locator(".contact-aside")).toContainText("+91 93265 78075");
   await expect(page.getByRole("link", { name: "contact@zestai.in" })).toHaveAttribute("href", "mailto:contact@zestai.in");
   await expect(page.locator("#contact-name")).toBeVisible();
   expect(await page.locator("#contact-form").evaluate((form) => (form as HTMLFormElement).checkValidity())).toBe(false);
@@ -96,11 +98,12 @@ test("client gallery and all public forms render, validate and show the right in
   expect(await page.locator("#contact-form").evaluate((form) => (form as HTMLFormElement).checkValidity())).toBe(false);
   await page.locator("#contact-email").fill("jordan@example.org");
   await page.locator("#contact-company").fill("Example Ltd");
+  await page.locator("#contact-service").selectOption("finance-operations");
   await page.locator("#contact-workload").selectOption("100-500");
   await page.locator("#contact-problem").fill("We would like to improve a document workflow.");
   await page.locator("input[name=privacyAcknowledged]").check();
   await page.route("**/api/contact", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
-  await page.getByRole("button", { name: /Request a pilot discussion/ }).click();
+  await page.getByRole("button", { name: /Discuss a managed service/ }).click();
   await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
   await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:contact@zestai.in");
   await page.screenshot({ path: "work/contact-form.png", fullPage: true });
@@ -117,7 +120,7 @@ test("client gallery and all public forms render, validate and show the right in
   await page.route("**/api/careers", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ message: "Email delivery is unavailable." }) }));
   await page.getByRole("button", { name: /Submit application/ }).click();
   await expect(page.locator(".form-status")).toContainText(/couldn’t send this online/);
-  await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:careers@zestai.in");
+  await expect(page.locator(".form-status a")).toHaveAttribute("href", "mailto:hr@zestai.in");
   await expect(page.locator(".legal-banner")).toHaveCount(0);
 
   await page.goto("/support");

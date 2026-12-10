@@ -4,4 +4,6 @@ export const clientOrganizations = [
   { name: "SuperKalam", src: "/clients/superkalam.png", width: 425, height: 240 },
   { name: "JPMorgan Chase & Co.", src: "/clients/jpmorgan-chase.png", width: 512, height: 512 },
   { name: "AeroPress", src: "/clients/aeropress.webp", width: 5000, height: 2617 },
+  { name: "Lodha", wordmark: "LODHA" },
+  { name: "Kyber Resorts", wordmark: "KYBER RESORTS" },
 ] as const;

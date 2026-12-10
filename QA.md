@@ -31,13 +31,12 @@ Playwright requires Chromium. Run npx playwright install chromium once before br
 
 ## Current implementation checks — 2026-12-11
 
-- npm run typecheck — passed.
-- npm run lint — passed.
-- npm test — passed: 4 files, 13 tests, including deterministic invoice reconciliation and strict pilot-form validation.
-- npm run build — passed; Next.js generated 29 routes, including the new service, technology, demo and pilot-process pages plus the existing form APIs.
-- npm run test:e2e — passed: 6 tests for desktop content and security headers, mobile navigation and overflow, tablet overflow, demo exceptions and CSV download, consent preferences, and contact/careers/support form validation and fallback.
-- git diff --check — passed.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm run build` — passed; Next.js generated 34 routes, including all service pages and the three form APIs.
+- `git diff --check` — passed.
+- Unit and browser test suites were not run during this content and form update.
 
-The demo uses synthetic data and deterministic rules only. Email, Redis, Turnstile and external integrations were not live-tested. No production deployment or external account change was made.
+The invoice workflow example uses illustrative records and fixed rules. Email-provider delivery, Upstash, Turnstile and external integrations were not live-checked. Automatic form delivery still requires the production environment variables listed in DEPLOYMENT.md. No production deployment or external account change was made.
 
-Not measured in this review: Lighthouse/Core Web Vitals, screen-reader or keyboard-only audit, formal WCAG review, live SEO crawl/schema validation, provider delivery, production data handling or service unit economics.
+Not measured in this review: Lighthouse/Core Web Vitals, screen-reader or keyboard-only audit, formal accessibility review, live SEO crawl/schema inspection, provider delivery, production data handling or service unit economics.

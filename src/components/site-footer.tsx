@@ -13,7 +13,7 @@ export function SiteFooter() {
             <span className="brand-mark" aria-hidden="true" />
             <span>ZEST</span><small>AI</small>
           </Link>
-          <h2>The future of services is AI-native.</h2>
+          <h2>AI-native services for critical operations.</h2>
           <p>{siteConfig.description}</p>
           <p>{siteConfig.addressDisplay}</p>
           <Link className="text-link" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
@@ -22,7 +22,7 @@ export function SiteFooter() {
           <strong>Explore</strong>
           <Link href="/solutions">Solutions</Link>
           <Link href="/technology">Technology</Link>
-          <Link href="/demo">Demo</Link>
+          <Link href="/demo">Workflow example</Link>
           <Link href="/how-it-works">How it works</Link>
           <Link href="/work">Work</Link>
           <Link href="/about">Company</Link>
@@ -34,8 +34,11 @@ export function SiteFooter() {
         <nav className="footer-column" aria-label="Policies and contact">
           <strong>Information</strong>
           <Link href="/contact">Contact</Link>
+          <TrackedEmailLink href={`mailto:${publicContacts.enquiry}`} type="business" location="footer">{publicContacts.enquiry}</TrackedEmailLink>
+          <TrackedEmailLink href={`mailto:${publicContacts.careers}`} type="careers" location="footer">{publicContacts.careers}</TrackedEmailLink>
           <Link href="/support">Support</Link>
           <TrackedEmailLink href={`mailto:${publicContacts.support}`} type="support" location="footer">{publicContacts.support}</TrackedEmailLink>
+          <a href={`tel:${publicContacts.phoneHref}`}>{publicContacts.phoneDisplay}</a>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/cookies">Cookies</Link>

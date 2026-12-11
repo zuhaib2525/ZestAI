@@ -9,7 +9,11 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    rules: [
+      { userAgent: "*", allow: "/", disallow: "/api/" },
+      { userAgent: "OAI-SearchBot", allow: "/", disallow: "/api/" },
+      { userAgent: "Google-Extended", allow: "/", disallow: "/api/" },
+    ],
     sitemap: `${siteConfig.origin}/sitemap.xml`,
   };
 }

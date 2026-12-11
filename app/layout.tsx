@@ -11,7 +11,7 @@ const origin = siteConfig.origin;
 export const metadata: Metadata = {
   ...(origin && siteConfig.indexable ? { metadataBase: new URL(origin) } : {}),
   title: {
-    default: "ZestAI | AI-Native Financial Operations for Global Supply Chains",
+    default: "ZestAI | Freight Invoice Auditing & Supply-Chain Finance",
     template: "%s",
   },
   description: siteConfig.description,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: siteConfig.alternateName,
-    title: "ZestAI | Complex Operations. Verified Outcomes.",
+    title: "ZestAI | Freight Invoice Auditing & Cost Recovery",
     description: siteConfig.description,
     images: ["/opengraph-image"],
   },

@@ -7,8 +7,8 @@ import { metadataFor, siteConfig } from "@/lib/site";
 import { publicContacts } from "@/lib/contacts";
 
 export const metadata = metadataFor(
-  "ZestAI | Complex Operations. Verified Outcomes.",
-  "ZestAI is building AI-native financial operations for global supply chains. Start with a freight invoice auditing and cost recovery pilot, supported by connected accounts payable and supplier reconciliation workflows.",
+  "ZestAI India | Freight Invoice Auditing & Cost Recovery",
+  "ZestAI, founded by Pooja Sriram under Zest Technologies Private Limited, is building AI-native financial operations for global supply chains. Start with a freight invoice auditing and cost recovery pilot.",
   "/",
 );
 
@@ -53,23 +53,30 @@ export default async function HomePage() {
     "@type": "Organization",
     "@id": siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
     name: siteConfig.name,
-    alternateName: siteConfig.alternateName,
+    alternateName: siteConfig.searchAliases,
     legalName: siteConfig.legalName,
-    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, logo: siteConfig.origin + "/icon.svg" } : {}),
+    ...(siteConfig.origin && siteConfig.indexable ? {
+      url: `${siteConfig.origin}/`,
+      logo: { "@type": "ImageObject", url: `${siteConfig.origin}/icon.svg`, width: 512, height: 512 },
+    } : {}),
     sameAs: [siteConfig.linkedin, siteConfig.googleBusinessProfile],
     identifier: { "@type": "PropertyValue", propertyID: "CIN", value: siteConfig.cin },
-    address: {
+    address: [siteConfig.registeredOffice, siteConfig.address].map((address) => ({
       "@type": "PostalAddress",
-      streetAddress: siteConfig.registeredOffice.streetAddress,
-      addressLocality: siteConfig.registeredOffice.addressLocality,
-      addressRegion: siteConfig.registeredOffice.addressRegion,
-      postalCode: siteConfig.registeredOffice.postalCode,
-      addressCountry: siteConfig.registeredOffice.addressCountry,
-    },
+      streetAddress: address.streetAddress,
+      addressLocality: address.addressLocality,
+      addressRegion: address.addressRegion,
+      postalCode: address.postalCode,
+      addressCountry: address.addressCountry,
+    })),
     email: publicContacts.enquiry,
     telephone: publicContacts.phoneDisplay,
     description: siteConfig.description,
-    founder: { "@type": "Person", name: siteConfig.founder, url: siteConfig.origin ? `${siteConfig.origin}/about#pooja-sriram` : undefined },
+    founder: {
+      "@type": "Person",
+      ...(siteConfig.origin ? { "@id": `${siteConfig.origin}/about#pooja-sriram`, url: `${siteConfig.origin}/about#pooja-sriram` } : {}),
+      name: siteConfig.founder,
+    },
     contactPoint: [
       { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, telephone: publicContacts.phoneDisplay, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
@@ -80,9 +87,11 @@ export default async function HomePage() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteConfig.alternateName,
-    alternateName: [siteConfig.name, "zestai.in"],
-    ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin } : {}),
+    "@id": siteConfig.origin ? `${siteConfig.origin}/#website` : undefined,
+    name: siteConfig.name,
+    alternateName: [...siteConfig.searchAliases, "zestai.in"],
+    ...(siteConfig.origin && siteConfig.indexable ? { url: `${siteConfig.origin}/` } : {}),
+    publisher: siteConfig.origin ? { "@id": `${siteConfig.origin}/#organization` } : undefined,
   };
 
   return <>

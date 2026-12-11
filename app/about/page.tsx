@@ -23,15 +23,20 @@ export default async function AboutPage() {
     "@type": "Person",
     name: siteConfig.founder,
     jobTitle: "Founder",
-    ...(siteConfig.origin ? { url: `${siteConfig.origin}/about#pooja-sriram` } : {}),
-    worksFor: { "@type": "Organization", name: siteConfig.legalName, alternateName: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
+    ...(siteConfig.origin ? { "@id": `${siteConfig.origin}/about#pooja-sriram`, url: `${siteConfig.origin}/about#pooja-sriram` } : {}),
+    worksFor: {
+      "@type": "Organization",
+      ...(siteConfig.origin ? { "@id": `${siteConfig.origin}/#organization`, url: `${siteConfig.origin}/` } : {}),
+      name: siteConfig.legalName,
+      alternateName: siteConfig.name,
+    },
   };
 
   return <>
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(founder).replace(/</g, "\\u003c") }} />
     <header className="content-hero"><div className="container content-hero-inner">
       <Eyebrow light>Company</Eyebrow><h1>Building AI-native financial<br /><em>operations for supply chains.</em></h1>
-      <p>ZestAI is building AI-native financial operations for global supply chains. We start with freight invoice auditing and cost recovery, supported by connected accounts payable and supplier reconciliation pilots.</p>
+      <p>ZestAI (also written as Zest AI) is the financial operations brand of {siteConfig.legalName}, founded by {siteConfig.founder}. We are building AI-native financial operations for global supply chains, starting with freight invoice auditing and cost recovery pilots supported by connected accounts payable and supplier reconciliation workflows.</p>
       <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the three services</ButtonLink><ButtonLink href="/contact?service=freight-audit" variant="outline">Request a Pilot</ButtonLink></div>
     </div></header>
 

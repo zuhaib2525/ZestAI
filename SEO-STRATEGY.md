@@ -14,7 +14,8 @@ The owner requested the ZestAI name and `www.zestai.in` domain. Trademark and do
 - Three canonical service routes: freight invoice auditing and cost recovery, accounts payable exception management, and supplier and payment reconciliation. Former service URLs redirect to the focused catalogue.
 - Former `/services` routes permanently redirect to `/solutions`.
 - `NEXT_PUBLIC_SITE_URL` controls the canonical origin. The sitemap is emitted only for the canonical production host; Preview deployments remain noindex.
-- `robots.txt` allows public paths and disallows `/api/`.
+- `robots.txt` allows public paths, explicitly allows OAI-SearchBot and Google-Extended, and disallows `/api/` for each.
+- The canonical production sitemap is published in `robots.txt`; after a production content change, `npm run seo:submit` can notify participating search engines of the sitemap URLs through IndexNow.
 - Open Graph and Twitter cards use the AI-native financial operations positioning.
 - Organization, WebSite, Service, founder Person, ContactPoint, Article and BreadcrumbList structured data should match visible page content. Do not add Review, LocalBusiness, JobPosting, award or rating schema without a valid basis.
 - Analytics remain consent-gated. Form events do not include submitted field values.
@@ -28,7 +29,8 @@ The owner requested the ZestAI name and `www.zestai.in` domain. Trademark and do
 | Flagship service | Freight invoice auditing; freight cost recovery; freight rate validation | `/solutions/freight-invoice-audit` | Validated bills, evidence-backed discrepancies, authorized dispute tracking and credit status. No guaranteed savings or recovery. |
 | Accounts payable | Accounts payable exception management; invoice PO matching; supplier invoice discrepancy | `/solutions/accounts-payable-exception-management` | Validated invoices, PO and delivery matching, investigated exceptions and approval-ready documentation. |
 | Supplier reconciliation | Supplier statement reconciliation; payment matching; credit note tracking | `/solutions/supplier-payment-reconciliation` | Matched payments, tracked credits, outstanding balance investigation and financial exception reporting. |
-| Company and trust | ZestAI founder; ZestAI Mumbai; Pooja Sriram; Zest Technologies Private Limited | `/about` and `/work` | Founder identity, company details and owner-supplied selected client relationships. |
+| Brand and founder identity | ZestAI; Zest AI; Pooja Sriram; Zest Technologies Private Limited | `/` and `/about` | Connect the brand alias, founder, legal entity, CIN and Mumbai offices clearly and consistently. |
+| Company and trust | ZestAI founder; ZestAI Mumbai; selected prior client relationships | `/about` and `/work` | Founder identity, company details and owner-supplied selected client relationships. |
 | Service evaluation | Freight audit workflow; AP exception review; supplier payment matching | Service pages, `/demo` and `/how-it-works` | Pilot boundaries, specific deliverables, human review and clearly labeled illustrative records. |
 
 ## Markets and localization
@@ -46,7 +48,7 @@ The site identifies ZestAI as based in Mumbai, India. Initial target customers i
 ## Measurement and setup
 
 1. Confirm the canonical production hostname and set `NEXT_PUBLIC_SITE_URL` at build time.
-2. Verify the domain in Google Search Console and Bing Webmaster Tools; submit `/sitemap.xml` after the approved site is live.
+2. Verify the domain in Google Search Console and Bing Webmaster Tools; submit `/sitemap.xml` after the approved site is live. A verified Google Search Console property is still required to confirm Google coverage and submit indexing requests directly.
 3. Inspect canonical tags, robots output and representative metadata on production.
 4. Validate the visible-content alignment of JSON-LD with schema tooling.
 5. Track non-branded queries, qualified enquiries and service-page-to-contact journeys after analytics configuration is confirmed.

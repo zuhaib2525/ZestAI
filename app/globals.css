@@ -44,6 +44,9 @@ h1, h2, h3 { letter-spacing: -0.045em; }
 .footer-top { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 7vw; padding-bottom: 75px; }
 .footer-intro h2 { font: 400 clamp(30px, 4vw, 54px)/1.05 var(--serif); max-width: 430px; margin: 25px 0 28px; letter-spacing: -.035em; }
 .footer-intro p { color: rgba(255,255,255,.6); max-width: 370px; font-size: 13px; line-height: 1.7; }
+.footer-company-details { max-width: 390px; margin: 24px 0; }
+.footer-company-details p { margin: 0 0 13px; color: rgba(255,255,255,.76); font-size: 11px; line-height: 1.65; overflow-wrap: anywhere; }
+.footer-company-details strong { color: var(--lime); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
 .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-size: 12px; color: rgba(255,255,255,.7); }
 .footer-column strong { color: var(--lime); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; margin-bottom: 6px; }
 .footer-column a:hover { color: var(--lime); }
@@ -862,6 +865,10 @@ h1, h2, h3 { letter-spacing: -0.045em; }
 .founder-profile-copy .founder-credentials { border-color:rgba(16,27,36,.15); }
 .founder-profile-copy .founder-credentials small { color:#667267; }
 .founder-profile-copy .founder-credentials strong { color:#1a2830; }
+.company-details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.company-details-grid article { min-height:128px; padding:22px; border:1px solid rgba(16,27,36,.13); background:rgba(255,253,248,.66); }
+.company-details-grid article span { display:block; margin-bottom:14px; color:#526748; font-size:9px; font-weight:800; letter-spacing:.12em; }
+.company-details-grid article strong { display:block; color:#27343b; font-size:13px; font-weight:550; line-height:1.65; overflow-wrap:anywhere; }
 .article-sources { margin:42px 0 0; padding:25px; border-top:1px solid var(--line); background:#f2f1e8; }
 .article-sources ul { display:grid; gap:9px; margin:14px 0 0; padding-left:18px; }
 .article-sources a { color:#385c42; font-size:12px; text-decoration:underline; text-underline-offset:3px; }
@@ -881,6 +888,7 @@ h1, h2, h3 { letter-spacing: -0.045em; }
   .specialist-service-note { align-items:flex-start; flex-direction:column; }
   .founder-profile { grid-template-columns:1fr; gap:28px; padding:27px 21px; }
   .founder-profile .founder-emblem { width:min(65vw,230px); }
+  .company-details-grid { grid-template-columns:1fr; }
   .service-check-grid article { min-height:0; }
 }
 @media (prefers-reduced-motion: reduce) {

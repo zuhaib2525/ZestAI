@@ -15,7 +15,12 @@ export function SiteFooter() {
           </Link>
           <h2>AI-native financial operations for global supply chains.</h2>
           <p>{siteConfig.description}</p>
-          <p>{siteConfig.addressDisplay}</p>
+          <div className="footer-company-details">
+            <p><strong>Company owner</strong><br />{siteConfig.owner}</p>
+            <p><strong>CIN</strong><br />{siteConfig.cin}</p>
+            <p><strong>Registered office</strong><br />{siteConfig.registeredOfficeDisplay}</p>
+            <p><strong>Actual operating corporate office</strong><br />{siteConfig.addressDisplay}</p>
+          </div>
           <Link className="text-link" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
         </div>
         <nav className="footer-column" aria-label="Explore">

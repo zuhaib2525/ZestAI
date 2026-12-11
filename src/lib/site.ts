@@ -3,6 +3,8 @@ export const siteConfig = {
   alternateName: "ZestAI India",
   linkedin: "https://www.linkedin.com/company/zestai-in/",
   googleBusinessProfile: "https://share.google/1iUpUGoufZE2HlvwB",
+  owner: "Pooja Sriram",
+  cin: "U72200MH2005PTC153924",
   address: {
     streetAddress: "Office No. 202, Ijmima Complex, Malad Mindspace Backroad, Mindspace",
     addressLocality: "Malad West",
@@ -11,6 +13,14 @@ export const siteConfig = {
     addressCountry: "IN",
   },
   addressDisplay: "Office No. 202, Ijmima Complex, Malad Mindspace Backroad, Malad, Mindspace, Malad West, Mumbai, Maharashtra 400064, India",
+  registeredOffice: {
+    streetAddress: "305, Trade Centre, Bandra Kurla Complex, Bandra East",
+    addressLocality: "Mumbai",
+    addressRegion: "Maharashtra",
+    postalCode: "400051",
+    addressCountry: "IN",
+  },
+  registeredOfficeDisplay: "305, Trade Centre, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, India 400051",
   tagline: "AI-native financial operations for global supply chains.",
   description: "ZestAI is building AI-native financial operations for global supply chains, starting with freight invoice auditing, accounts payable exceptions and supplier reconciliation.",
   origin: (() => {

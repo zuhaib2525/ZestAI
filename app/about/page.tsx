@@ -51,5 +51,15 @@ export default async function AboutPage() {
       <div><Eyebrow>Our direction</Eyebrow><h2>Make critical supply-chain finance work easier to verify.</h2></div>
       <div><p>Our initial focus is recurring freight and supplier-finance operations with clear inputs, accountable owners and inspectable outputs. Each pilot is scoped around approved records, customer rules, review ownership and a defined completion report.</p><p>The shared AI-native execution architecture and reusable software components are in development. Delivery scope and technology readiness are confirmed before each engagement.</p><Link className="arrow-link" href="/how-it-works">How the pilot delivery model works <span aria-hidden="true">↗</span></Link></div>
     </div></section>
+
+    <section className="section company-details-section"><div className="container">
+      <div className="section-heading"><Eyebrow>Company details</Eyebrow><h2>Registered and operating offices.</h2><p>Company identification and office details for ZestAI.</p></div>
+      <div className="company-details-grid">
+        <article><span>COMPANY OWNER</span><strong>{siteConfig.owner}</strong></article>
+        <article><span>CORPORATE IDENTIFICATION NUMBER</span><strong>{siteConfig.cin}</strong></article>
+        <article><span>REGISTERED OFFICE</span><strong>{siteConfig.registeredOfficeDisplay}</strong></article>
+        <article><span>ACTUAL OPERATING CORPORATE OFFICE</span><strong>{siteConfig.addressDisplay}</strong></article>
+      </div>
+    </div></section>
   </>;
 }

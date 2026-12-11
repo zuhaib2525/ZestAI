@@ -4,8 +4,8 @@ import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor, siteConfig } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "Tanvi Chugh, Founder of ZestAI",
-  "Meet Tanvi Chugh, founder of ZestAI, building AI-native financial operations for global supply chains from Mumbai, India.",
+  "About ZestAI | Company Owner and Offices",
+  "Company owner Pooja Sriram, CIN, registered office and operating corporate office details for ZestAI, building AI-native financial operations for global supply chains.",
   "/about",
 );
 

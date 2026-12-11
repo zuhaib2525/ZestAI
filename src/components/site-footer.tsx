@@ -16,10 +16,11 @@ export function SiteFooter() {
           <h2>AI-native financial operations for global supply chains.</h2>
           <p>{siteConfig.description}</p>
           <div className="footer-company-details">
-            <p><strong>Company owner</strong><br />{siteConfig.owner}</p>
+            <p><strong>Legal entity</strong><br />{siteConfig.legalName}</p>
+            <p><strong>Founder and company owner</strong><br />{siteConfig.founder}</p>
             <p><strong>CIN</strong><br />{siteConfig.cin}</p>
             <p><strong>Registered office</strong><br />{siteConfig.registeredOfficeDisplay}</p>
-            <p><strong>Actual operating corporate office</strong><br />{siteConfig.addressDisplay}</p>
+            <p><strong>Corporate office address</strong><br />{siteConfig.addressDisplay}</p>
           </div>
           <Link className="text-link" href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
         </div>

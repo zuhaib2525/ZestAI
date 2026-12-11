@@ -1,9 +1,10 @@
 export const siteConfig = {
   name: "ZestAI",
   alternateName: "ZestAI India",
+  legalName: "Zest Technologies Private Limited",
   linkedin: "https://www.linkedin.com/company/zestai-in/",
   googleBusinessProfile: "https://share.google/1iUpUGoufZE2HlvwB",
-  owner: "Pooja Sriram",
+  founder: "Pooja Sriram",
   cin: "U72200MH2005PTC153924",
   address: {
     streetAddress: "Office No. 202, Ijmima Complex, Malad Mindspace Backroad, Mindspace",

@@ -4,8 +4,8 @@ import { ButtonLink, Eyebrow } from "@/components/ui";
 import { metadataFor, siteConfig } from "@/lib/site";
 
 export const metadata = metadataFor(
-  "About ZestAI | Company Owner and Offices",
-  "Company owner Pooja Sriram, CIN, registered office and operating corporate office details for ZestAI, building AI-native financial operations for global supply chains.",
+  "Pooja Sriram, Founder of ZestAI",
+  "Meet Pooja Sriram, founder of ZestAI, a financial operations service brand operating under Zest Technologies Private Limited. Explore its focus and Mumbai office details.",
   "/about",
 );
 
@@ -21,12 +21,10 @@ export default async function AboutPage() {
   const founder = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Tanvi Chugh",
+    name: siteConfig.founder,
     jobTitle: "Founder",
-    ...(siteConfig.origin ? { url: `${siteConfig.origin}/about#tanvi-chugh` } : {}),
-    worksFor: { "@type": "Organization", name: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Indian School of Business", sameAs: "https://www.isb.edu" },
-    knowsAbout: ["AI-native business services", "Finance operations", "Business operations"],
+    ...(siteConfig.origin ? { url: `${siteConfig.origin}/about#pooja-sriram` } : {}),
+    worksFor: { "@type": "Organization", name: siteConfig.legalName, alternateName: siteConfig.name, ...(siteConfig.origin ? { url: siteConfig.origin } : {}) },
   };
 
   return <>
@@ -37,9 +35,9 @@ export default async function AboutPage() {
       <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the three services</ButtonLink><ButtonLink href="/contact?service=freight-audit" variant="outline">Request a Pilot</ButtonLink></div>
     </div></header>
 
-    <section className="section"><div className="container founder-profile" id="tanvi-chugh">
-      <div className="founder-emblem" aria-hidden="true"><span>TC</span><i className="founder-emblem-orbit founder-emblem-orbit-one" /><i className="founder-emblem-orbit founder-emblem-orbit-two" /><small>ZESTAI · FOUNDER</small></div>
-      <div className="founder-profile-copy"><Eyebrow>Founder</Eyebrow><h2>Tanvi Chugh</h2><p>Tanvi Chugh founded ZestAI to make recurring business operations easier to complete, inspect and improve. Her experience at Morgan Stanley and studies at the Indian School of Business in Hyderabad inform the company’s focus on disciplined operations and clear accountability.</p><div className="founder-credentials"><div><small>Professional experience</small><strong>Morgan Stanley</strong></div><div><small>Education</small><strong>ISB Hyderabad</strong></div><div><small>Based in</small><strong>Mumbai, India</strong></div></div><Link className="arrow-link" href="/work">See selected organizations served <span aria-hidden="true">↗</span></Link></div>
+    <section className="section"><div className="container founder-profile" id="pooja-sriram">
+      <div className="founder-emblem" aria-hidden="true"><span>PS</span><i className="founder-emblem-orbit founder-emblem-orbit-one" /><i className="founder-emblem-orbit founder-emblem-orbit-two" /><small>ZESTAI · FOUNDER</small></div>
+      <div className="founder-profile-copy"><Eyebrow>Founder</Eyebrow><h2>{siteConfig.founder}</h2><p>Pooja Sriram founded ZestAI to build AI-native financial operations for global supply chains. ZestAI operates under {siteConfig.legalName}. The company is starting with freight invoice auditing and cost recovery, then extending into connected accounts payable and supplier reconciliation workflows. New engagements are scoped as pilots, while the shared execution architecture is in development.</p><div className="founder-credentials"><div><small>Company</small><strong>{siteConfig.legalName}</strong></div><div><small>Initial focus</small><strong>Supply-chain financial operations</strong></div></div><Link className="arrow-link" href="/solutions/freight-invoice-audit">Explore the flagship freight audit pilot <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section engine-light"><div className="container">
@@ -53,12 +51,13 @@ export default async function AboutPage() {
     </div></section>
 
     <section className="section company-details-section"><div className="container">
-      <div className="section-heading"><Eyebrow>Company details</Eyebrow><h2>Registered and operating offices.</h2><p>Company identification and office details for ZestAI.</p></div>
+      <div className="section-heading"><Eyebrow>Company details</Eyebrow><h2>Registered and corporate offices.</h2><p>Company identification and office details for ZestAI.</p></div>
       <div className="company-details-grid">
-        <article><span>COMPANY OWNER</span><strong>{siteConfig.owner}</strong></article>
+        <article><span>LEGAL ENTITY</span><strong>{siteConfig.legalName}</strong></article>
+        <article><span>FOUNDER AND COMPANY OWNER</span><strong>{siteConfig.founder}</strong></article>
         <article><span>CORPORATE IDENTIFICATION NUMBER</span><strong>{siteConfig.cin}</strong></article>
         <article><span>REGISTERED OFFICE</span><strong>{siteConfig.registeredOfficeDisplay}</strong></article>
-        <article><span>ACTUAL OPERATING CORPORATE OFFICE</span><strong>{siteConfig.addressDisplay}</strong></article>
+        <article><span>CORPORATE OFFICE ADDRESS</span><strong>{siteConfig.addressDisplay}</strong></article>
       </div>
     </div></section>
   </>;

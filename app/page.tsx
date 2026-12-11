@@ -54,6 +54,7 @@ export default async function HomePage() {
     "@id": siteConfig.origin ? `${siteConfig.origin}/#organization` : undefined,
     name: siteConfig.name,
     alternateName: siteConfig.alternateName,
+    legalName: siteConfig.legalName,
     ...(siteConfig.origin && siteConfig.indexable ? { url: siteConfig.origin, logo: siteConfig.origin + "/icon.svg" } : {}),
     sameAs: [siteConfig.linkedin, siteConfig.googleBusinessProfile],
     identifier: { "@type": "PropertyValue", propertyID: "CIN", value: siteConfig.cin },
@@ -68,7 +69,7 @@ export default async function HomePage() {
     email: publicContacts.enquiry,
     telephone: publicContacts.phoneDisplay,
     description: siteConfig.description,
-    founder: { "@type": "Person", name: "Tanvi Chugh", url: siteConfig.origin ? `${siteConfig.origin}/about#tanvi-chugh` : undefined },
+    founder: { "@type": "Person", name: siteConfig.founder, url: siteConfig.origin ? `${siteConfig.origin}/about#pooja-sriram` : undefined },
     contactPoint: [
       { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, telephone: publicContacts.phoneDisplay, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
@@ -153,8 +154,8 @@ export default async function HomePage() {
     </div></section>
 
     <section className="section founder-home-section"><div className="container founder-spotlight">
-      <div className="founder-emblem" aria-hidden="true"><span>TC</span><i className="founder-emblem-orbit founder-emblem-orbit-one" /><i className="founder-emblem-orbit founder-emblem-orbit-two" /><small>ZESTAI · FOUNDER</small></div>
-      <div className="founder-spotlight-copy"><Eyebrow light>Founded by Tanvi Chugh</Eyebrow><h2>Built for the work <em>businesses need done.</em></h2><p>Tanvi brings experience at Morgan Stanley and studies at the Indian School of Business, Hyderabad, to ZestAI’s operations-first approach to AI-native services.</p><div className="founder-credentials"><div><small>Professional experience</small><strong>Morgan Stanley</strong></div><div><small>Education</small><strong>ISB Hyderabad</strong></div></div><Link className="founder-link" href="/about">Meet the founder <span aria-hidden="true">↗</span></Link></div>
+      <div className="founder-emblem" aria-hidden="true"><span>PS</span><i className="founder-emblem-orbit founder-emblem-orbit-one" /><i className="founder-emblem-orbit founder-emblem-orbit-two" /><small>ZESTAI · FOUNDER</small></div>
+      <div className="founder-spotlight-copy"><Eyebrow light>Founded by Pooja Sriram</Eyebrow><h2>Built for the work <em>businesses need done.</em></h2><p>Pooja Sriram founded ZestAI to build AI-native financial operations for global supply chains. Operating under Zest Technologies Private Limited, the company starts with freight invoice auditing and cost recovery, with connected accounts payable and supplier reconciliation workflows.</p><Link className="founder-link" href="/about">Meet the founder <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section final-cta-section"><div className="container final-cta">

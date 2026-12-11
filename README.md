@@ -39,7 +39,7 @@ Install the Playwright Chromium browser once before running browser checks:
 - /technology — shared AI-native execution architecture in development
 - /demo — illustrative invoice-to-payment matching workflow
 - /how-it-works — recurring managed service delivery
-- /about — founder Tanvi Chugh and company operating principles
+- /about — founder Pooja Sriram, company details and operating principles
 - /industries — target supply-chain businesses and initial markets
 - /services and /services/[slug] — permanent redirects to /solutions
 - /work — selected organizations; no detailed case studies or results are claimed

@@ -28,7 +28,7 @@ The owner requested the ZestAI name and `www.zestai.in` domain. Trademark and do
 | Flagship service | Freight invoice auditing; freight cost recovery; freight rate validation | `/solutions/freight-invoice-audit` | Validated bills, evidence-backed discrepancies, authorized dispute tracking and credit status. No guaranteed savings or recovery. |
 | Accounts payable | Accounts payable exception management; invoice PO matching; supplier invoice discrepancy | `/solutions/accounts-payable-exception-management` | Validated invoices, PO and delivery matching, investigated exceptions and approval-ready documentation. |
 | Supplier reconciliation | Supplier statement reconciliation; payment matching; credit note tracking | `/solutions/supplier-payment-reconciliation` | Matched payments, tracked credits, outstanding balance investigation and financial exception reporting. |
-| Company and trust | ZestAI founder; ZestAI Mumbai; Tanvi Chugh | `/about` and `/work` | Founder identity and owner-supplied selected client relationships. |
+| Company and trust | ZestAI founder; ZestAI Mumbai; Pooja Sriram; Zest Technologies Private Limited | `/about` and `/work` | Founder identity, company details and owner-supplied selected client relationships. |
 | Service evaluation | Freight audit workflow; AP exception review; supplier payment matching | Service pages, `/demo` and `/how-it-works` | Pilot boundaries, specific deliverables, human review and clearly labeled illustrative records. |
 
 ## Markets and localization

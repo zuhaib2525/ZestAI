@@ -9,7 +9,7 @@ This register tracks owner-supplied facts, public client references and service 
 | ZestAI is building AI-native financial operations for global supply chains. | Owner's latest positioning brief. | Use this positioning; describe shared execution technology as in development. |
 | Freight invoice auditing and cost recovery is the flagship pilot, connected to AP exception management and supplier/payment reconciliation pilots. | Owner's latest positioning brief. | Show deliverables, workflow, pilot status, authorization boundaries and no guaranteed savings or recovery. |
 | Initial target customers include importers, exporters, wholesalers, distributors, manufacturers and logistics-intensive businesses in the United States, United Kingdom, UAE, Canada, Australia and Switzerland. | Owner's latest positioning brief. | Describe these as target customer profiles and markets, not current coverage or customer relationships. |
-| Tanvi Chugh is the founder; she worked at Morgan Stanley and studied at ISB Hyderabad. | Owner-supplied founder facts. | State only the name, founder role, employer and school. Do not add a degree, role, dates, awards, achievements or personal story without confirmation. |
+| Pooja Sriram is ZestAI's founder; ZestAI operates under Zest Technologies Private Limited. The owner also supplied the CIN and registered and corporate office addresses. | Owner-supplied company details in the latest brief. They have not been independently verified in this repository. | State the supplied founder and legal entity details. Do not add career history, credentials, dates, awards, achievements or personal story without confirmation. Keep the supplied office labels and addresses unchanged. |
 
 ## Selected client relationships
 

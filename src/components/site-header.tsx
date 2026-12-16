@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
-  { href: "/solutions", label: "Freight finance" },
+  { href: "/solutions", label: "Services" },
+  { href: "/how-it-works", label: "Our approach" },
   { href: "/work", label: "Our work" },
-  { href: "/security", label: "Security" },
+  { href: "/about", label: "Company" },
 ];
 
 export function SiteHeader() {
@@ -36,7 +37,7 @@ export function SiteHeader() {
             {link.label}
           </Link>
         ))}
-        <Link className="nav-cta" href="/contact?service=invoice-reconciliation" onClick={() => setOpenForPath(null)}>Discuss a pilot <span aria-hidden="true">↗</span></Link>
+        <Link className="nav-cta" href="/contact?service=freight-audit" onClick={() => setOpenForPath(null)}>Request a pilot <span aria-hidden="true">↗</span></Link>
       </nav>
     </header>
   );

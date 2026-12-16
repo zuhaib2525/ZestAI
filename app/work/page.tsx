@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WorkStories } from "@/components/work-stories";
+import { EngagementScope, WorkStories } from "@/components/work-stories";
 import { Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
@@ -14,6 +14,7 @@ export default function WorkPage() {
     </div></section>
     <section className="premium-section premium-work"><div className="container">
       <WorkStories />
+      <EngagementScope />
       <p className="premium-all-work"><Link className="premium-text-link" href="/solutions/freight-invoice-audit">Explore the freight audit workflow ↗</Link></p>
     </div></section>
     <section className="premium-cta"><div className="container">

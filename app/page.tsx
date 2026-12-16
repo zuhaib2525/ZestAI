@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-import { WorkStories } from "@/components/work-stories";
+import { EngagementScope, WorkStories } from "@/components/work-stories";
 import { InvoiceWorkflow, PilotOffer } from "@/components/invoice-workflow";
 import { metadataFor, siteConfig } from "@/lib/site";
 import { publicContacts } from "@/lib/contacts";
 
 export const metadata = metadataFor(
-  "ZestAI | AI Native Freight Financial Operations",
-  "ZestAI manages freight invoice auditing, rate validation, shipment matching and payment reconciliation with AI and human expertise.",
+  "Zest AI | AI Native Freight Financial Operations",
+  "Zest AI manages freight invoice auditing, rate validation, shipment matching and payment reconciliation with AI and human expertise.",
   "/",
 );
 
@@ -64,27 +64,39 @@ export default async function HomePage() {
     <section className="operations-hero">
       <div className="container operations-hero-inner">
         <div className="operations-hero-copy">
-          <Eyebrow light>AI native freight finance</Eyebrow>
-          <h1>Freight finances, <em>audited and reconciled.</em></h1>
-          <p>ZestAI manages freight financial controls from invoice intake to verified results. AI checks charges and matches records, while human experts investigate exceptions.</p>
+          <Eyebrow light>AI-native financial operations · Freight & logistics</Eyebrow>
+          <h1>Complex operations.<br /><em>Verified outcomes.</em></h1>
+          <p>Zest AI helps businesses streamline complex freight financial operations through intelligent automation and human expertise. We audit invoices, validate rates and reconcile payments to deliver verified work.</p>
           <div className="premium-actions">
-            <ButtonLink href="/contact?service=freight-audit" variant="lime">Discuss a freight audit pilot</ButtonLink>
-            <Link className="operations-link" href="#invoice-workflow">See the workflow <span aria-hidden="true">↓</span></Link>
+            <ButtonLink href="/contact?service=freight-audit" variant="lime">Request a pilot</ButtonLink>
+            <Link className="operations-link" href="#work">Explore our work <span aria-hidden="true">↓</span></Link>
           </div>
         </div>
-        <aside className="invoice-visual" aria-label="Invoice processing delivery model">
-          <div className="invoice-visual-head"><span>FREIGHT FINANCIAL CONTROL</span><span className="status-dot">Managed</span></div>
-          <div className="invoice-visual-title">Freight invoice audit</div>
-          <div className="invoice-visual-row"><span>01</span><strong>Shipment records</strong><small>Received</small></div>
-          <div className="invoice-visual-row"><span>02</span><strong>Contract rates</strong><small>Validated</small></div>
-          <div className="invoice-visual-row"><span>03</span><strong>Payment match</strong><small>Reviewed</small></div>
-          <div className="invoice-visual-result"><span aria-hidden="true">✓</span><div><small>DELIVERED</small><strong>Verified result + exceptions</strong></div></div>
+        <aside className="hero-workflow" aria-label="Financial operations delivery workflow">
+          <div className="hero-workflow-head"><span>FINANCIAL OPERATIONS</span><span>DELIVERY WORKFLOW</span></div>
+          <div className="hero-workflow-stages">
+            <div><small>INPUT</small><strong>Freight bills<br />Rate cards<br />Shipment data</strong></div>
+            <b aria-hidden="true">→</b>
+            <div className="workflow-focus"><small>EXECUTION</small><strong>AI checks<br />+ human review</strong></div>
+            <b aria-hidden="true">→</b>
+            <div><small>QUALITY</small><strong>Validation<br />Exceptions<br />Resolution</strong></div>
+          </div>
+          <div className="hero-workflow-output"><span>✓</span><div><small>RETURNED TO YOU</small><strong>Audited bills and tracked exceptions</strong></div></div>
         </aside>
       </div>
     </section>
 
+    <section className="section premium-work" id="work"><div className="container">
+      <div className="premium-section-heading"><div><Eyebrow>Selected engagements</Eyebrow><h2>Logistics engagements.</h2></div>
+        <p>Freight auditing and financial operations for logistics businesses in India. Explore the work and the delivery process.</p></div>
+      <WorkStories />
+      <EngagementScope />
+      <Link className="premium-text-link premium-all-work" href="/work">Explore all engagements ↗</Link>
+    </div></section>
+
+
     <section className="section operations-offers" id="services"><div className="container">
-      <div className="premium-section-heading"><div><Eyebrow>Our services</Eyebrow><h2>Financial controls for freight.</h2></div>
+      <div className="premium-section-heading"><div><Eyebrow>Our services</Eyebrow><h2>What we take off your hands.</h2></div>
         <p>One managed delivery model covers invoice auditing, rate validation, shipment matching and payment reconciliation.</p></div>
       <div className="operations-offer-grid freight-services">
         {[
@@ -101,11 +113,17 @@ export default async function HomePage() {
 
     <InvoiceWorkflow />
 
-    <section className="section premium-work" id="work"><div className="container">
-      <div className="premium-section-heading"><div><Eyebrow>Selected engagements</Eyebrow><h2>Logistics engagements.</h2></div>
-        <p>A look at the logistics businesses ZestAI has served in India.</p></div>
-      <WorkStories />
-      <Link className="premium-text-link premium-all-work" href="/work">Explore all engagements ↗</Link>
+    <section className="section measurement-section"><div className="container">
+      <div className="premium-section-heading"><div><Eyebrow>Measurable delivery</Eyebrow><h2>Know what the work returns.</h2></div>
+        <p>Agree a baseline for the pilot and track these measures against reviewed records.</p></div>
+      <div className="scope-grid">
+        {[
+          ["Audit coverage", "Invoices reviewed and total freight spend checked during the period."],
+          ["Confirmed discrepancies", "Count and value of validated rate differences, duplicates and unsupported charges."],
+          ["Resolution time", "Elapsed time from exception identification to documented resolution."],
+          ["Credits received", "Carrier-confirmed credits recorded against the original invoice."],
+        ].map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}
+      </div>
     </div></section>
 
     <section className="section trust-home"><div className="container premium-oversight">

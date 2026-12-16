@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: "ZestAI",
-  alternateName: "ZestAI",
-  searchAliases: ["Zest AI", "ZestAI India"],
+  name: "Zest AI",
+  alternateName: "Zest AI",
+  searchAliases: ["ZestAI", "ZestAI India"],
   legalName: "Zest Technologies Private Limited",
   linkedin: "https://www.linkedin.com/company/zestai-in/",
   googleBusinessProfile: "https://share.google/1iUpUGoufZE2HlvwB",

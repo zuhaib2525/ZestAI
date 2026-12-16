@@ -5,11 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
-  { href: "/solutions", label: "Services" },
-  { href: "/technology", label: "Our approach" },
-  { href: "/demo", label: "Workflow example" },
+  { href: "/#services", label: "Services" },
+  { href: "/work", label: "Our work" },
   { href: "/about", label: "Company" },
-  { href: "/insights", label: "Insights" },
 ];
 
 export function SiteHeader() {
@@ -34,11 +32,11 @@ export function SiteHeader() {
       </button>
       <nav id="primary-navigation" className="nav" data-open={open} aria-label="Main navigation">
         {links.map((link) => (
-          <Link key={link.href} href={link.href} aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? "page" : undefined}>
+          <Link key={link.href} href={link.href} onClick={() => setOpenForPath(null)} aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? "page" : undefined}>
             {link.label}
           </Link>
         ))}
-        <Link className="nav-cta" href="/contact?service=freight-audit">Request a Pilot <span aria-hidden="true">↗</span></Link>
+        <Link className="nav-cta" href="/contact" onClick={() => setOpenForPath(null)}>Discuss a project <span aria-hidden="true">↗</span></Link>
       </nav>
     </header>
   );

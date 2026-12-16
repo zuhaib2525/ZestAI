@@ -5,7 +5,7 @@ import { metadataFor, siteConfig } from "@/lib/site";
 
 export const metadata = metadataFor(
   "Pooja Sriram, Founder of ZestAI",
-  "Meet Pooja Sriram, founder of ZestAI, a financial operations service brand operating under Zest Technologies Private Limited. Explore its focus and Mumbai office details.",
+  "Meet Pooja Sriram, founder of ZestAI, a managed operations service brand operating under Zest Technologies Private Limited. Explore our approach and Mumbai office details.",
   "/about",
 );
 
@@ -35,14 +35,14 @@ export default async function AboutPage() {
   return <>
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(founder).replace(/</g, "\\u003c") }} />
     <header className="content-hero"><div className="container content-hero-inner">
-      <Eyebrow light>Company</Eyebrow><h1>Building AI-native financial<br /><em>operations for supply chains.</em></h1>
-      <p>ZestAI (also written as Zest AI) is the financial operations brand of {siteConfig.legalName}, founded by {siteConfig.founder}. We are building AI-native financial operations for global supply chains, starting with freight invoice auditing and cost recovery pilots supported by connected accounts payable and supplier reconciliation workflows.</p>
-      <div className="content-hero-actions"><ButtonLink href="/solutions" variant="lime">Explore the three services</ButtonLink><ButtonLink href="/contact?service=freight-audit" variant="outline">Request a Pilot</ButtonLink></div>
+      <Eyebrow light>Company</Eyebrow><h1>AI and people.<br /><em>Accountable delivery.</em></h1>
+      <p>ZestAI is the operations service brand of {siteConfig.legalName}, founded by {siteConfig.founder}. We manage customer support and financial workflows, combining automation with human review and responsibility for agreed outcomes.</p>
+      <div className="content-hero-actions"><ButtonLink href="/work" variant="lime">Explore our work</ButtonLink><ButtonLink href="/contact" variant="outline">Discuss your operation</ButtonLink></div>
     </div></header>
 
     <section className="section"><div className="container founder-profile" id="pooja-sriram">
       <div className="founder-emblem" aria-hidden="true"><span>PS</span><i className="founder-emblem-orbit founder-emblem-orbit-one" /><i className="founder-emblem-orbit founder-emblem-orbit-two" /><small>ZESTAI · FOUNDER</small></div>
-      <div className="founder-profile-copy"><Eyebrow>Founder</Eyebrow><h2>{siteConfig.founder}</h2><p>Pooja Sriram founded ZestAI to build AI-native financial operations for global supply chains. ZestAI operates under {siteConfig.legalName}. The company is starting with freight invoice auditing and cost recovery, then extending into connected accounts payable and supplier reconciliation workflows. New engagements are scoped as pilots, while the shared execution architecture is in development.</p><div className="founder-credentials"><div><small>Company</small><strong>{siteConfig.legalName}</strong></div><div><small>Initial focus</small><strong>Supply-chain financial operations</strong></div></div><Link className="arrow-link" href="/solutions/freight-invoice-audit">Explore the flagship freight audit pilot <span aria-hidden="true">↗</span></Link></div>
+      <div className="founder-profile-copy"><Eyebrow>Founder</Eyebrow><h2>{siteConfig.founder}</h2><p>Pooja Sriram founded ZestAI to bring AI and human expertise into business operations. ZestAI operates under {siteConfig.legalName} and takes responsibility for defined workflows, with clear review and reporting.</p><div className="founder-credentials"><div><small>Company</small><strong>{siteConfig.legalName}</strong></div><div><small>Focus</small><strong>Managed AI operations</strong></div></div><Link className="arrow-link" href="/work">Explore selected work <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section engine-light"><div className="container">

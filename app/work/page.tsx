@@ -1,16 +1,24 @@
-import { ClientLogoGrid } from "@/components/client-logo-grid";
-import { Eyebrow, PageHero } from "@/components/ui";
+import Link from "next/link";
+import { WorkStories } from "@/components/work-stories";
+import { Eyebrow } from "@/components/ui";
 import { metadataFor } from "@/lib/site";
 
-export const metadata = metadataFor("Selected Client Relationships | ZestAI", "Explore selected organizations ZestAI has supported across finance, consumer products, real estate and specialist business services.", "/work");
+export const metadata = metadataFor("Selected Work | ZestAI", "Explore ZestAI's customer support and financial operations engagements and the work they supported.", "/work");
 
 export default function WorkPage() {
   return <>
-    <PageHero label="Selected client relationships" title={<>Experience built with <em>established organizations.</em></>} description="A selection of organizations ZestAI has supported through past business engagements." />
-    <section className="page-body"><div className="container">
-      <div className="client-work-intro"><Eyebrow>Selected experience</Eyebrow><h2>Trusted to contribute behind the scenes.</h2><p>Our work spans teams in financial services, consumer products, real estate and specialist business services. Names and marks are displayed for identification only and do not imply endorsement.</p></div>
-      <ClientLogoGrid />
+    <section className="premium-page-intro"><div className="container">
+      <Eyebrow>Selected work</Eyebrow>
+      <h1>Work in <em>practice.</em></h1>
+      <p> A brief look at the operations we supported and how the work helped each team.</p>
     </div></section>
-    <section className="cta-band"><div className="container cta-grid"><div><Eyebrow>Recurring operations</Eyebrow><h2>Give us a workflow to own.</h2></div><a className="button" href="/contact">Discuss your operation <span aria-hidden="true">↗</span></a></div></section>
+    <section className="premium-section premium-work"><div className="container">
+      <WorkStories detailed />
+      <p className="case-disclosure">Summaries are based on ZestAI’s account of the engagements. Client names identify past work and do not imply endorsement.</p>
+    </div></section>
+    <section className="premium-cta"><div className="container">
+      <div><Eyebrow>Start a conversation</Eyebrow><h2>Discuss your operation.</h2></div>
+      <Link className="button button-dark" href="/contact">Get in touch ↗</Link>
+    </div></section>
   </>;
 }

@@ -23,8 +23,8 @@ export const siteConfig = {
     addressCountry: "IN",
   },
   registeredOfficeDisplay: "305, Trade Centre, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, India 400051",
-  tagline: "AI-native financial operations for global supply chains.",
-  description: "ZestAI, founded by Pooja Sriram and operating under Zest Technologies Private Limited, is building AI-native financial operations for global supply chains, starting with freight invoice auditing and cost recovery.",
+  tagline: "Managed AI operations for customer support and finance.",
+  description: "ZestAI, founded by Pooja Sriram and operating under Zest Technologies Private Limited, manages customer support automation and financial operations with AI and human review.",
   origin: (() => {
     const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
     const value = !configured || configured.includes("YOUR-VERIFIED-DOMAIN")

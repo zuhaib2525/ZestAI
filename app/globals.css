@@ -1121,3 +1121,5 @@ h1, h2, h3 { letter-spacing: -0.045em; }
   .invoice-steps,.case-detail-grid,.security-grid { grid-template-columns:1fr; }
   .invoice-steps li { padding:16px 0; }
 }
+
+.case-source { margin-top:24px; }

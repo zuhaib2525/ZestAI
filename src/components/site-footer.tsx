@@ -13,7 +13,7 @@ export function SiteFooter() {
             <span className="brand-mark" aria-hidden="true" />
             <span>ZEST</span><small>AI</small>
           </Link>
-          <h2>AI-native financial operations for global supply chains.</h2>
+          <h2>AI native operations, managed to resolution.</h2>
           <p>{siteConfig.description}</p>
           <div className="footer-company-details">
             <p><strong>Legal entity</strong><br />{siteConfig.legalName}</p>
@@ -27,6 +27,8 @@ export function SiteFooter() {
         <nav className="footer-column" aria-label="Explore">
           <strong>Explore</strong>
           <Link href="/solutions">Services</Link>
+          <Link href="/solutions/invoice-processing">Invoice processing</Link>
+          <Link href="/solutions/customer-support">Customer operations</Link>
           <Link href="/solutions/freight-invoice-audit">Freight invoice audit</Link>
           <Link href="/solutions/accounts-payable-exception-management">Accounts payable exceptions</Link>
           <Link href="/solutions/supplier-payment-reconciliation">Supplier and payment reconciliation</Link>

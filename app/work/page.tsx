@@ -13,8 +13,7 @@ export default function WorkPage() {
       <p> A brief look at the operations we supported and how the work helped each team.</p>
     </div></section>
     <section className="premium-section premium-work"><div className="container">
-      <WorkStories detailed />
-      <p className="case-disclosure">Summaries are based on ZestAI’s account of the engagements. Client names identify past work and do not imply endorsement.</p>
+      <WorkStories />
     </div></section>
     <section className="premium-cta"><div className="container">
       <div><Eyebrow>Start a conversation</Eyebrow><h2>Discuss your operation.</h2></div>

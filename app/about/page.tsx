@@ -51,8 +51,8 @@ export default async function AboutPage() {
     </div></section>
 
     <section className="section"><div className="container company-vision">
-      <div><Eyebrow>Our direction</Eyebrow><h2>Make critical supply-chain finance work easier to verify.</h2></div>
-      <div><p>Our initial focus is recurring freight and supplier-finance operations with clear inputs, accountable owners and inspectable outputs. Each pilot is scoped around approved records, customer rules, review ownership and a defined completion report.</p><p>The shared AI-native execution architecture and reusable software components are in development. Delivery scope and technology readiness are confirmed before each engagement.</p><Link className="arrow-link" href="/how-it-works">How the pilot delivery model works <span aria-hidden="true">↗</span></Link></div>
+      <div><Eyebrow>Our direction</Eyebrow><h2>Make critical financial work easier to verify.</h2></div>
+      <div><p>Our primary focus is invoice processing and reconciliation. We also manage routine voice and chat enquiries. Each engagement starts with approved inputs, clear review ownership and defined outputs.</p><p>We combine AI execution with human review and exception handling. Delivery scope and responsibilities are confirmed before each engagement.</p><Link className="arrow-link" href="/how-it-works">How the pilot delivery model works <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section company-details-section"><div className="container">

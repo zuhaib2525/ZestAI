@@ -1,15 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
 import { workExamples } from "@/lib/work-examples";
 
-export function WorkStories({ detailed = false }: { detailed?: boolean }) {
-  return <div className={detailed ? "case-grid case-grid-detailed" : "case-grid"}>
-    {workExamples.map((story) => <article className="case-card" id={story.id} key={story.id}>
-      <div className="case-meta"><span>{story.category}</span><span className="case-dot" aria-hidden="true" /></div>
+export function ClientMark({ story }: { story: (typeof workExamples)[number] }) {
+  return <div className={`case-logo case-logo-${story.id}`}>
+    <Image src={story.logo} alt={`${story.name} logo`} width={180} height={100} unoptimized />
+  </div>;
+}
+
+export function WorkStories() {
+  return <div className="case-grid">
+    {workExamples.map((story) => <article className="case-card" key={story.id}>
+      <ClientMark story={story} />
+      <div className="case-meta">{story.category}</div>
       <h3>{story.name}</h3>
       <h4>{story.title}</h4>
       <p>{story.work}</p>
-      <div className="case-impact"><strong>How it helped</strong><p>{story.impact}</p></div>
-      {!detailed && <Link className="case-link" href={`/work#${story.id}`}>See work summary <span aria-hidden="true">↗</span></Link>}
+      <Link className="case-link" href={`/work/${story.id}`}>Read engagement <span aria-hidden="true">↗</span></Link>
     </article>)}
   </div>;
 }

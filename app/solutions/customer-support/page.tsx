@@ -15,6 +15,6 @@ export default function CustomerSupportPage() {
       </div>
       <p className="premium-all-work"><Link className="premium-text-link" href="/work">See customer work summaries ↗</Link></p>
     </div></section>
-    <section className="premium-cta"><div className="container"><div><Eyebrow>Start a conversation</Eyebrow><h2>Discuss your support workflow.</h2></div><ButtonLink href="/contact" variant="dark">Discuss your operation</ButtonLink></div></section>
+    <section className="premium-cta"><div className="container"><div><Eyebrow>Start a conversation</Eyebrow><h2>Discuss your support workflow.</h2></div><ButtonLink href="/contact?service=customer-operations" variant="dark">Discuss your operation</ButtonLink></div></section>
   </>;
 }

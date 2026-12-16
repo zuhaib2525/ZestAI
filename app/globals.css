@@ -1045,3 +1045,79 @@ h1, h2, h3 { letter-spacing: -0.045em; }
   .premium-cta .container { align-items:flex-start; flex-direction:column; }
   .premium-page-intro { padding-top:112px; }
 }
+
+/* Original ZestAI brand mark and navigation */
+.site-header { background:#101b24; color:#fffdf8; border-bottom:1px solid rgba(255,255,255,.12); }
+.brand-mark { border-color:var(--lime); }
+.brand-mark::before,.brand-mark::after { background:var(--lime); }
+.brand small { color:var(--lime); }
+.site-header .nav { color:rgba(255,253,248,.84); }
+.site-header .nav a:hover,.site-header .nav a[aria-current="page"] { color:var(--lime); }
+.site-header .nav-cta { background:var(--lime); color:#101b24!important; }
+.site-header .nav-toggle { color:#fffdf8; border-color:rgba(255,255,255,.25); }
+
+.operations-hero {
+  padding:clamp(130px,13vw,190px) 0 clamp(64px,8vw,112px);
+  color:#fffdf8;
+  background:radial-gradient(ellipse at 83% 40%,#263e39 0%,transparent 45%),#101b24;
+  overflow:hidden;
+}
+.operations-hero-inner { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr); gap:clamp(32px,6vw,88px); align-items:center; }
+.operations-hero h1 { margin:22px 0; font:500 clamp(46px,5.6vw,78px)/1.02 var(--sans); letter-spacing:-.065em; }
+.operations-hero h1 em { color:var(--lime); font:400 italic 1em/1.03 var(--serif); }
+.operations-hero-copy > p { max-width:620px; color:#d0d9d3; font-size:clamp(17px,1.55vw,21px); line-height:1.65; }
+.operations-link { color:#fffdf8; font-size:14px; font-weight:650; text-decoration:underline; text-underline-offset:5px; }
+.invoice-visual { padding:clamp(20px,2.6vw,34px); border:1px solid rgba(210,230,213,.22); border-radius:14px; background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow:0 24px 70px rgba(0,0,0,.16); }
+.invoice-visual-head { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#c2d0c6; font-size:9px; font-weight:750; letter-spacing:.12em; }
+.status-dot { display:flex; align-items:center; gap:6px; letter-spacing:0; font-size:11px; color:var(--lime); }
+.status-dot::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--lime); }
+.invoice-visual-title { font:400 clamp(29px,3vw,43px)/1.15 var(--serif); margin:23px 0 17px; }
+.invoice-visual-row { display:grid; grid-template-columns:22px 1fr auto; gap:8px; align-items:center; padding:15px 0; border-top:1px solid rgba(255,255,255,.15); font-size:13px; }
+.invoice-visual-row > span,.invoice-visual-row small { color:#aebdb2; font-size:11px; }
+.invoice-visual-row strong { font-weight:600; }
+.invoice-visual-result { display:flex; gap:12px; align-items:center; margin-top:8px; padding:15px; background:rgba(185,227,125,.13); border:1px solid rgba(185,227,125,.25); border-radius:8px; }
+.invoice-visual-result > span { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:var(--lime); color:#101b24; }
+.invoice-visual-result small,.invoice-visual-result strong { display:block; }
+.invoice-visual-result small { color:var(--lime); font-size:9px; letter-spacing:.12em; margin-bottom:3px; }
+.invoice-visual-result strong { font-size:14px; }
+.operations-offer-grid { display:grid; grid-template-columns:1.3fr .8fr; gap:16px; }
+.operations-offer-grid article { background:var(--white); border:1px solid var(--line); border-radius:10px; padding:clamp(24px,3.5vw,42px); }
+.operations-offer-grid .primary-offer { background:#e9efdf; border-color:#c9d7b9; }
+.operations-offer-grid h2,.operations-offer-grid h3 { margin:15px 0 10px; font-size:clamp(26px,3vw,40px); line-height:1.12; }
+.operations-offer-grid p,.invoice-steps p,.pilot-panel p,.case-detail-grid p,.security-grid p { color:var(--muted); font-size:16px; line-height:1.65; }
+.invoice-section,.trust-home { background:var(--white); border-block:1px solid var(--line); }
+.invoice-steps { list-style:none; margin:0 0 26px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); }
+.invoice-steps li { padding:24px 22px 18px 0; border-bottom:1px solid var(--line); }
+.invoice-steps li > span,.premium-overline { color:#45633d; font-size:11px; font-weight:750; letter-spacing:.11em; text-transform:uppercase; }
+.invoice-steps h3 { font-size:24px; margin:9px 0 5px; }
+.invoice-steps p { margin:0; }
+.pilot-panel { display:grid; grid-template-columns:1.25fr .75fr; gap:32px; padding:clamp(25px,4vw,54px); border:1px solid #c9d7b9; border-radius:12px; background:#e9efdf; }
+.pilot-panel h2 { font:400 clamp(35px,4.5vw,60px)/1.05 var(--serif); margin:12px 0; }
+.pilot-panel .button { margin-top:8px; }
+.pilot-measures { border-left:1px solid #c2d0b6; padding-left:clamp(20px,3vw,38px); }
+.pilot-measures h3 { font-size:22px; margin:0 0 12px; }
+.pilot-measures ul { padding-left:20px; color:var(--muted); line-height:1.7; }
+.case-logo { height:86px; display:flex; align-items:center; margin-bottom:18px; }
+.case-logo img { width:150px; height:72px; object-fit:contain; object-position:left center; }
+.case-logo-jpmorgan-finance img { width:74px; }
+.case-logo-dbs-finance img { width:80px; }
+.case-logo-khyber-support img { width:130px; filter:brightness(0); }
+.case-logo-lodha-support img { width:145px; }
+.case-intro-mark { margin-top:20px; }
+.case-intro h1 { font-size:clamp(40px,5.5vw,76px); }
+.case-detail-grid,.security-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.case-detail-grid article,.security-grid article { background:var(--white); border:1px solid var(--line); border-radius:9px; padding:clamp(22px,3vw,36px); }
+.case-detail-grid h2,.security-grid h2 { font-size:clamp(22px,2.5vw,32px); margin:9px 0; }
+.security-links { margin:24px 0 0; }
+@media (max-width:820px) {
+  .site-header .nav { background:#101b24; color:#fffdf8; }
+  .operations-hero-inner,.operations-offer-grid,.pilot-panel { grid-template-columns:1fr; }
+  .invoice-visual { max-width:540px; }
+  .pilot-measures { border-left:0; border-top:1px solid #c2d0b6; padding:20px 0 0; }
+}
+@media (max-width:600px) {
+  .operations-hero { padding-top:110px; }
+  .operations-hero h1 { font-size:clamp(40px,10vw,58px); }
+  .invoice-steps,.case-detail-grid,.security-grid { grid-template-columns:1fr; }
+  .invoice-steps li { padding:16px 0; }
+}

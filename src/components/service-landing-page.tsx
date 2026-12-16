@@ -23,10 +23,10 @@ export async function ServiceLandingPage({ service, path }: { service: ServiceLa
 
   return <>
     <header className="content-hero"><div className="container content-hero-inner">
-      <Eyebrow light>{service.flagship ? "Flagship pilot · freight operations" : "Pilot service · financial operations"}</Eyebrow>
+      <Eyebrow light>{service.flagship ? "Freight financial controls" : "Freight financial controls"}</Eyebrow>
       <h1>{service.title}</h1>
       <p>{service.description}</p>
-      <div className="service-pilot-note">PILOT OFFERING <span aria-hidden="true">·</span> Scope, readiness and delivery boundaries are confirmed before work begins.</div>
+      <div className="service-pilot-note">MANAGED SERVICE <span aria-hidden="true">·</span> Scope, readiness and delivery boundaries are confirmed before work begins.</div>
       <div className="content-hero-actions">
         <ButtonLink href={contactHref} variant="lime" analyticsEvent={{ name: "service_cta_click", params: { service_category: service.category, cta_location: "service_hero_pilot" } }}>Request a Pilot</ButtonLink>
         <ButtonLink href={contactHref} variant="outline" analyticsEvent={{ name: "service_cta_click", params: { service_category: service.category, cta_location: "service_hero_discuss" } }}>Discuss Your Operations</ButtonLink>
@@ -61,11 +61,11 @@ export async function ServiceLandingPage({ service, path }: { service: ServiceLa
     </div></section>
 
     <section className="section engine-light"><div className="container service-operating-model">
-      <div><Eyebrow>Connected service workflows</Eyebrow><h2>One financial operations system in development.</h2></div>
-      <div><p>Freight audit, payables exceptions and supplier/payment reconciliation share recurring patterns: validate records, investigate differences, document decisions and track the next action.</p><p>ZestAI is developing a shared AI-native execution architecture around those patterns. Today, each pilot is scoped to its approved workflow, tools and human review responsibilities; automation and reusable software components are under development.</p><div className="service-related-links">{service.related.map((item) => <Link className="arrow-link" href={item.href} key={item.href}>{item.title} <span aria-hidden="true">↗</span></Link>)}</div></div>
+      <div><Eyebrow>Connected service workflows</Eyebrow><h2>Connected freight financial controls.</h2></div>
+      <div><p>Freight audit, payables exceptions and supplier/payment reconciliation share recurring patterns: validate records, investigate differences, document decisions and track the next action.</p><p>ZestAI combines AI-assisted processing with human review to return validated records, documented exceptions and clear next actions. Each engagement defines the approved workflow and review responsibilities.</p><div className="service-related-links">{service.related.map((item) => <Link className="arrow-link" href={item.href} key={item.href}>{item.title} <span aria-hidden="true">↗</span></Link>)}</div></div>
     </div></section>
 
-    <section className="section adjacent-section"><div className="container split-cta"><div><Eyebrow>{service.flagship ? "Flagship customer acquisition pilot" : "Recurring service pilot"}</Eyebrow><h2>Start with one queue and a measurable operating baseline.</h2></div><div><p>For the pilot, agree the invoice or exception volume, review scope, evidence standards and reporting measures. Outcomes are reported from the work completed; savings, credits and recovery are not guaranteed.</p><div className="content-hero-actions"><ButtonLink href={contactHref} variant="dark" analyticsEvent={{ name: "service_cta_click", params: { service_category: service.category, cta_location: "service_page_final_pilot" } }}>Request a Pilot</ButtonLink><ButtonLink href={contactHref} variant="outline" analyticsEvent={{ name: "service_cta_click", params: { service_category: service.category, cta_location: "service_page_final_discuss" } }}>Discuss Your Operations</ButtonLink></div></div></div></section>
+    <section className="section adjacent-section"><div className="container split-cta"><div><Eyebrow>{service.flagship ? "Freight audit pilot" : "Recurring service pilot"}</Eyebrow><h2>Start with one queue and a measurable operating baseline.</h2></div><div><p>For the pilot, agree the invoice or exception volume, review scope, evidence standards and reporting measures. Outcomes are reported from the work completed; savings, credits and recovery are not guaranteed.</p><div className="content-hero-actions"><ButtonLink href={contactHref} variant="dark" analyticsEvent={{ name: "service_cta_click", params: { service_category: service.category, cta_location: "service_page_final_pilot" } }}>Request a Pilot</ButtonLink><ButtonLink href={contactHref} variant="outline" analyticsEvent={{ name: "service_cta_click", params: { service_category: service.category, cta_location: "service_page_final_discuss" } }}>Discuss Your Operations</ButtonLink></div></div></div></section>
   </>;
 }
 

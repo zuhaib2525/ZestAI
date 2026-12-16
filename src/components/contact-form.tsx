@@ -8,7 +8,7 @@ import { trackFormError, trackFormStart, trackFormSubmission } from "@/lib/analy
 import { TrackedEmailLink } from "@/components/tracked-email-link";
 import { formFallbackMailto } from "@/lib/form-fallback";
 
-type Props = { ready: boolean; siteKey?: string; nonce?: string; initialService?: "invoice-reconciliation" | "customer-operations" | "freight-audit" | "ap-exceptions" | "supplier-reconciliation" | "other" | "not-sure" };
+type Props = { ready: boolean; siteKey?: string; nonce?: string; initialService?: "invoice-reconciliation" | "freight-audit" | "ap-exceptions" | "supplier-reconciliation" | "other" | "not-sure" };
 
 export function ContactForm({ ready, siteKey, nonce, initialService = "not-sure" }: Props) {
   const [busy, setBusy] = useState(false);
@@ -65,7 +65,7 @@ export function ContactForm({ ready, siteKey, nonce, initialService = "not-sure"
           <div className="field"><label htmlFor="contact-company">Company *</label><input id="contact-company" name="company" autoComplete="organization" maxLength={120} required /></div>
           <div className="field field-full"><label htmlFor="contact-service">What kind of work do you need handled? *</label>
             <select id="contact-service" name="serviceArea" defaultValue={initialService} required>
-              <option value="not-sure">I’m not sure yet</option><option value="invoice-reconciliation">Invoice processing and reconciliation</option><option value="customer-operations">Voice and chat customer operations</option><option value="freight-audit">Freight invoice auditing and cost recovery</option><option value="ap-exceptions">Accounts payable exception management</option><option value="supplier-reconciliation">Supplier and payment reconciliation</option><option value="other">Other operations</option>
+              <option value="not-sure">I’m not sure yet</option><option value="invoice-reconciliation">Invoice processing and reconciliation</option><option value="freight-audit">Freight invoice auditing and cost recovery</option><option value="ap-exceptions">Accounts payable exception management</option><option value="supplier-reconciliation">Supplier and payment reconciliation</option><option value="other">Other operations</option>
             </select>
           </div>
           <div className="field field-full"><label htmlFor="contact-workload">Approximate monthly workload *</label>

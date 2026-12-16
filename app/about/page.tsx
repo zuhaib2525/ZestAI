@@ -36,7 +36,7 @@ export default async function AboutPage() {
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(founder).replace(/</g, "\\u003c") }} />
     <header className="content-hero"><div className="container content-hero-inner">
       <Eyebrow light>Company</Eyebrow><h1>AI and people.<br /><em>Accountable delivery.</em></h1>
-      <p>ZestAI is the operations service brand of {siteConfig.legalName}, founded by {siteConfig.founder}. We manage customer support and financial workflows, combining automation with human review and responsibility for agreed outcomes.</p>
+      <p>ZestAI is the operations service brand of {siteConfig.legalName}, founded by {siteConfig.founder}. We manage freight and logistics financial controls, combining AI execution with human expertise and responsibility for verified outcomes.</p>
       <div className="content-hero-actions"><ButtonLink href="/work" variant="lime">Explore our work</ButtonLink><ButtonLink href="/contact" variant="outline">Discuss your operation</ButtonLink></div>
     </div></header>
 
@@ -51,8 +51,8 @@ export default async function AboutPage() {
     </div></section>
 
     <section className="section"><div className="container company-vision">
-      <div><Eyebrow>Our direction</Eyebrow><h2>Make critical financial work easier to verify.</h2></div>
-      <div><p>Our primary focus is invoice processing and reconciliation. We also manage routine voice and chat enquiries. Each engagement starts with approved inputs, clear review ownership and defined outputs.</p><p>We combine AI execution with human review and exception handling. Delivery scope and responsibilities are confirmed before each engagement.</p><Link className="arrow-link" href="/how-it-works">How the pilot delivery model works <span aria-hidden="true">↗</span></Link></div>
+      <div><Eyebrow>Our direction</Eyebrow><h2>Make freight financial work easier to verify.</h2></div>
+      <div><p>Our focus is freight invoice auditing, rate validation, shipment matching and payment reconciliation. Each engagement starts with approved inputs, clear review ownership and defined outputs.</p><p>We combine AI execution with human review and exception handling. Delivery scope and responsibilities are confirmed before each engagement.</p><Link className="arrow-link" href="/how-it-works">How the pilot delivery model works <span aria-hidden="true">↗</span></Link></div>
     </div></section>
 
     <section className="section company-details-section"><div className="container">

@@ -1,16 +1,16 @@
 import { ServiceLandingPage, serviceMetadata, type ServiceLandingData } from "@/components/service-landing-page";
 
 const path = "/solutions/supplier-payment-reconciliation";
-const description = "Pilot-stage supplier and payment reconciliation for supplier statements, payment matching, credit notes, outstanding balance investigation and financial exception reporting.";
+const description = "Managed freight payment reconciliation for carrier statements, payment matching, credit notes and financial exceptions.";
 
-export const metadata = serviceMetadata("Supplier and Payment Reconciliation", description, path);
+export const metadata = serviceMetadata("Freight Payment Reconciliation", description, path);
 
 const service: ServiceLandingData = {
-  title: "Supplier and Payment Reconciliation",
+  title: "Freight Payment Reconciliation",
   category: "supplier-reconciliation",
   serviceArea: "supplier-reconciliation",
   description,
-  audience: "Importers, exporters, wholesalers, distributors, manufacturers and logistics-intensive finance teams",
+  audience: "Freight and logistics finance teams",
   painPoints: [
     "Supplier statements and internal ledgers show different balances.",
     "Payments are difficult to match when references or remittance details are incomplete.",

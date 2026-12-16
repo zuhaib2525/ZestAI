@@ -1,16 +1,16 @@
 import { ServiceLandingPage, serviceMetadata, type ServiceLandingData } from "@/components/service-landing-page";
 
 const path = "/solutions/accounts-payable-exception-management";
-const description = "Pilot-stage accounts payable exception management for invoice validation, purchase order and delivery matching, supplier discrepancy resolution and approval-ready documentation.";
+const description = "Freight financial exception management for invoice validation, purchase order and delivery matching, supplier discrepancy resolution and approval-ready documentation.";
 
-export const metadata = serviceMetadata("Accounts Payable Exception Management", description, path);
+export const metadata = serviceMetadata("Freight Financial Exception Management", description, path);
 
 const service: ServiceLandingData = {
-  title: "Accounts Payable Exception Management",
+  title: "Freight Financial Exception Management",
   category: "ap-exceptions",
   serviceArea: "ap-exceptions",
   description,
-  audience: "Importers, exporters, wholesalers, distributors, manufacturers and logistics-intensive businesses",
+  audience: "Freight and logistics finance teams",
   painPoints: [
     "Invoice details arrive in inconsistent formats and channels.",
     "Purchase orders, invoices and delivery records do not line up cleanly.",

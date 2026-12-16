@@ -7,8 +7,8 @@ import { metadataFor, siteConfig } from "@/lib/site";
 import { publicContacts } from "@/lib/contacts";
 
 export const metadata = metadataFor(
-  "ZestAI | Managed Invoice Processing & Reconciliation",
-  "ZestAI delivers managed customer support automation and financial operations, combining AI, human review and responsibility for agreed outcomes.",
+  "ZestAI | AI Native Freight Financial Operations",
+  "ZestAI manages freight invoice auditing, rate validation, shipment matching and payment reconciliation with AI and human expertise.",
   "/",
 );
 
@@ -46,9 +46,8 @@ export default async function HomePage() {
     contactPoint: [
       { "@type": "ContactPoint", contactType: "business enquiries", email: publicContacts.enquiry, telephone: publicContacts.phoneDisplay, availableLanguage: "English" },
       { "@type": "ContactPoint", contactType: "careers", email: publicContacts.careers, availableLanguage: "English" },
-      { "@type": "ContactPoint", contactType: "customer support", email: publicContacts.support, availableLanguage: "English" },
     ],
-    knowsAbout: ["Invoice processing", "Invoice auditing", "Payment reconciliation", "Managed financial operations", "Customer support automation"],
+    knowsAbout: ["Freight invoice auditing", "Rate validation", "Shipment matching", "Freight payment reconciliation", "Financial exception handling"],
   };
   const website = {
     "@context": "https://schema.org",
@@ -65,19 +64,19 @@ export default async function HomePage() {
     <section className="operations-hero">
       <div className="container operations-hero-inner">
         <div className="operations-hero-copy">
-          <Eyebrow light>AI native operations</Eyebrow>
-          <h1>Invoice processing and reconciliation, <em>managed end to end.</em></h1>
-          <p>ZestAI takes ownership of repetitive financial workflows. AI handles the routine work, human reviewers resolve exceptions, and your team receives verified results.</p>
+          <Eyebrow light>AI native freight finance</Eyebrow>
+          <h1>Freight finances, <em>audited and reconciled.</em></h1>
+          <p>ZestAI manages freight financial controls from invoice intake to verified results. AI checks charges and matches records, while human experts investigate exceptions.</p>
           <div className="premium-actions">
-            <ButtonLink href="/contact?service=invoice-reconciliation" variant="lime">Discuss an invoice pilot</ButtonLink>
+            <ButtonLink href="/contact?service=freight-audit" variant="lime">Discuss a freight audit pilot</ButtonLink>
             <Link className="operations-link" href="#invoice-workflow">See the workflow <span aria-hidden="true">↓</span></Link>
           </div>
         </div>
         <aside className="invoice-visual" aria-label="Invoice processing delivery model">
-          <div className="invoice-visual-head"><span>FINANCIAL OPERATIONS</span><span className="status-dot">Managed</span></div>
-          <div className="invoice-visual-title">Invoice review</div>
-          <div className="invoice-visual-row"><span>01</span><strong>Source records</strong><small>Received</small></div>
-          <div className="invoice-visual-row"><span>02</span><strong>Fields and references</strong><small>Validated</small></div>
+          <div className="invoice-visual-head"><span>FREIGHT FINANCIAL CONTROL</span><span className="status-dot">Managed</span></div>
+          <div className="invoice-visual-title">Freight invoice audit</div>
+          <div className="invoice-visual-row"><span>01</span><strong>Shipment records</strong><small>Received</small></div>
+          <div className="invoice-visual-row"><span>02</span><strong>Contract rates</strong><small>Validated</small></div>
           <div className="invoice-visual-row"><span>03</span><strong>Payment match</strong><small>Reviewed</small></div>
           <div className="invoice-visual-result"><span aria-hidden="true">✓</span><div><small>DELIVERED</small><strong>Verified result + exceptions</strong></div></div>
         </aside>
@@ -85,23 +84,26 @@ export default async function HomePage() {
     </section>
 
     <section className="section operations-offers" id="services"><div className="container">
-      <div className="premium-section-heading"><div><Eyebrow>Our services</Eyebrow><h2>One delivery model. Two workflows.</h2></div>
-        <p>We manage the agreed work from intake to resolution, combining AI execution, human review and accountable delivery.</p></div>
-      <div className="operations-offer-grid">
-        <article className="primary-offer"><span className="premium-overline">Primary service · Finance</span><h3>Financial operations</h3>
-          <p>Invoice processing, bill auditing, payment matching, reconciliation and exception handling.</p>
-          <Link className="premium-text-link" href="/solutions/invoice-processing">Explore financial operations ↗</Link></article>
-        <article><span className="premium-overline">Customer operations</span><h3>Voice and chat support</h3>
-          <p>Natural voice and chat experiences for routine enquiries, with clear escalation to people for sensitive cases.</p>
-          <Link className="premium-text-link" href="/solutions/customer-support">Explore customer operations ↗</Link></article>
+      <div className="premium-section-heading"><div><Eyebrow>Our services</Eyebrow><h2>Financial controls for freight.</h2></div>
+        <p>One managed delivery model covers invoice auditing, rate validation, shipment matching and payment reconciliation.</p></div>
+      <div className="operations-offer-grid freight-services">
+        {[
+          ["01", "Freight invoice auditing", "Validate billed charges and flag duplicate invoices, overcharges and unsupported fees.", "/solutions/freight-invoice-audit"],
+          ["02", "Rate and contract validation", "Compare lanes, rates, fuel and accessorial charges against approved agreements.", "/solutions/rate-validation"],
+          ["03", "Shipment to invoice matching", "Connect shipment references and delivery records to billed line items.", "/solutions/shipment-matching"],
+          ["04", "Payment reconciliation", "Match payments and credits to approved freight invoices and track open exceptions.", "/solutions/supplier-payment-reconciliation"],
+        ].map(([number, title, copy, href]) => <article key={number} className={number === "01" ? "primary-offer" : undefined}>
+          <span className="premium-overline">Service {number}</span><h3>{title}</h3><p>{copy}</p>
+          <Link className="premium-text-link" href={href}>Explore service ↗</Link>
+        </article>)}
       </div>
     </div></section>
 
     <InvoiceWorkflow />
 
     <section className="section premium-work" id="work"><div className="container">
-      <div className="premium-section-heading"><div><Eyebrow>Selected engagements</Eyebrow><h2>Work in practice.</h2></div>
-        <p>Explore the work ZestAI supported, the operational challenge and the outcome for each engagement.</p></div>
+      <div className="premium-section-heading"><div><Eyebrow>Selected engagements</Eyebrow><h2>Logistics engagements.</h2></div>
+        <p>A look at the logistics businesses ZestAI has served in India.</p></div>
       <WorkStories />
       <Link className="premium-text-link premium-all-work" href="/work">Explore all engagements ↗</Link>
     </div></section>

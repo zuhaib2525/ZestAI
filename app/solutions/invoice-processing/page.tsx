@@ -8,9 +8,9 @@ export default function InvoiceProcessingPage() {
   return <>
     <section className="premium-page-intro"><div className="container">
       <Eyebrow>Financial operations</Eyebrow>
-      <h1>Invoice processing and <em>reconciliation.</em></h1>
-      <p>ZestAI manages the agreed invoice queue, from extracting source data to matching payments and resolving exceptions with human review.</p>
-      <div className="premium-actions"><ButtonLink href="/contact?service=invoice-reconciliation" variant="dark">Discuss an invoice pilot</ButtonLink></div>
+      <h1>Freight invoice <em>reconciliation.</em></h1>
+      <p>ZestAI manages freight invoices from shipment and rate validation through payment matching and human exception review.</p>
+      <div className="premium-actions"><ButtonLink href="/contact?service=freight-audit" variant="dark">Discuss an invoice pilot</ButtonLink></div>
     </div></section>
     <InvoiceWorkflow />
     <section className="section"><div className="container premium-oversight">

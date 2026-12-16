@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
-  { href: "/solutions/invoice-processing", label: "Financial operations" },
-  { href: "/solutions/customer-support", label: "Customer operations" },
+  { href: "/solutions", label: "Freight finance" },
   { href: "/work", label: "Our work" },
   { href: "/security", label: "Security" },
 ];

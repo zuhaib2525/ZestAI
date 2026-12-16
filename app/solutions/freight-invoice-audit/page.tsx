@@ -1,7 +1,7 @@
 import { ServiceLandingPage, serviceMetadata, type ServiceLandingData } from "@/components/service-landing-page";
 
 const path = "/solutions/freight-invoice-audit";
-const description = "Flagship pilot for freight invoice auditing and cost recovery: validate rates, detect duplicate charges, verify surcharges, investigate discrepancies, manage authorized carrier disputes and track credits and recoveries.";
+const description = "Managed freight invoice auditing and cost recovery: validate rates, detect duplicate charges, verify surcharges, investigate discrepancies, manage authorized carrier disputes and track credits and recoveries.";
 
 export const metadata = serviceMetadata("Freight Invoice Auditing and Cost Recovery", description, path);
 
@@ -10,7 +10,7 @@ const service: ServiceLandingData = {
   category: "freight-audit",
   serviceArea: "freight-audit",
   description,
-  audience: "Importers, exporters, wholesalers, distributors, manufacturers and logistics-intensive businesses",
+  audience: "Freight carriers, logistics providers, freight forwarders and shipper finance teams",
   flagship: true,
   painPoints: [
     "Contracted rates and billed freight charges are hard to compare at invoice volume.",
@@ -38,8 +38,8 @@ const service: ServiceLandingData = {
     "Carrier contact is limited to the customer’s written authorization. ZestAI does not renegotiate rates, approve freight bills or change customer systems without approval.",
   ],
   related: [
-    { title: "Accounts Payable Exception Management", href: "/solutions/accounts-payable-exception-management" },
-    { title: "Supplier and Payment Reconciliation", href: "/solutions/supplier-payment-reconciliation" },
+    { title: "Rate and Contract Validation", href: "/solutions/rate-validation" },
+    { title: "Shipment to Invoice Matching", href: "/solutions/shipment-matching" },
   ],
 };
 

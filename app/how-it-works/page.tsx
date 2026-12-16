@@ -4,12 +4,12 @@ import { metadataFor } from "@/lib/site";
 
 export const metadata = metadataFor(
   "How ZestAI Pilot Services Work",
-  "How ZestAI scopes pilots for freight invoice auditing, accounts payable exceptions, and supplier and payment reconciliation.",
+  "How ZestAI validates freight invoices, shipment records and payments, with human exception review.",
   "/how-it-works",
 );
 
 const steps = [
-  ["01", "Define the pilot queue", "Map the recurring freight or supplier-finance work, volume, source records, exceptions and decision owners."],
+  ["01", "Define the pilot queue", "Map the recurring freight financial work, volume, source records, exceptions and decision owners."],
   ["02", "Agree boundaries", "Confirm approved sources, data handling, customer authorization, human reviewers and what the pilot will not do."],
   ["03", "Validate the records", "Apply the agreed checks and tools that are ready for the scoped workflow; keep results traceable to source evidence."],
   ["04", "Investigate exceptions", "Document differences, route judgement calls to the named customer reviewer and track the next action."],
@@ -28,7 +28,7 @@ export default function HowItWorksPage() {
     </div></div></section>
     <section className="section engine-light"><div className="container service-operating-model">
       <div><Eyebrow>Service structure</Eyebrow><h2>Recurring scope. Measured delivery.</h2></div>
-      <div><p>Commercial scope is built around recurring workload, exception complexity, review responsibilities and reporting cadence. A pilot establishes a baseline for work completed and exception status.</p><p>Before work begins, both sides agree approved records, data access, dispute authorization, customer decisions and acceptance criteria. Savings and recovery are not guaranteed.</p><Link className="arrow-link" href="/solutions">Review the three service lines <span aria-hidden="true">↗</span></Link></div>
+      <div><p>Commercial scope is built around recurring workload, exception complexity, review responsibilities and reporting cadence. A pilot establishes a baseline for work completed and exception status.</p><p>Before work begins, both sides agree approved records, data access, dispute authorization, customer decisions and acceptance criteria. Savings and recovery are not guaranteed.</p><Link className="arrow-link" href="/solutions">Review freight financial services <span aria-hidden="true">↗</span></Link></div>
     </div></section>
     <section className="section adjacent-section"><div className="container split-cta"><div><Eyebrow>Start with a clear queue</Eyebrow><h2>Tell us what comes in and what must come back.</h2></div><div><p>Share the workload, approved records, exception types and report your team needs. Keep credentials, customer records and sensitive documents out of the public enquiry form.</p><ButtonLink href="/contact?service=freight-audit" variant="dark">Discuss Your Operations</ButtonLink></div></div></section>
   </>;

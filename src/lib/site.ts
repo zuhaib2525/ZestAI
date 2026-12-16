@@ -23,8 +23,8 @@ export const siteConfig = {
     addressCountry: "IN",
   },
   registeredOfficeDisplay: "305, Trade Centre, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, India 400051",
-  tagline: "AI native operations, managed from intake to resolution.",
-  description: "ZestAI manages invoice processing and reconciliation with AI execution and human review, with voice and chat support as a second operations service.",
+  tagline: "AI native financial operations for freight and logistics.",
+  description: "ZestAI manages freight invoice auditing, rate validation, shipment matching and payment reconciliation with AI and human expertise.",
   origin: (() => {
     const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
     const value = !configured || configured.includes("YOUR-VERIFIED-DOMAIN")
